@@ -111,7 +111,7 @@ jobs:
           assert len(audit['audited_models']) == 12 and len(comparison['models']) == 12
           assert comparison['status'] == 'completed' and not comparison['pending']
           assert set(audit['audited_models']) == {m['model'] for m in comparison['models']}
-          allowed_roots = {'README.md', 'docs', 'reports'}
+          allowed_roots = {'docs', 'reports'}
           assert {p.name for p in root.iterdir()} == allowed_roots
           allowed_suffixes = {'.json', '.csv', '.gz', '.yaml', '.png', '.html', '.md'}
           for p in root.rglob('*'):
@@ -119,14 +119,14 @@ jobs:
               if p.is_file():
                   relative = p.relative_to(root)
                   assert p.suffix in allowed_suffixes
-                  assert (str(relative) in {'README.md', 'docs/chenditc-benchmark.md'}
+                  assert (str(relative) in {'docs/research-history.md', 'docs/chenditc-benchmark.md'}
                           or relative.parts[:3] == ('docs', 'assets', 'qlib')
                           or relative.parts[:2] == ('reports', 'chenditc_csi300'))
                   target = Path(relative)
                   target.parent.mkdir(parents=True, exist_ok=True)
                   shutil.copyfile(p, target)
           PY
-          git add README.md docs/chenditc-benchmark.md docs/assets/qlib reports/chenditc_csi300
+          git add docs/research-history.md docs/chenditc-benchmark.md docs/assets/qlib reports/chenditc_csi300
           git diff --cached --check
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

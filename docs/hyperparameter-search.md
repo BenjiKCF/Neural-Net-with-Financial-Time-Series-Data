@@ -55,7 +55,7 @@ These are declared resource budgets, not completed-run measurements. The CPU pre
 
 Both presets pin release `2026-11-26` and final evaluation signal date `2026-11-23`. Fold dates are derived from the observed trading calendar, including the label horizon and purge; inspect the registered dates rather than inferring them from weekdays.
 
-**Timeout boundary:** `timeout_seconds` is checked before starting another screening trial. It excludes dataset preparation and all confirmation/evaluation work, and it does not interrupt a trial already training. The elapsed screening counter starts again when an interrupted screening invocation resumes. It is not a hard wall-clock limit for the whole command.
+**Timeout boundary:** `timeout_seconds` is checked before starting another screening trial and at epoch boundaries. It may prune an unfinished non-incumbent trial after an epoch; the incumbent remains exempt and a completed final epoch is retained. It never interrupts an optimizer batch. The limit excludes dataset preparation and all confirmation/evaluation work, and the elapsed screening counter starts again when an interrupted screening invocation resumes. It is not a hard wall-clock limit for the whole command.
 
 Completed, pruned, and failed trials all consume the trial budget. A timeout can leave fewer completed candidates than requested; queued trials can remain waiting. The output reports the actual states and runtime.
 
@@ -81,6 +81,8 @@ The sampler uses Optuna's multivariate, group-decomposed TPE with eight startup 
 ASHA uses one successive-halving bracket and suits the small CPU budget. Hyperband uses several brackets to balance different training allocations, which is more useful at the full preset's trial budget. TPE needs startup observations within each Hyperband bracket; combining Hyperband with a tiny study can leave little budget for adaptive suggestions. [ASHA](https://optuna.readthedocs.io/en/stable/reference/generated/optuna.pruners.SuccessiveHalvingPruner.html) · [Hyperband](https://optuna.readthedocs.io/en/stable/reference/generated/optuna.pruners.HyperbandPruner.html)
 
 Epochs are the pruning resource, not equal FLOPs. A wide model and a narrow model can have different runtime at the same epoch count. Fit receipts record parameter counts, optimizer steps, and elapsed time. The protocol is a bounded search, not an exhaustive architecture comparison or a claim of global optimality.
+
+The registered implementation can record an ASHA rejection at the final epoch. Such a trial has spent the full resource budget but remains `PRUNED`; only `COMPLETE` trials enter the shortlist. Every intermediate score is retained. The publication audit separately compares the shortlist with the highest-scoring trials that reached the full epoch budget, so this eligibility rule's effect can be inspected.
 
 ## Search space
 
@@ -135,7 +137,7 @@ Muon is optional and uses conservative parameter routing: eligible hidden 2D mat
 
 Features observed through close `t` predict `close[t+2] / close[t+1] - 1`. Training and validation partitions are separated by two observed trading sessions so training labels cannot cross into validation. The final validation interval is similarly separated from evaluation. Feature and target normalization are fitted from each fold's training portion only.
 
-During screening and confirmation, Qlib handlers end at the validation label horizon and contain no test segment. Test features and labels are prepared only after the selection lock is written. Chronological validation follows the rolling-origin principle described in [Forecasting: Principles and Practice](https://otexts.com/fpp3/toolbox.html#time-series-cross-validation).
+During screening and confirmation, the datasets expose only the registered training and validation segments. Their selected labels mature before the reserved evaluation period. The full test segment is enabled and scored after the selection lock is written. Chronological validation follows the rolling-origin principle described in [Forecasting: Principles and Practice](https://otexts.com/fpp3/toolbox.html#time-series-cross-validation).
 
 The evaluation interval has already been inspected in other project research. Reserving it from this new search does **not** turn it into fresh prospective evidence. Multiple folds and seeds make development comparisons more informative, but do not remove selection bias or historical reuse. These validation folds are confirmation within model development, not independent evidence that the selected model generalizes. [Cawley and Talbot, 2010](https://jmlr.org/papers/v11/cawley10a.html)
 
@@ -194,6 +196,80 @@ ensemble = aligned.mean(axis=1)
 
 ## Recorded result
 
-<!-- HPO_MEASURED_RESULT -->
+The completed [CPU study](../reports/hyperparameter_search/cpu_20261129/MODEL_CARD.md) selected **trial 23, Multiscale Residual Mixer**, before opening its evaluation segment. Source commit: [`3c6758b`](https://github.com/BenjiKCF/Neural-Net-with-Financial-Time-Series-Data/commit/3c6758bbd3754189c6bd6649c8797d48cdc1fb39). The registered source files are unchanged by this result publication.
 
-The measured result should identify the exact preset/run, completed/pruned/failed trial counts, selected configuration, confirmation statistics, and historical evaluation against the new incumbent. Unsuccessful candidates and a winning incumbent remain valid outcomes. The full preset is an available experiment specification unless separately accompanied by completed-run evidence.
+### Measured budget and chronology
+
+- **24 screening trials:** 9 `COMPLETE`, 15 `PRUNED`, 0 `FAIL`. Ten trials stopped after two epochs; five received a pruning decision at the sixth epoch. The two highest-scoring configurations among all 14 full-budget trials were the same two admitted to confirmation.
+- **18 confirmation fits:** two new candidates plus the incumbent, two validation periods, three seeds, six epochs per fit. Each model retains its own validation-selected checkpoint.
+- **Runtime:** screening took 23 minutes 26 seconds; registration through evaluation took 51 minutes 42 seconds. Independent confirmation fits used coordinated processes with two Torch threads each, up to four simultaneous fits. The command itself supports sequential reproduction; [execution receipts](../reports/hyperparameter_search/cpu_20261129/execution_receipts/) record the parallel work and any staged fits that were not reused.
+- **Data:** pinned chenditc release `2026-11-26`, historical CSI300, 157 factors, no instrument subsampling. The evaluation contains 11,977 prediction endpoints, 11,972 finite labels, and 40 daily cross sections; five unavailable labels are retained explicitly.
+
+| Fold | Training signals (120 sessions) | Validation signals (20 sessions) |
+| --- | --- | --- |
+| 0 | 2026-01-15–2026-07-16 | 2026-07-21–2026-08-17 |
+| 1 | 2026-02-24–2026-08-17 | 2026-08-20–2026-09-16 |
+
+The reserved evaluation signals are **2026-09-21–2026-11-23**. Two observed sessions are purged at each adjacent split boundary, and each selected label matures before the next segment. Evaluation begins only after the winner and seed-averaging rule are recorded in [selection_lock.json](../reports/hyperparameter_search/cpu_20261129/selection_lock.json).
+
+### Validation selection
+
+| Candidate | Mean daily validation Rank IC ↑ | Descriptive SD across six fits | Mean validation RMSE ↓ | Parameters per model |
+| --- | ---: | ---: | ---: | ---: |
+| **Trial 23: Multiscale Residual Mixer** | **0.095866** | 0.017537 | **0.024570** | 10,137 |
+| Trial 8: Regime Linear MoE | 0.089262 | 0.027377 | 0.024677 | 2,210 |
+| Transformer incumbent | 0.049811 | 0.014524 | 0.024832 | 30,561 |
+
+The Mixer exceeds the control's validation Rank IC in all six matched fold/seed comparisons. Its RMSE is lower in five of the six; the selection rule remains Rank IC. These standard deviations describe the six development fits; they are not confidence intervals or independent regime samples.
+
+### Selected recipe
+
+| Component | Selected value |
+| --- | --- |
+| Architecture | Existing `multiscale_residual_mixer`, trained from scratch |
+| Width / mixer blocks / lookback | 32 / 1 / 32 observed sessions |
+| Inputs | 157 normalized OHLCV factors |
+| Hidden 2D matrices | Muon, LR `0.0010372401839298237`, momentum `0.95`, original LR scaling |
+| Remaining parameters | AdamW, LR `0.000589898886829059`, betas `(0.9, 0.98)` |
+| Training loss | Huber, delta `0.25201303004629527` in training-normalized target units |
+| Batch size / gradient norm limit | 256 / 2.0 |
+| Dropout / weight decay | 0 / 0 |
+| Schedule | Constant learning rates, no warmup |
+| Budget / final-fold selected epochs | Six epochs; seeds 7/42/2026 select epochs 3/5/3 |
+| Evaluation forecast | Equal-weight mean of the three raw-return forecasts |
+
+The resolved [best_config.json](../reports/hyperparameter_search/cpu_20261129/best_config.json) also contains interface defaults. Attention-head count and cosine-schedule settings are inactive for this particular recipe. The exact optimizer parameter ownership is saved with every checkpoint. Muon owns 4,128 parameters and AdamW owns 6,009 in each selected model.
+
+### Reserved historical evaluation
+
+| Forecast | Mean daily Rank IC ↑ | RMSE ↓ | MAE ↓ |
+| --- | ---: | ---: | ---: |
+| **Selected Mixer ensemble** | **0.045013** | **0.02711612** | **0.01861142** |
+| Transformer ensemble | -0.026038 | 0.02743795 | 0.01880852 |
+| Zero return | undefined | 0.02715982 | 0.01866431 |
+
+The Mixer reduces RMSE by **1.1729% versus the Transformer** and **0.1609% versus zero return** while using **66.83% fewer parameters per model**. Its daily Rank IC advantage over the control is **+0.071051**; the exploratory paired 95% date-block interval is **[+0.007534, +0.129768]**. The interval uses 5-session circular blocks and 2,000 draws over 40 dates.
+
+This supports the selected joint recipe within this historical comparison. It does not isolate the effect of Muon from architecture, loss, learning rate, and regularization changes. The period was previously inspected elsewhere in the project, and the zero-return RMSE improvement is small. Prospective performance and costed portfolio profitability remain separate questions. The fixed five-seed campaign, model aliases, and prospective pilot were not changed.
+
+![Screening, confirmation, and historical evaluation](assets/hpo/hpo-search.svg)
+
+[Figure provenance](assets/hpo/hpo-search-manifest.json) · [Complete result](../reports/hyperparameter_search/cpu_20261129/result.json) · [All trial states](../reports/hyperparameter_search/cpu_20261129/trials.json) · [Confirmation fits](../reports/hyperparameter_search/cpu_20261129/confirmation.csv)
+
+### Reproduce, load, and audit
+
+The package retains all trial receipts, validation predictions, nine final-fold numerical checkpoints, test predictions, the selected recipe, and an environment receipt. The publisher independently reconstructs the validation ranking, reloads all checkpoints, rescores saved test predictions, and checks every file hash. Screening-seed Transformer and Mixer predictions were also reproduced byte for byte in confirmation.
+
+```bash
+# Run the documented CPU study in a new output directory.
+fts hpo --provider .data/cn --config configs/hpo_cpu.json --output runs/hpo-reproduction
+
+# Verify the published evidence without downloading market data or retraining.
+python scripts/publish_hpo_evidence.py --verify reports/hyperparameter_search/cpu_20261129
+
+# Package a newly completed study, then create its scientific figure.
+python scripts/publish_hpo_evidence.py --study runs/hpo-reproduction --output runs/hpo-evidence
+python scripts/plot_hpo_search.py --study runs/hpo-reproduction --output runs/hpo-figures
+```
+
+Use the recorded source commit and package versions for exact numerical reproduction. The [manual GitHub workflow](../.github/workflows/hyperparameter-search.yml) runs the bounded preset and retains complete or partial state as an Actions artifact; it does not publish model aliases. The full 240-trial GPU preset is provided for a broader experiment and **was not executed for this result**.

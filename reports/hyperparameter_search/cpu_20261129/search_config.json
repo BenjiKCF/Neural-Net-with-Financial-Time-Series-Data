@@ -1,0 +1,83 @@
+{
+  "name": "csi300_neural_hpo_cpu_v1",
+  "release": "2026-11-26",
+  "test_end": "2026-11-23",
+  "train_sessions": 120,
+  "valid_sessions": 20,
+  "test_sessions": 40,
+  "validation_folds": 2,
+  "warmup_sessions": 64,
+  "n_trials": 24,
+  "max_epochs": 6,
+  "min_resource": 2,
+  "confirmation_epochs": 6,
+  "top_k": 2,
+  "search_seed": 42,
+  "confirmation_seeds": [
+    7,
+    42,
+    2026
+  ],
+  "num_threads": 2,
+  "device": "cpu",
+  "pruner": "asha",
+  "timeout_seconds": 1800,
+  "space": {
+    "architectures": [
+      "transformer",
+      "multiscale_residual_mixer",
+      "regime_linear_moe"
+    ],
+    "widths": [
+      16,
+      32
+    ],
+    "depths": [
+      1,
+      2
+    ],
+    "lookbacks": [
+      16,
+      32
+    ],
+    "heads": [
+      2,
+      4
+    ],
+    "optimizers": [
+      "adamw",
+      "radam",
+      "muon"
+    ],
+    "losses": [
+      "mse",
+      "huber",
+      "ic"
+    ],
+    "batch_sizes": [
+      256,
+      512
+    ],
+    "dropouts": [
+      0.0,
+      0.1,
+      0.2
+    ],
+    "schedules": [
+      "constant",
+      "cosine"
+    ],
+    "beta1": [
+      0.9
+    ],
+    "beta2": [
+      0.98,
+      0.999
+    ],
+    "grad_clips": [
+      0.5,
+      1.0,
+      2.0
+    ]
+  }
+}

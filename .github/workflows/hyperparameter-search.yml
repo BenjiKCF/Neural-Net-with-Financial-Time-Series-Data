@@ -1,0 +1,50 @@
+name: Bounded neural hyperparameter search
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: neural-hpo-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  cpu-study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install isolated CPU research dependencies
+        run: |
+          python -m pip install 'torch>=2.5,<3' --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e '.[search,dev]'
+      - name: Verify search and temporal boundaries
+        run: python -m pytest tests/test_hpo.py tests/test_hpo_training.py -q
+      - name: Download the declared verified data snapshot
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: fts download-chenditc --provider .data/cn --release 2026-11-26
+      - name: Run bounded search and validation confirmation
+        run: fts hpo --provider .data/cn --config configs/hpo_cpu.json --output runs/hpo-cpu
+      - name: Package and independently verify completed evidence
+        run: |
+          python scripts/publish_hpo_evidence.py --study runs/hpo-cpu --output runs/hpo-evidence
+          python scripts/publish_hpo_evidence.py --verify runs/hpo-evidence
+      - name: Retain completed and partial study state
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: neural-hpo-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 90
+          path: |
+            runs/hpo-cpu/**
+            runs/hpo-evidence/**
+            !runs/hpo-cpu/mlruns/**
+            !runs/hpo-cpu/**/*.tmp
+          if-no-files-found: error

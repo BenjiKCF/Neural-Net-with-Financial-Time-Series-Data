@@ -135,21 +135,19 @@ Keep new searches in their own output directory. The registered five-seed campai
 
 ## Current verified results
 
-The completed **12-setup CSI300 benchmark** used the **26 November 2026** snapshot and seed **42**. Validation daily Rank IC selected the Temporal Transformer. Its test result did not establish an improvement over simple baselines; none of the 12 setups beat the zero-return forecast on test RMSE.
+The latest bounded CPU search selected **Multiscale Residual Mixer + Muon/AdamW + Huber loss**. It screened 24 configurations, then compared two finalists and the Transformer control across two chronological validation periods and three seeds. The chosen recipe uses **10,137 parameters per model**, versus 30,561 for the control.
 
-| Reference | Validation Rank IC ↑ | Test RMSE ↓ | Test Rank IC ↑ |
+| Forecast | Mean validation Rank IC ↑ | Historical test Rank IC ↑ | Test RMSE ↓ |
 | --- | ---: | ---: | ---: |
-| Zero-return forecast | — | 0.024406 | — |
-| LightGBM | 0.003716 | 0.024414 | -0.004868 |
-| Temporal Transformer, validation-selected | 0.026105 | 0.024527 | -0.001884 |
+| **Selected Mixer** | **0.095866** | **0.045013** | **0.027116** |
+| Transformer control | 0.049811 | -0.026038 | 0.027438 |
+| Zero-return forecast | — | — | 0.027160 |
 
-[Full comparison](reports/chenditc_csi300/comparison.csv) · [Numerical audit](reports/chenditc_csi300/audit.json) · [Native Qlib report](docs/assets/qlib/report.html) · [Search result and reproducibility](docs/hyperparameter-search.md)
+Validation values average six fold/seed fits. Test forecasts use equal three-seed ensembles on **21 September–23 November 2026**, with the same verified 26 November data snapshot and historical CSI300 membership. The Mixer reduces test RMSE by **1.17%** versus the control and **0.16%** versus zero return. This is an exploratory historical improvement; the evaluation period had been inspected in earlier research, and these forecast results do not establish portfolio profitability.
 
-<!-- HPO_RESULT_SUMMARY -->
+[Search protocol, recipe, and interpretation](docs/hyperparameter-search.md#recorded-bounded-search) · [Audited result and checkpoints](reports/hyperparameter_search/cpu_20261129/MODEL_CARD.md) · [Numerical audit](reports/hyperparameter_search/cpu_20261129/audit.json)
 
-Portfolio results are Qlib simulations. Terminated-series and corporate-action valuation remain unresolved, and historical research has not established production readiness. The [acceptance guide](docs/remaining-acceptance.md) distinguishes software delivery, model-quality evidence, accounting, and prospective operation.
-
-Detailed tables, figures, negative findings, and earlier SPX/SPY experiments are preserved in the [research history](docs/research-history.md). The single-seed benchmark, larger registered campaign, and new hyperparameter search retain their own protocols.
+The earlier 12-setup benchmark and SPX/SPY experiments remain in the [research history](docs/research-history.md). The [acceptance guide](docs/remaining-acceptance.md) tracks the separate frozen study, prospective pilot, and unresolved corporate-action accounting.
 
 ## Documentation
 

@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "kind": "concurrent_fixed_control_confirmation",
+  "protocol_sha256": "05b098c05619c71b526ba55d24ca6977519c09d2e6b88a747a7e2f55b012df02",
+  "protocol_file_sha256": "f92f279c5b92bf6bec5b6121ea8000e20478a8d6b004b07f78541c1dff4ba7db",
+  "source_code_sha256": "cf0802117f2862f7494fb0939d520e936dbc73c3d219836c43998dda8b38736c",
+  "source_commit": "3c6758bbd3754189c6bd6649c8797d48cdc1fb39",
+  "source_and_package_identity_verified": true,
+  "provider_fingerprint_verified": true,
+  "candidate": "incumbent",
+  "fold": {
+    "id": "fold-1",
+    "segments": {
+      "train": [
+        "2026-02-24",
+        "2026-08-17"
+      ],
+      "valid": [
+        "2026-08-20",
+        "2026-09-16"
+      ],
+      "test": [
+        "2026-09-21",
+        "2026-11-23"
+      ]
+    },
+    "data_start": "2025-11-14",
+    "tuning_data_end": "2026-09-18",
+    "evaluation_data_end": "2026-11-25"
+  },
+  "config": {
+    "architecture": "transformer",
+    "d_feat": 157,
+    "d_model": 32,
+    "nhead": 4,
+    "num_layers": 2,
+    "dropout": 0.1,
+    "architecture_kwargs": {},
+    "sequence_length": 32,
+    "optimizer": "adamw",
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "decay_mode": "all",
+    "batch_size": 512,
+    "loss": "mse",
+    "huber_delta": 1.0,
+    "ic_weight": 0.1,
+    "grad_clip": 1.0,
+    "schedule": "constant",
+    "warmup_fraction": 0.0,
+    "min_lr_ratio": 0.1,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "momentum": 0.9,
+    "aux_loss_weight": 0.01,
+    "muon_lr": 0.02,
+    "muon_adjust_lr_fn": null
+  },
+  "threads": 2,
+  "device": "cpu",
+  "declared_seeds": [
+    7,
+    42,
+    2026
+  ],
+  "epochs_per_fit": 6,
+  "started_at_utc": "2026-11-29T16:34:20.178541+00:00",
+  "execution_policy": "Only the predeclared fixed incumbent is computed concurrently. No validation results are fed to the sampler. No test segment is prepared or read. Completed fits are atomically promoted only while shortlist.json and the target fit directory are absent; promotion stops after shortlist creation.",
+  "preparation": {
+    "started_at_utc": "2026-11-29T16:34:20.184803+00:00",
+    "completed_at_utc": "2026-11-29T16:36:14.435198+00:00"
+  },
+  "fits": [
+    {
+      "seed": 7,
+      "started_at_utc": "2026-11-29T16:36:14.452708+00:00",
+      "status": "promoted",
+      "threads": 2,
+      "completed_at_utc": "2026-11-29T16:38:36.964042+00:00",
+      "fit_seconds": 141.41144113300106,
+      "validation": {
+        "prediction_count": 5998,
+        "evaluated_count": 5987,
+        "unavailable_label_count": 11,
+        "rmse": 0.021188758487945433,
+        "mae": 0.014622712462176463,
+        "zero_return_rmse": 0.02080419659614563,
+        "directional_accuracy": 0.5149490562886253,
+        "pooled_pearson_correlation": 0.04831429758375109,
+        "ic": 0.04920921431532467,
+        "rank_ic": 0.04420717142447349,
+        "ic_ir": 0.23287458041686818,
+        "rank_ic_ir": 0.2529118205352538,
+        "ic_days": 20,
+        "rank_ic_days": 20
+      },
+      "parameter_count": 30561,
+      "best_epoch": 3,
+      "promoted_at_utc": "2026-11-29T16:38:36.964474+00:00",
+      "atomic_promotion": true,
+      "promoted_relative_path": "confirmation/incumbent/fold-1/seed-7"
+    },
+    {
+      "seed": 42,
+      "started_at_utc": "2026-11-29T16:43:22.714367+00:00",
+      "status": "promoted",
+      "threads": 2,
+      "phase": "guarded_continuation",
+      "fit_seconds": 131.6429624100001,
+      "validation": {
+        "prediction_count": 5998,
+        "evaluated_count": 5987,
+        "unavailable_label_count": 11,
+        "rmse": 0.021343033903995605,
+        "mae": 0.014803957602083168,
+        "zero_return_rmse": 0.02080419659614563,
+        "directional_accuracy": 0.5274761984299315,
+        "pooled_pearson_correlation": 0.09138882439263728,
+        "ic": 0.06355314781032446,
+        "rank_ic": 0.0769220152566806,
+        "ic_ir": 0.44437784964001725,
+        "rank_ic_ir": 0.5486901141037667,
+        "ic_days": 20,
+        "rank_ic_days": 20
+      },
+      "parameter_count": 30561,
+      "best_epoch": 6,
+      "completed_at_utc": "2026-11-29T16:45:35.108191252+00:00",
+      "completion_time_basis": "Recovered from completed fit.json filesystem mtime after receipt serialization failure",
+      "promotion_observed_at_utc": "2026-11-29T16:49:59.357197+00:00",
+      "atomic_promotion": true,
+      "promoted_relative_path": "confirmation/incumbent/fold-1/seed-42",
+      "promotion_guard": {
+        "guard": "readable_fold0_rows_incomplete_before_atomic_rename",
+        "passed_in_helper": true,
+        "detailed_timestamp_lost_to_receipt_serialization_failure": true
+      },
+      "screening_seed_42_rank_ic_check": {
+        "expected": 0.0769220152566806,
+        "observed": 0.0769220152566806,
+        "matched": true
+      }
+    },
+    {
+      "seed": 2026,
+      "started_at_utc": "2026-11-29T16:53:21.895295+00:00",
+      "status": "promoted",
+      "threads": 2,
+      "phase": "guarded_continuation",
+      "completed_at_utc": "2026-11-29T16:57:00.321050+00:00",
+      "fit_seconds": 217.27433720299996,
+      "validation": {
+        "prediction_count": 5998,
+        "evaluated_count": 5987,
+        "unavailable_label_count": 11,
+        "rmse": 0.020783308288037167,
+        "mae": 0.01445379249485544,
+        "zero_return_rmse": 0.02080419659614563,
+        "directional_accuracy": 0.5181225989644229,
+        "pooled_pearson_correlation": 0.0700778548867463,
+        "ic": 0.057693178265200686,
+        "rank_ic": 0.056995189321619455,
+        "ic_ir": 0.33269377950613294,
+        "rank_ic_ir": 0.3723672645807207,
+        "ic_days": 20,
+        "rank_ic_days": 20
+      },
+      "parameter_count": 30561,
+      "best_epoch": 2,
+      "promotion_guard": {
+        "safe": true,
+        "guard": "fold0_rows_incomplete",
+        "fold0_rows": 6,
+        "expected_fold0_rows": 9,
+        "checked_at_utc": "2026-11-29T16:57:00.325171+00:00"
+      },
+      "promoted_at_utc": "2026-11-29T16:57:00.325938+00:00",
+      "atomic_promotion": true,
+      "promoted_relative_path": "confirmation/incumbent/fold-1/seed-2026"
+    }
+  ],
+  "status": "completed",
+  "completed_at_utc": "2026-11-29T16:57:00.333257+00:00",
+  "recovery_events": [
+    {
+      "at_utc": "2026-11-29T16:41:06.123025+00:00",
+      "original_status": "failed",
+      "error": "TypeError: Object of type float32 is not JSON serializable",
+      "scope": "stdout logging after successful completed-fit atomic promotion",
+      "verified_checkpoint_seed": 7,
+      "verified_checkpoint_and_fit_identity": true,
+      "action": "JSON logger accepts NumPy scalar metrics; continue fixed seeds with refined fold-0 guard"
+    },
+    {
+      "at_utc": "2026-11-29T16:49:59.357197+00:00",
+      "error": "TypeError: Object of type bool_ is not JSON serializable",
+      "scope": "Receipt serialization after completed seed42 fit was atomically promoted",
+      "checkpoint_seed": 42,
+      "checkpoint_and_fit_identity_verified": true,
+      "screening_rank_ic_reproduced_exactly": true,
+      "prior_continuation_started_at_utc": "2026-11-29T16:41:09.985992+00:00",
+      "prior_continuation_preparation": {
+        "started_at_utc": "2026-11-29T16:41:09.991969+00:00",
+        "completed_at_utc": "2026-11-29T16:43:22.696486+00:00"
+      },
+      "action": "Convert all NumPy receipt scalars to Python primitives and continue final fixed seed"
+    }
+  ],
+  "original_worker_terminal_status": "stopped_after_receipt_error",
+  "continuation_started_at_utc": "2026-11-29T16:50:05.594792+00:00",
+  "continuation_policy": "Promotion after shortlist is allowed only while confirmation.csv is absent or readable with fewer than all declared fold-0 rows. The root processes all fold-0 fits before preparing fold-1. Read failures prohibit promotion; target paths are never overwritten.",
+  "continuation_preparation": {
+    "started_at_utc": "2026-11-29T16:50:05.618345+00:00",
+    "completed_at_utc": "2026-11-29T16:53:21.867556+00:00"
+  },
+  "final_verification": {
+    "checked_at_utc": "2026-11-29T16:59:56.369552+00:00",
+    "source_and_core_packages_still_match_protocol": true,
+    "checkpoints": [
+      {
+        "seed": 7,
+        "history_epochs": 6,
+        "weights_sha256": "de2e24477ea602cb8e92fe3e263c4be7b859a5fd3efecd10219844a08a6b8f5a",
+        "configuration_seed_and_numeric_checkpoint_verified": true
+      },
+      {
+        "seed": 42,
+        "history_epochs": 6,
+        "weights_sha256": "a04582311a583afbe007468611a07ccbde2c01cc45e0c9fa1a69798de1ae56c3",
+        "configuration_seed_and_numeric_checkpoint_verified": true
+      },
+      {
+        "seed": 2026,
+        "history_epochs": 6,
+        "weights_sha256": "d600679df116249f65fee3942fd3acf5907eb063538078f30f5648451aee7d36",
+        "configuration_seed_and_numeric_checkpoint_verified": true
+      }
+    ],
+    "seed42_validation_predictions_byte_identical_to_screening": true,
+    "seed42_validation_daily_byte_identical_to_screening": true,
+    "no_test_data_prepared_or_read": true
+  }
+}

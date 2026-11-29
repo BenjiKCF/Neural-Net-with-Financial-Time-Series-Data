@@ -1,0 +1,29 @@
+{
+  "protocol_sha256": "05b098c05619c71b526ba55d24ca6977519c09d2e6b88a747a7e2f55b012df02",
+  "completed_at_utc": "2026-11-29T17:06:38.079024+00:00",
+  "selected": "trial-0023",
+  "plotted_confirmation_candidates": [
+    "incumbent",
+    "trial-0023",
+    "trial-0008"
+  ],
+  "trial_states": {
+    "COMPLETE": 9,
+    "PRUNED": 15
+  },
+  "inputs": {
+    "result.json": "35b1cacadadb6a69f96e063ff24020f3a88be39fe1dbf68d2ca6a287a9db08bf",
+    "protocol.json": "f92f279c5b92bf6bec5b6121ea8000e20478a8d6b004b07f78541c1dff4ba7db",
+    "selection_lock.json": "c5e9251c847a05518fbe9a0940e9989b58cd23d53d3c32255b3b0c25a8d7edbf",
+    "trials.json": "1e75ee9a4661f77f6229add37776463b6a16dc728a781b498df49abd14a51c46",
+    "confirmation.csv": "b623824d544c3ca7b7f2bbf9a163e046e8241f890b09d246f42d96184a718b9f",
+    "test-daily-trial-0023.csv": "919bc444b7dba7148556f183e0315978b027931ea1a43bb8c91e76d02e4f2f86",
+    "test-daily-incumbent.csv": "37b3e4d85d391313e6a5b4165d82d5ac5d9c5314272c5cc077311bb4ac3e1aae"
+  },
+  "script_sha256": "d5b6f102287526e1e3d4b79cea345692085aaa1ee9c24d6d3cd4bc60f600a3fe",
+  "outputs": {
+    "hpo-search.svg": "18013981e2f11e54d58c0cd7465d9e718a274b1ebc51dea8c06d447e0fb03553",
+    "hpo-search.png": "8f9048127bf06c067eba1da2e901dee8a61de45be4aa643b6069c05b28d622a4"
+  },
+  "interpretation": "Pruned points show their best observed scores; budgets differ and some reached the final epoch. Confirmation points are development fits.\nHistorical evaluation is exploratory: prior inspection and model selection are not adjusted for by the paired interval."
+}

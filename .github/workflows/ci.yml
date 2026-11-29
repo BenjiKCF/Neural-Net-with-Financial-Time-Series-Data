@@ -45,6 +45,8 @@ jobs:
         run: fts backtest --predictions reports/financial_research/predictions.csv --spy-csv reports/financial_research/spy_prices.csv --output runs/ci-backtest
       - name: Audit recorded ES and weight-edit experiment
         run: python scripts/audit_posttraining.py --evidence reports/paper_posttraining
+      - name: Verify recorded neural hyperparameter search
+        run: python scripts/publish_hpo_evidence.py --verify reports/hyperparameter_search/cpu_20261129
       - name: Verify complete rolling research evidence
         run: |
           mkdir -p runs/ci-evidence

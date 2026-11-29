@@ -145,7 +145,7 @@ The latest bounded CPU search selected **Multiscale Residual Mixer + Muon/AdamW 
 
 Validation values average six fold/seed fits. Test forecasts use equal three-seed ensembles on **21 September–23 November 2026**, with the same verified 26 November data snapshot and historical CSI300 membership. The Mixer reduces test RMSE by **1.17%** versus the control and **0.16%** versus zero return. This is an exploratory historical improvement; the evaluation period had been inspected in earlier research, and these forecast results do not establish portfolio profitability.
 
-[Search protocol, recipe, and interpretation](docs/hyperparameter-search.md#recorded-bounded-search) · [Audited result and checkpoints](reports/hyperparameter_search/cpu_20261129/MODEL_CARD.md) · [Numerical audit](reports/hyperparameter_search/cpu_20261129/audit.json)
+[Search protocol, recipe, and interpretation](docs/hyperparameter-search.md#recorded-result) · [Audited result and checkpoints](reports/hyperparameter_search/cpu_20261129/MODEL_CARD.md) · [Numerical audit](reports/hyperparameter_search/cpu_20261129/audit.json)
 
 The earlier 12-setup benchmark and SPX/SPY experiments remain in the [research history](docs/research-history.md). The [acceptance guide](docs/remaining-acceptance.md) tracks the separate frozen study, prospective pilot, and unresolved corporate-action accounting.
 

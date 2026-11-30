@@ -47,6 +47,11 @@ jobs:
         run: python scripts/audit_posttraining.py --evidence reports/paper_posttraining
       - name: Verify recorded neural hyperparameter search
         run: python scripts/publish_hpo_evidence.py --verify reports/hyperparameter_search/cpu_20261129
+      - name: Verify completed Stage 2 evidence and descriptive comparison
+        run: |
+          python scripts/publish_hpo_evidence.py --verify reports/hyperparameter_search/stage2_20261130
+          mkdir -p runs/ci-evidence
+          python scripts/compare_hpo_forecasts.py --left reports/hyperparameter_search/cpu_20261129 --right reports/hyperparameter_search/stage2_20261130 --output runs/ci-evidence/stage2-comparison.json
       - name: Verify complete rolling research evidence
         run: |
           mkdir -p runs/ci-evidence

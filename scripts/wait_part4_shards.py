@@ -19,9 +19,10 @@ def main():
     args = parser.parse_args()
     if args.run_id < 1 or not 1 <= args.timeout_seconds <= 10800:
         parser.error("Use a positive run ID and a timeout up to three hours")
-    repository = os.environ["GITHUB_REPOSITORY"]
-    if repository != "BenjiKCF/Neural-Net-with-Financial-Time-Series-Data":
+    # Keep the original project restriction when its repository name changes.
+    if os.environ.get("GITHUB_REPOSITORY_ID") != "85841405":
         raise ValueError("This continuation targets the declared research repository only")
+    repository = os.environ["GITHUB_REPOSITORY"]
     headers = {"Authorization": "Bearer " + os.environ["GITHUB_TOKEN"],
                "Accept": "application/vnd.github+json", "User-Agent": "part4-result-continuation"}
     base = f"https://api.github.com/repos/{repository}/actions/runs/{args.run_id}"

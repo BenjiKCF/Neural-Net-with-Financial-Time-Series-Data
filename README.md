@@ -1,12 +1,12 @@
-# Neural Networks with Financial Time-Series Data
+# MIRA — Multiscale Investment Research Architecture
 
-![Financial Time-Series Lab: Qlib workflows, compact architectures, reproducible results](docs/assets/hero.svg)
+![MIRA — Multiscale Investment Research Architecture: Qlib workflows, compact models, reproducible results](docs/assets/hero.svg)
 
-[![CI](https://github.com/BenjiKCF/Neural-Net-with-Financial-Time-Series-Data/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/BenjiKCF/Neural-Net-with-Financial-Time-Series-Data/actions/workflows/ci.yml)
+[![CI](https://github.com/BenjiKCF/MIRA/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/BenjiKCF/MIRA/actions/workflows/ci.yml)
 [![Python 3.10–3.12](https://img.shields.io/badge/Python-3.10%E2%80%933.12-3776AB?logo=python&logoColor=white)](docs/getting-started.md)
 [![Qlib 0.9.7](https://img.shields.io/badge/Qlib-0.9.7-14b8a6)](https://github.com/microsoft/qlib)
 
-**A Python research framework for training financial forecasters, comparing models, and evaluating stock portfolios.** It combines PyTorch models with Qlib data, chronological evaluation, portfolio simulation, and native diagnostic charts.
+**MIRA is a Python research framework for training financial forecasters, comparing models, and evaluating stock portfolios.** It combines PyTorch models with Qlib data, chronological evaluation, portfolio simulation, and native diagnostic charts.
 
 Start with an offline CPU demo, then use a verified daily market-data snapshot or import your own OHLCV data. Each research workflow saves its configuration, predictions, metrics, and provenance so results can be inspected and reproduced.
 
@@ -19,15 +19,15 @@ Use **Python 3.10–3.12**; Python 3.12 is recommended. The CLI supports CPU and
 On Linux or macOS, from a terminal:
 
 ```bash
-git clone https://github.com/BenjiKCF/Neural-Net-with-Financial-Time-Series-Data.git
-cd Neural-Net-with-Financial-Time-Series-Data
+git clone https://github.com/BenjiKCF/MIRA.git
+cd MIRA
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -e ".[neural,visualization]"
 ```
 
-On macOS, install the `libomp` runtime as described in the setup guide before installing LightGBM. You can also [download the project ZIP](https://github.com/BenjiKCF/Neural-Net-with-Financial-Time-Series-Data/archive/refs/heads/master.zip) and run the installation commands from its extracted folder.
+On macOS, install the `libomp` runtime as described in the setup guide before installing LightGBM. You can also [download the project ZIP](https://github.com/BenjiKCF/MIRA/archive/refs/heads/master.zip) and run the installation commands from its extracted folder.
 
 | Extra | Enables |
 | --- | --- |
@@ -152,13 +152,12 @@ one-day test Rank IC (0.034526), while all seven paired ablation intervals
 included zero. The Transformer had the lowest test RMSE (0.025623).
 [Full results and uncertainty](docs/part4-full-results.md) ·
 [Independent training audit](reports/part4/training_receipt_audit.json) ·
-[Verified completion workflow](https://github.com/BenjiKCF/Neural-Net-with-Financial-Time-Series-Data/actions/runs/46433952103).
+[Verified completion workflow](https://github.com/BenjiKCF/MIRA/actions/runs/46433952103).
 
-Suggested project name: **MIRA — Multiscale Investment Research Architecture**.
 
 ## Current verified results
 
-The latest bounded CPU search selected **Multiscale Residual Mixer + Muon/AdamW + Huber loss**. It screened 24 configurations, then compared two finalists and the Transformer control across two chronological validation periods and three seeds. The chosen recipe uses **10,137 parameters per model**, versus 30,561 for the control.
+The recorded 24-trial CPU search selected **Multiscale Residual Mixer + Muon/AdamW + Huber loss**. It screened 24 configurations, then compared two finalists and the Transformer control across two chronological validation periods and three seeds. The chosen recipe uses **10,137 parameters per model**, versus 30,561 for the control.
 
 | Forecast | Mean validation Rank IC ↑ | Historical test Rank IC ↑ | Test RMSE ↓ |
 | --- | ---: | ---: | ---: |

@@ -1,4 +1,4 @@
-# Part 4: completed matched comparison
+# MIRA Part 4: completed matched comparison
 
 **Validation selected `mixer_adamw_matched`.** All nine declared variants completed 2 folds × 5 seeds × 12 epochs on the frozen 26 November 2026 Qlib provider.
 

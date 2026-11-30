@@ -16,7 +16,7 @@ def main():
     result = json.loads((args.evidence / "result.json").read_text())
     protocol = json.loads((args.evidence / "protocol.json").read_text())
     cfg = protocol["config"]
-    rows = ["# Part 4: completed matched comparison", "",
+    rows = ["# MIRA Part 4: completed matched comparison", "",
             f"**Validation selected `{result['selected']}`.** All nine declared variants completed "
             f"{cfg['validation_folds']} folds × {len(cfg['seeds'])} seeds × {cfg['epochs']} epochs "
             "on the frozen 26 November 2026 Qlib provider.", "",

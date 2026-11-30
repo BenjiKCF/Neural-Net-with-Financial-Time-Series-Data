@@ -146,6 +146,8 @@ def test_original_artifact_symlink_rejected(originals):
 
 @pytest.fixture
 def aggregate_fixture(originals, tmp_path, monkeypatch):
+    registered_packages = shards._read(EVIDENCE / "protocol.json")["packages"]
+
     def provider_receipt(provider, common):
         raw = shards._read(EVIDENCE / "protocol.json")["source"]
         return {
@@ -179,6 +181,10 @@ def aggregate_fixture(originals, tmp_path, monkeypatch):
 
     monkeypatch.setattr(shards, "_verify_provider", provider_receipt)
     monkeypatch.setattr(shards, "_evaluate", recorded_evaluation)
+    # This fixture reuses recorded predictions to test custody, not numerical
+    # inference under the CI interpreter. Supply its registered environment at
+    # the same test boundary; real aggregation must still require exact versions.
+    monkeypatch.setattr(shards, "_versions", lambda: copy.deepcopy(registered_packages))
     output = tmp_path / "aggregate"
     result = shards.aggregate_part4_shards(
         tmp_path / "provider", originals, output, source_snapshot=EVIDENCE / "source"
@@ -222,6 +228,8 @@ def test_rehashed_stale_claims_remain_rejected(aggregate_fixture, mutation):
 
 def test_provider_byte_mismatch_blocks_before_output(originals, tmp_path, monkeypatch):
     _, _, common = shards._read_originals(roots(originals))
+    # Reach the provider-integrity gate independently of CI package versions.
+    monkeypatch.setattr(shards, "_versions", lambda: copy.deepcopy(common["packages"]))
     provider = tmp_path / "provider"
     provider.mkdir()
     _save_json(provider / "metadata.json", shards._read(EVIDENCE / "protocol.json")["source"])
@@ -234,6 +242,19 @@ def test_provider_byte_mismatch_blocks_before_output(originals, tmp_path, monkey
             provider, originals, output, source_snapshot=EVIDENCE / "source"
         )
     assert not output.exists()
+
+
+def test_production_runtime_check_rejects_actual_package_mismatch():
+    actual_packages = shards._versions()
+    registered_packages = actual_packages | {
+        "torch": actual_packages["torch"] + ".not-the-registered-build"
+    }
+    code = {"part4_training.py": "unchanged-training-code"}
+    common = {"code": code, "packages": registered_packages}
+    # No runtime seam is replaced here: the production check reads the actual
+    # installed packages and must reject a different registered Torch build.
+    with pytest.raises(ValueError, match="package versions differ"):
+        shards._compare_source_runtime(common, code)
 
 
 def test_metrics_check_ic_and_constant_day_coverage():

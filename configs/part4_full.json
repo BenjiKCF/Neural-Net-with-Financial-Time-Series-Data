@@ -1,0 +1,15 @@
+{
+  "name": "part4_matched_five_seed_v1",
+  "release": "2026-11-26",
+  "test_end_requested": "2026-11-23",
+  "train_sessions": 120,
+  "valid_sessions": 20,
+  "test_sessions": 40,
+  "validation_folds": 2,
+  "warmup_sessions": 64,
+  "sequence_length": 32,
+  "epochs": 12,
+  "seeds": [7, 42, 101, 913, 2026],
+  "num_threads": 2,
+  "device": "cpu"
+}

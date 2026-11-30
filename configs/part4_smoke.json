@@ -1,0 +1,15 @@
+{
+  "name": "part4_real_data_execution_check_v1",
+  "release": "2026-11-26",
+  "test_end_requested": "2026-11-23",
+  "train_sessions": 120,
+  "valid_sessions": 20,
+  "test_sessions": 40,
+  "validation_folds": 1,
+  "warmup_sessions": 64,
+  "sequence_length": 32,
+  "epochs": 2,
+  "seeds": [42],
+  "num_threads": 2,
+  "device": "cpu"
+}

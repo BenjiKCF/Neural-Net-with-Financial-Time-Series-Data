@@ -133,6 +133,18 @@ The search uses chronological validation for selection. Saved trials and the sel
 
 Keep new searches in their own output directory. The registered five-seed campaign and prospective operations pilot have separate protocols and acceptance criteria; see [current work and remaining requirements](docs/remaining-acceptance.md).
 
+### Experiment with Mixer routing, loops, ranking and multiple horizons
+
+The independent **Part 4** workflow compares nine fixed variants, including a Mixer–MoE hybrid, a weight-sharing looped Mixer, Huber plus same-date ranking, matched Muon/AdamW updates, and joint 1/5/10-day return heads.
+
+```bash
+fts part4 --provider .data/cn --config configs/part4_cpu.json --output runs/part4-cpu
+```
+
+The looped Mixer keeps **10,137 parameters** while making three passes through the same block. All variants use identical date splits and date batching; the optimizer ablation also verifies identical initialization, parameter-group learning rates and batch order. The 10-day target requires an eleven-session purge, so the frozen snapshot supports a shared final signal date of **11 November 2026**. These results need their own retrained controls and cannot be compared directly with the older table below.
+
+[Part 4 guide, exact recipes and evaluation rules](docs/part4-neural-research.md) · [90-fit five-seed preset](configs/part4_full.json) · [Parallel research workflow](.github/workflows/part4-neural-research.yml)
+
 ## Current verified results
 
 The latest bounded CPU search selected **Multiscale Residual Mixer + Muon/AdamW + Huber loss**. It screened 24 configurations, then compared two finalists and the Transformer control across two chronological validation periods and three seeds. The chosen recipe uses **10,137 parameters per model**, versus 30,561 for the control.
@@ -157,6 +169,7 @@ The earlier 12-setup benchmark and SPX/SPY experiments remain in the [research h
 | Configure data, features, models, and portfolio costs | [Workflow guide](docs/workflow-guide.md) |
 | Reproduce CSI300 and interpret Qlib charts | [Benchmark guide](docs/chenditc-benchmark.md) |
 | Run and assess hyperparameter optimization | [Search guide and results](docs/hyperparameter-search.md) |
+| Compare hybrid/looped Mixers, ranking, optimizers and return horizons | [Part 4 experiments](docs/part4-neural-research.md) |
 | Understand the architecture adaptations | [DeepSeek](docs/architectures/deepseek.md) · [GLM/Qwen](docs/architectures/glm_qwen.md) · [TimesFM](docs/architectures/timesfm.md) · [Financial models](docs/architectures/financial.md) |
 | Evaluate rolling folds and cross-sectional models | [Rolling screen](docs/rolling-screening.md) · [Blends](docs/rolling-blend.md) · [Cross-sectional architectures](docs/architectures/cross-sectional.md) |
 | Run inference, monitoring, or paper workflows | [Operations](docs/production-operation.md) · [Implementation map](docs/production-implementation.md) |

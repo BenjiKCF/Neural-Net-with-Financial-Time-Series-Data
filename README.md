@@ -1,4 +1,4 @@
-# Neural Networks with Financial Time-Series Data
+# MIRA — Multiscale Investment Research Architecture
 
 ![Financial Time-Series Lab: Qlib workflows, compact architectures, reproducible results](docs/assets/hero.svg)
 

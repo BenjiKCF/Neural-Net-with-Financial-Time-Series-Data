@@ -29,6 +29,13 @@ def _parser() -> argparse.ArgumentParser:
     part4.add_argument("--output", type=Path, required=True)
     part4.add_argument("--phase", choices=["register", "train", "evaluate", "all"], default="all")
     part4.add_argument("--arms", nargs="+", help="Training-only shard of declared variants")
+    part4_aggregate = commands.add_parser(
+        "part4-aggregate", help="Verify original training shards, lock selection and evaluate"
+    )
+    part4_aggregate.add_argument("--provider", type=Path, required=True)
+    part4_aggregate.add_argument("--shards", type=Path, required=True)
+    part4_aggregate.add_argument("--output", type=Path, required=True)
+    part4_aggregate.add_argument("--source-snapshot", type=Path, required=True)
     hpo = commands.add_parser("hpo", help="Run a sealed, resumable neural hyperparameter study")
     hpo.add_argument("--provider", type=Path, required=True)
     hpo.add_argument("--config", type=Path, required=True)
@@ -333,6 +340,13 @@ def main(argv: list[str] | None = None) -> int:
                 json.loads(args.config.read_text()),
                 phase=args.phase,
                 arms=args.arms,
+            )
+            print(json.dumps(result, indent=2, default=str))
+        elif args.command == "part4-aggregate":
+            from financial_ts.part4_shards import aggregate_part4_shards
+
+            result = aggregate_part4_shards(
+                args.provider, args.shards, args.output, source_snapshot=args.source_snapshot
             )
             print(json.dumps(result, indent=2, default=str))
         elif args.command == "hpo":

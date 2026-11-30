@@ -1,0 +1,31 @@
+{
+  "checked_at_utc": "2026-11-30T13:58:12.012367+00:00",
+  "original_source_commit": "8a8a2a8aec4a6263b4c6de2684b68620429ccb22",
+  "original_smoke_evidence": "reports/part4/execution_20261130",
+  "original_protocol_sha256": "8e64530ed0196841736ecbf72581bb4ddb100ff6bac3f5e4aaaa32e5e4aa56b8",
+  "recovered_manifest_audit": {
+    "status": "verified",
+    "kind": "financial_ts.part4_shards.v1",
+    "files": 221,
+    "fits": 9,
+    "original_protocols": 9,
+    "selected": "transformer",
+    "protocol_sha256": "d8b51b0692afc339c29d787cf60e9704e6ab0c0a516b3a3897cddde833efd77d"
+  },
+  "recovered_manifest_sha256": "b60d243daf263d7eba0c5b5e0519cba4d73242bc094c3f8dd968cbfdb382e0ad",
+  "selected_arm_exact": true,
+  "validation_rank_ic_and_order_exact": true,
+  "all_test_metrics_exact": true,
+  "paired_test_intervals_exact": true,
+  "maximum_validation_numeric_difference": 2.525757381022231e-15,
+  "validation_absolute_tolerance": 1e-12,
+  "explanation": "Only recomputed validation RMSE changes at CSV serialization precision; original source, fits and protocols are preserved without retraining.",
+  "targeted_tests": {
+    "passed": 108,
+    "failed": 0,
+    "seconds": 19.65
+  },
+  "lint": "passed",
+  "training_run_id": 46426960492,
+  "continuation": "Existing original shards only; no cancelled or repeated fits."
+}

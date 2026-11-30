@@ -1,0 +1,94 @@
+name: Complete and retain Part 4 results
+
+on:
+  workflow_dispatch:
+    inputs:
+      training_run_id:
+        description: Existing Part 4 training run; original fits are never repeated
+        required: true
+        default: '46426960492'
+  push:
+    branches: ['codex/part4-neural-research-20261130']
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: part4-results-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  complete:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[complete-part4]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install matching numerical environment
+        run: |
+          python -m pip install 'torch==2.15.0' --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e '.[search,dev,visualization]' 'numpy==1.26.4' 'pandas==2.3.3' 'scipy==1.17.1' 'optuna==4.9.0'
+      - name: Test original-shard custody and source identity
+        run: python -m pytest tests/test_part4_shards.py tests/test_part4_provenance.py tests/test_part4.py -q
+      - name: Wait for the existing nine training artifacts
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PART4_TRAINING_RUN_ID: ${{ inputs.training_run_id || '46426960492' }}
+        run: python scripts/wait_part4_shards.py --run-id "$PART4_TRAINING_RUN_ID"
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.training_run_id || '46426960492' }}
+          pattern: part4-fit-*
+          path: runs/original-shards
+          merge-multiple: false
+      - name: Retrieve the same frozen provider
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: fts download-chenditc --provider .data/cn --release 2026-11-26
+      - name: Aggregate original fits without changing their receipts
+        run: fts part4-aggregate --provider .data/cn --shards runs/original-shards --output runs/part4-complete --source-snapshot reports/part4/execution_20261130/source
+      - name: Verify, retain and visualize completed evidence
+        run: |
+          python -c "from financial_ts.part4_shards import verify_part4_shards; print(verify_part4_shards('runs/part4-complete'))"
+          mkdir -p reports/part4
+          test ! -e reports/part4/full_20261130
+          cp -a runs/part4-complete reports/part4/full_20261130
+          python scripts/plot_part4.py --sharded --evidence reports/part4/full_20261130 --output docs/assets/part4/full-comparison
+          python scripts/render_part4_summary.py --evidence reports/part4/full_20261130 --output docs/part4-full-results.md
+      - name: Retain artifacts even if branch publication is interrupted
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: part4-verified-completion-${{ github.run_id }}
+          retention-days: 90
+          path: |
+            runs/part4-complete/**
+            reports/part4/full_20261130/**
+            docs/assets/part4/full-comparison.*
+            docs/part4-full-results.md
+          if-no-files-found: warn
+      - name: Publish completed evidence to the same research branch
+        env:
+          PART4_RESULT_BRANCH: codex/part4-neural-research-20261130
+        run: |
+          test "$GITHUB_REF" = "refs/heads/$PART4_RESULT_BRANCH"
+          git fetch origin "$PART4_RESULT_BRANCH"
+          git worktree add --detach /tmp/part4-publication "origin/$PART4_RESULT_BRANCH"
+          test ! -e /tmp/part4-publication/reports/part4/full_20261130
+          mkdir -p /tmp/part4-publication/reports/part4 /tmp/part4-publication/docs/assets/part4
+          cp -a reports/part4/full_20261130 /tmp/part4-publication/reports/part4/
+          cp docs/assets/part4/full-comparison.* /tmp/part4-publication/docs/assets/part4/
+          cp docs/part4-full-results.md /tmp/part4-publication/docs/
+          git -C /tmp/part4-publication config user.name 'github-actions[bot]'
+          git -C /tmp/part4-publication config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -C /tmp/part4-publication add reports/part4/full_20261130 docs/assets/part4/full-comparison.json docs/assets/part4/full-comparison.svg docs/assets/part4/full-comparison.png docs/part4-full-results.md
+          git -C /tmp/part4-publication commit -m 'Retain completed Part 4 five-seed evidence and validation-selected comparison'
+          git -C /tmp/part4-publication push origin "HEAD:refs/heads/$PART4_RESULT_BRANCH"

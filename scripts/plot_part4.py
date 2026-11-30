@@ -30,8 +30,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--evidence", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True, help="Figure prefix without extension")
+    parser.add_argument("--sharded", action="store_true", help="Use the preserved-shard evidence format")
     args = parser.parse_args()
-    audit = verify_part4_evidence(args.evidence)
+    if args.sharded:
+        from financial_ts.part4_shards import verify_part4_shards
+        audit = verify_part4_shards(args.evidence)
+    else:
+        audit = verify_part4_evidence(args.evidence)
     result = json.loads((args.evidence / "result.json").read_text())
     protocol = json.loads((args.evidence / "protocol.json").read_text())
     cfg = protocol["config"]

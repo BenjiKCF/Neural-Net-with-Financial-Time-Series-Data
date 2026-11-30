@@ -73,18 +73,19 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           pattern: part4-fit-*
-          path: runs/part4
-          merge-multiple: true
+          path: runs/part4-shards
+          merge-multiple: false
       - name: Retrieve the same frozen release
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: fts download-chenditc --provider .data/cn --release 2026-11-26
       - name: Verify all 90 fits, lock validation selection and evaluate all fixed arms
-        run: fts part4 --provider .data/cn --config configs/part4_full.json --output runs/part4 --phase evaluate
-      - name: Package and independently recompute evidence
         run: |
-          python scripts/publish_part4_evidence.py --study runs/part4 --output runs/part4-evidence
-          python scripts/publish_part4_evidence.py --verify runs/part4-evidence
+          mkdir -p runs/part4-training-source
+          git archive HEAD:src/financial_ts | tar -x -C runs/part4-training-source
+          fts part4-aggregate --provider .data/cn --shards runs/part4-shards --output runs/part4-complete --source-snapshot runs/part4-training-source
+      - name: Package and independently recompute evidence
+        run: python -c "from financial_ts.part4_shards import verify_part4_shards; print(verify_part4_shards('runs/part4-complete'))"
       - name: Retain complete comparison and checkpoints
         if: always()
         uses: actions/upload-artifact@v4
@@ -92,8 +93,5 @@ jobs:
           name: part4-complete-${{ github.run_id }}-${{ github.run_attempt }}
           retention-days: 90
           path: |
-            runs/part4-evidence/**
-            runs/part4/result.json
-            runs/part4/selection_lock.json
-            runs/part4/validation_fits.csv
+            runs/part4-complete/**
           if-no-files-found: warn

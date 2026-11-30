@@ -26,6 +26,7 @@ from filelock import FileLock
 
 from financial_ts.hpo import _code_identity, _digest, _now, _paired_interval, _save_json
 from financial_ts.part4_data import HORIZONS, make_part4_folds, prepare_part4_dataset
+from financial_ts.part4_provenance import immutable_source_identity, protocol_identity_fields
 from financial_ts.workflow import _provider_fingerprint, _read_calendar
 
 BASELINE = {
@@ -196,7 +197,7 @@ def register_part4(provider, output, config):
         "arms": experiment_arms(),
         "folds": make_part4_folds(calendar, config),
         "provider": _provider_fingerprint(provider),
-        "source": metadata,
+        "source": immutable_source_identity(metadata),
         "code": _code_identity(),
         "packages": _versions(),
         "selection": "Maximum equally weighted mean validation 1-day daily RankIC over "
@@ -233,6 +234,7 @@ def register_part4(provider, output, config):
         **identity,
         "identity_sha256": digest,
         "registered_at_utc": _now(),
+        "source_acquisition": metadata,
         "source_commit": commit.stdout.strip(),
         "hardware": {"platform": platform.platform(), "logical_cpus": os.cpu_count()},
     }
@@ -798,11 +800,7 @@ def verify_part4_evidence(root):
     protocol = json.loads((root / "protocol.json").read_text())
     if protocol["identity_sha256"] != manifest["protocol_sha256"]:
         raise ValueError("Manifest protocol mismatch")
-    identity = {
-        key: value
-        for key, value in protocol.items()
-        if key not in {"identity_sha256", "registered_at_utc", "source_commit", "hardware"}
-    }
+    identity = protocol_identity_fields(protocol)
     if _digest(identity) != protocol["identity_sha256"]:
         raise ValueError("Registered protocol identity checksum mismatch")
     sources = {

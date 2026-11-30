@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "kind": "external_scheduler_publication_blocker",
+  "recorded_at_utc": "2026-11-30T11:17:32Z",
+  "local_session": "2026-11-30",
+  "timezone": "Asia/Hong_Kong",
+  "protocol_id": "e0130e4dbcb1e6a8240e1ce91e428623775c052e95f39c57b5cf83a5ccaf1edb",
+  "phase": "publication_window",
+  "registered_cutoff_hkt": "19:00",
+  "registered_publication_deadline_hkt": "19:30",
+  "status": "blocked_before_service_entry",
+  "prior_receipt": "2026-11-30T101655Z-environment-blocked.json",
+  "actual_check_hkt": "2026-11-30T19:17:32+08:00",
+  "service_command_result": "Exit 1: registered checkout directory does not exist; registered interpreter also absent. The service never entered the evaluator.",
+  "environment": {
+    "registered_python": "3.12.14",
+    "available_python": "3.13.5",
+    "registered_platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "available_platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "installed_python_inventory": "uv python list --only-installed reported only CPython 3.13.5",
+    "direct_github_checkout": "git ls-remote failed DNS resolution"
+  },
+  "source_metadata_check": {
+    "url": "https://api.github.com/repos/chenditc/investment_data/releases/tags/2026-11-30",
+    "result": "HTTP 404 via GitHub connector during publication window",
+    "qualification": "Metadata-only lookup; not an arrival or proof of source state at all earlier times."
+  },
+  "recovery": {
+    "reviewed_guides": [
+      "docs/prospective-service.md",
+      "docs/prospective-checkpoints.md"
+    ],
+    "last_available_registration_report_observations": 0,
+    "latest_available_branch_head": "cf2beafe6e8258ee8ca607f988ac8ca36b8159ad",
+    "library_recent_metadata_search": "100 most recent items inspected back to 22 November; only matching historical chenditc 26 November source parts and custody manifest surfaced; no newer prospective checkpoint located in that listing. Listing warning: recursive Google Drive Library listing unsupported.",
+    "qualification": "No accessible operational store or newer durable checkpoint verified. Initial archive was not restored over an unknown state. Exact dependency/runtime qualification could not be performed."
+  },
+  "cutoff_elapsed": true,
+  "verified_pre_cutoff_arrival": false,
+  "publication_deadline_elapsed_as_of_receipt": false,
+  "session_status": "No qualifying observation verified; publication blocked. Do not acquire new bytes after cutoff for this forecast. Only genuinely retained pre-cutoff arrival evidence and a qualified environment could permit publication before deadline. Once deadline elapses without a qualifying observation, the session remains missing; no retrospective repair.",
+  "forecast_observation_created": false,
+  "label_created": false,
+  "checkpoint_created": false,
+  "provider_evicted": false,
+  "pr25_observed_state": "closed/merged before invocation",
+  "changes_scope": "diagnostic receipt only on existing branch; no master update or merge",
+  "production_ready": false,
+  "orders_submitted": false,
+  "qualification": "External diagnostic only, not a frozen evaluator incident, service tick or observation. Current store could not be opened; cannot certify its actual total observations or final missed-session status before deadline."
+}

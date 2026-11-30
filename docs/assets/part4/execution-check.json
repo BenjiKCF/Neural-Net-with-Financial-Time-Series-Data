@@ -1,0 +1,45 @@
+{
+  "audit": {
+    "status": "verified",
+    "files": 135,
+    "fits": 9,
+    "selected": "transformer",
+    "protocol_sha256": "8e64530ed0196841736ecbf72581bb4ddb100ff6bac3f5e4aaaa32e5e4aa56b8"
+  },
+  "result_sha256": "b5a9dfde5c5d753c15d3c9c25656653d0ae69501cd592dcfe8eac6ca9f4fd5c6",
+  "selected": "transformer",
+  "order": [
+    "transformer",
+    "combined",
+    "mixer_rank_03",
+    "mixer_rank_01",
+    "mixer_multihorizon",
+    "mixer_moe",
+    "looped_mixer",
+    "mixer_adamw_matched",
+    "mixer_muon"
+  ],
+  "validation_rank_ic": [
+    0.09103115918062554,
+    0.042815343206896686,
+    0.03776982848816281,
+    0.0322191360488431,
+    0.0299528352574344,
+    0.027334057339070662,
+    0.025564768014970686,
+    0.02535595437367445,
+    0.025313775573868335
+  ],
+  "test_rank_ic": [
+    0.02083836006890431,
+    -0.0325286640613946,
+    -0.038144262007490624,
+    -0.03022101200722164,
+    -0.028588149019138486,
+    -0.02816246395069124,
+    -0.02639940150965241,
+    -0.02634626884259339,
+    -0.026321579005497153
+  ],
+  "interpretation": "Validation order is preserved; test is not used to select or sort models."
+}

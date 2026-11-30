@@ -1,0 +1,44 @@
+{
+  "source_commit": "8a8a2a8aec4a6263b4c6de2684b68620429ccb22",
+  "full_pytest": {
+    "passed": 967,
+    "failed": 0,
+    "new_part4_tests": 122,
+    "seconds": 85.86
+  },
+  "ruff": "passed",
+  "real_provider_preprocessing_audit": {
+    "training_shape": [
+      36000,
+      160
+    ],
+    "validation_shape": [
+      6000,
+      160
+    ],
+    "comparison": "exact equality of normalized features and raw labels between tuning and evaluation handlers"
+  },
+  "execution_check": {
+    "status": "completed_and_verified",
+    "fits": 9,
+    "epochs": 2,
+    "seeds": [
+      42
+    ],
+    "evidence": "execution_20261130/manifest.json"
+  },
+  "full_campaign": {
+    "workflow_run": 46426960492,
+    "planned_fits": 90,
+    "folds": 2,
+    "seeds": [
+      7,
+      42,
+      101,
+      913,
+      2026
+    ],
+    "epochs": 12,
+    "status_at_publication": "running"
+  }
+}

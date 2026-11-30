@@ -176,3 +176,29 @@ pilot or promotes a trading model automatically.
 **Suggested project acronym:** **MIRA — Multiscale Investment Research Architecture**.
 This is a proposed name for the broader research framework; repository URLs and
 Python/CLI package names remain as documented.
+
+## Completed real-data execution check
+
+All nine variants completed one seed and two epochs on the actual frozen provider. The complete 135-file evidence set passed checksum, source, checkpoint, optimizer-pair and metric-recomputation checks. This run verifies execution; its small budget does not justify model promotion.
+
+![Nine variants on the real-data execution check](assets/part4/execution-check.svg)
+
+| Variant | Validation Rank IC | Test Rank IC | Test RMSE |
+| --- | ---: | ---: | ---: |
+| `transformer` | 0.091031 | 0.020838 | 0.025844 |
+| `combined` | 0.042815 | -0.032529 | 0.026106 |
+| `mixer_rank_03` | 0.037770 | -0.038144 | 0.026164 |
+| `mixer_rank_01` | 0.032219 | -0.030221 | 0.026100 |
+| `mixer_multihorizon` | 0.029953 | -0.028588 | 0.026085 |
+| `mixer_moe` | 0.027334 | -0.028162 | 0.026085 |
+| `looped_mixer` | 0.025565 | -0.026399 | 0.026067 |
+| `mixer_adamw_matched` | 0.025356 | -0.026346 | 0.026068 |
+| `mixer_muon` | 0.025314 | -0.026322 | 0.026068 |
+
+Validation selected the Transformer before test evaluation. The new Mixer variants did not beat the matched Mixer control on one-day test Rank IC in this short run. Muon and matched AdamW were nearly identical: their paired test Rank IC difference was +0.00002469, with an exploratory 95% block-bootstrap interval of −0.00005059 to +0.00008282. This does not show an optimizer advantage.
+
+The multi-horizon Mixer produced test Rank IC of 0.059425 at five days and 0.143789 at ten days; the combined model produced 0.068897 and 0.165635. These are different forecast targets, so they do not establish a one-day improvement or a gain over a separately trained long-horizon control.
+
+[Complete result](../reports/part4/execution_20261130/result.json) · [Locked selection](../reports/part4/execution_20261130/selection_lock.json) · [Full checksums](../reports/part4/execution_20261130/manifest.json)
+
+The full two-fold, five-seed, twelve-epoch comparison is a separate predeclared 90-fit campaign. Its results will determine the larger-budget comparison; they are not inferred from this execution check.

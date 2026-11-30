@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "kind": "external_scheduler_preflight_blocker",
+  "recorded_at_utc": "2026-11-30T10:16:55Z",
+  "local_session": "2026-11-30",
+  "timezone": "Asia/Hong_Kong",
+  "protocol_id": "e0130e4dbcb1e6a8240e1ce91e428623775c052e95f39c57b5cf83a5ccaf1edb",
+  "phase": "pre_cutoff",
+  "registered_cutoff_hkt": "19:00",
+  "registered_publication_deadline_hkt": "19:30",
+  "status": "blocked_before_service_entry",
+  "service_command_attempted_at_hkt": "2026-11-30T18:16:32+08:00",
+  "service_exit": "checkout directory missing; interpreter and original workspace also absent",
+  "registered_python": "3.12.14 (retained validation receipt)",
+  "available_python": "3.13.5",
+  "available_platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "direct_github_access": "git ls-remote failed DNS resolution",
+  "source_metadata_checks": {
+    "url": "https://api.github.com/repos/chenditc/investment_data/releases/tags/2026-11-30",
+    "attempts": 2,
+    "result": "HTTP 404 via GitHub connector during preflight; no exact-date release located",
+    "qualification": "Metadata lookup only, not collector receipt or admitted data arrival; not a definitive claim that source will remain unavailable through cutoff."
+  },
+  "recovery": {
+    "reviewed_guides": [
+      "docs/prospective-service.md",
+      "docs/prospective-checkpoints.md"
+    ],
+    "retained_initial_store_manifest": "reports/remaining_acceptance/prospective_pilot/store_archive_manifest.json",
+    "last_reported_observations": 0,
+    "qualification": "Last durable registration report only; current store could not be opened. Original interpreter and platform/dependency identity not recovered. No reset or environment substitution attempted."
+  },
+  "pr25_observed_state": "closed/merged before this invocation",
+  "changes_scope": "diagnostic receipt on existing branch only; no master update or merge",
+  "forecast_observation_created": false,
+  "label_created": false,
+  "checkpoint_created": false,
+  "provider_evicted": false,
+  "orders_submitted": false,
+  "production_ready": false,
+  "session_missed_as_of_receipt": false,
+  "qualification": "Not an evaluator incident or service tick. The registered window is still open; the environment must be recovered and exact-date bytes admitted before cutoff to avoid missing this session."
+}

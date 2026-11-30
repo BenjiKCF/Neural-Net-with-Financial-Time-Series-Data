@@ -1,0 +1,47 @@
+{
+  "audit": {
+    "status": "verified",
+    "kind": "financial_ts.part4_shards.v1",
+    "files": 707,
+    "fits": 90,
+    "original_protocols": 9,
+    "selected": "mixer_adamw_matched",
+    "protocol_sha256": "f8386efd6ed2c51234dc370d408709c6e9beeaef0ce676c19660d0cab4d7602e"
+  },
+  "result_sha256": "4ed0ab20d8ef7de40295fd0245c398fb3ffdeb4a0089ff9fc5a2151da8c0ac2c",
+  "selected": "mixer_adamw_matched",
+  "order": [
+    "mixer_adamw_matched",
+    "looped_mixer",
+    "mixer_muon",
+    "mixer_rank_01",
+    "mixer_moe",
+    "mixer_multihorizon",
+    "mixer_rank_03",
+    "combined",
+    "transformer"
+  ],
+  "validation_rank_ic": [
+    0.07112060598161493,
+    0.07110498430952703,
+    0.07108943453488793,
+    0.0709659959785031,
+    0.07045286456363807,
+    0.07001929160802711,
+    0.07001660849891432,
+    0.06459042070681335,
+    0.05871769989875529
+  ],
+  "test_rank_ic": [
+    0.020171578933809036,
+    0.020180717193310854,
+    0.020193822931599364,
+    0.026211074807528857,
+    0.016023934687788722,
+    0.0184473238927381,
+    0.03452637614044934,
+    0.03228165016968779,
+    0.029668843657574613
+  ],
+  "interpretation": "Validation order is preserved; test is not used to select or sort models."
+}

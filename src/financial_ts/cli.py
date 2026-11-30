@@ -21,6 +21,21 @@ def _parser() -> argparse.ArgumentParser:
         prog="fts", description="Financial time-series research with Qlib and PyTorch."
     )
     commands = parser.add_subparsers(dest="command", required=True)
+    part4 = commands.add_parser(
+        "part4", help="Run matched Mixer/MoE, loop, loss and horizon ablations"
+    )
+    part4.add_argument("--provider", type=Path, required=True)
+    part4.add_argument("--config", type=Path, required=True)
+    part4.add_argument("--output", type=Path, required=True)
+    part4.add_argument("--phase", choices=["register", "train", "evaluate", "all"], default="all")
+    part4.add_argument("--arms", nargs="+", help="Training-only shard of declared variants")
+    part4_aggregate = commands.add_parser(
+        "part4-aggregate", help="Verify original training shards, lock selection and evaluate"
+    )
+    part4_aggregate.add_argument("--provider", type=Path, required=True)
+    part4_aggregate.add_argument("--shards", type=Path, required=True)
+    part4_aggregate.add_argument("--output", type=Path, required=True)
+    part4_aggregate.add_argument("--source-snapshot", type=Path, required=True)
     hpo = commands.add_parser("hpo", help="Run a sealed, resumable neural hyperparameter study")
     hpo.add_argument("--provider", type=Path, required=True)
     hpo.add_argument("--config", type=Path, required=True)
@@ -316,7 +331,25 @@ def main(argv: list[str] | None = None) -> int:
         from financial_ts.data import create_demo_csv, import_csv
         from financial_ts.workflow import load_config, run_workflow
 
-        if args.command == "hpo":
+        if args.command == "part4":
+            from financial_ts.part4 import run_part4
+
+            result = run_part4(
+                args.provider,
+                args.output,
+                json.loads(args.config.read_text()),
+                phase=args.phase,
+                arms=args.arms,
+            )
+            print(json.dumps(result, indent=2, default=str))
+        elif args.command == "part4-aggregate":
+            from financial_ts.part4_shards import aggregate_part4_shards
+
+            result = aggregate_part4_shards(
+                args.provider, args.shards, args.output, source_snapshot=args.source_snapshot
+            )
+            print(json.dumps(result, indent=2, default=str))
+        elif args.command == "hpo":
             from financial_ts.hpo import run_hpo
 
             result = run_hpo(

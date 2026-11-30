@@ -139,13 +139,21 @@ def render_hero(preview_dir):
     rounded(ax, 1, 1, width - 2, height - 2, NAVY, "#263348", radius=18, linewidth=1)
     ax.plot((56, 98), (62, 62), color=MINT, linewidth=3, solid_capstyle="round")
     label(ax, 112, 62, "OPEN RESEARCH TOOLKIT", size=10.5, color="#a9b8cd", weight="bold")
-    label(ax, 54, 133, "Financial Time-Series Lab", size=31.5, color="#f8fafc", weight="bold")
+    label(ax, 54, 120, "MIRA", size=43, color="#f8fafc", weight="bold")
     label(
         ax,
         56,
-        180,
+        175,
+        "Multiscale Investment Research Architecture",
+        size=17,
+        color="#f8fafc",
+    )
+    label(
+        ax,
+        56,
+        211,
         "Qlib workflows. Compact architectures. Reproducible results.",
-        size=12.7,
+        size=11.5,
         color="#c4cfdf",
     )
     for x, text, color in (
@@ -196,7 +204,7 @@ def render_hero(preview_dir):
         "hero",
         width,
         height,
-        "Financial Time-Series Lab",
+        "MIRA — Multiscale Investment Research Architecture",
         "Qlib workflows. Compact architectures. Reproducible results. "
         "Abstract patch and loop motif; it does not depict market observations.",
         preview_dir,

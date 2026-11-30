@@ -1,0 +1,121 @@
+{
+  "protocol_sha256": "8e64530ed0196841736ecbf72581bb4ddb100ff6bac3f5e4aaaa32e5e4aa56b8",
+  "selected": "transformer",
+  "ranking": [
+    {
+      "arm": "transformer",
+      "mean_validation_rank_ic": 0.09103115918062554,
+      "std_fold_seed_rank_ic": 0.0,
+      "mean_validation_rmse": 0.02611607972193972,
+      "parameter_count": 30561,
+      "fits": 1
+    },
+    {
+      "arm": "combined",
+      "mean_validation_rank_ic": 0.042815343206896686,
+      "std_fold_seed_rank_ic": 0.0,
+      "mean_validation_rmse": 0.02647492063545284,
+      "parameter_count": 16780,
+      "fits": 1
+    },
+    {
+      "arm": "mixer_rank_03",
+      "mean_validation_rank_ic": 0.03776982848816281,
+      "std_fold_seed_rank_ic": 0.0,
+      "mean_validation_rmse": 0.026542725852597888,
+      "parameter_count": 10137,
+      "fits": 1
+    },
+    {
+      "arm": "mixer_rank_01",
+      "mean_validation_rank_ic": 0.0322191360488431,
+      "std_fold_seed_rank_ic": 0.0,
+      "mean_validation_rmse": 0.02652774941884613,
+      "parameter_count": 10137,
+      "fits": 1
+    },
+    {
+      "arm": "mixer_multihorizon",
+      "mean_validation_rank_ic": 0.0299528352574344,
+      "std_fold_seed_rank_ic": 0.0,
+      "mean_validation_rmse": 0.026534881375077694,
+      "parameter_count": 11461,
+      "fits": 1
+    },
+    {
+      "arm": "mixer_moe",
+      "mean_validation_rank_ic": 0.027334057339070662,
+      "std_fold_seed_rank_ic": 0.0,
+      "mean_validation_rmse": 0.026542669211129452,
+      "parameter_count": 12808,
+      "fits": 1
+    },
+    {
+      "arm": "looped_mixer",
+      "mean_validation_rank_ic": 0.025564768014970686,
+      "std_fold_seed_rank_ic": 0.0,
+      "mean_validation_rmse": 0.026538165045323713,
+      "parameter_count": 10137,
+      "fits": 1
+    },
+    {
+      "arm": "mixer_adamw_matched",
+      "mean_validation_rank_ic": 0.02535595437367445,
+      "std_fold_seed_rank_ic": 0.0,
+      "mean_validation_rmse": 0.02654044446594045,
+      "parameter_count": 10137,
+      "fits": 1
+    },
+    {
+      "arm": "mixer_muon",
+      "mean_validation_rank_ic": 0.025313775573868335,
+      "std_fold_seed_rank_ic": 0.0,
+      "mean_validation_rmse": 0.026540143704532827,
+      "parameter_count": 10137,
+      "fits": 1
+    }
+  ],
+  "test_used_for_selection": false,
+  "optimizer_pair_audit": {
+    "status": "passed",
+    "pairs": [
+      {
+        "fold": "fold-0",
+        "seed": 42,
+        "initial_state_sha256": true,
+        "batch_order_sha256": true,
+        "training_endpoints_labels_sha256": true,
+        "optimizer_steps": true,
+        "parameter_count": true,
+        "parameter_groups_and_rates": true
+      }
+    ],
+    "interpretation": "Same initialization/data/order/steps/groups/rates; hidden update is Muon versus AdamW. Other parameters use identical AdamW."
+  },
+  "evaluated_arms": [
+    "mixer_muon",
+    "mixer_adamw_matched",
+    "transformer",
+    "mixer_moe",
+    "looped_mixer",
+    "mixer_rank_01",
+    "mixer_rank_03",
+    "mixer_multihorizon",
+    "combined"
+  ],
+  "ensemble_seeds": [
+    42
+  ],
+  "fit_record_sha256": {
+    "fits/mixer_muon/fold-0/seed-42": "9499a63ca99eed1b1c6345011dd2894f5b8be5959b1c059202a1561ea7d983fd",
+    "fits/mixer_adamw_matched/fold-0/seed-42": "1c3d840bf5864e56bb937bb112df32daf3019a4540a2363d9037ad8b6510bce8",
+    "fits/transformer/fold-0/seed-42": "6a4ad20b3952cb73c212944d8a70e05950de428871a3895c054a455f9bef0176",
+    "fits/mixer_moe/fold-0/seed-42": "463ac275c48981ea9357cee0cbc1d52aed15de5a688fe67ef9c9583de3c24dab",
+    "fits/looped_mixer/fold-0/seed-42": "d7a0518370e9cf4931d609552e016448bd034e06876624ea1a7954f6b4bdc199",
+    "fits/mixer_rank_01/fold-0/seed-42": "44b61b14fc67bc4c3fad62a4199933a272b4f256cb99e679cc8be687fb7f8b58",
+    "fits/mixer_rank_03/fold-0/seed-42": "67389a44670450a0593ee192342fbe25d4f464fda2ddfcfa848b1dd1636dcee3",
+    "fits/mixer_multihorizon/fold-0/seed-42": "34f90325b7af97346a7291d63ff98e70af5bfb18640faa90d22f0bb16ec837ec",
+    "fits/combined/fold-0/seed-42": "8d6a5d93db41f379ae7ccf7cc0580d170690591cf10c5ad9282cdb0bc622164a"
+  },
+  "locked_at_utc": "2026-11-30T13:20:18.490943+00:00"
+}

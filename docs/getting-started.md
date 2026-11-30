@@ -1,6 +1,6 @@
-# Getting started: your first successful run
+# Getting started with MIRA
 
-This guide installs the project, checks all eight trainable models on generated
+This guide installs **MIRA — Multiscale Investment Research Architecture**, checks all eight trainable models on generated
 example data, then runs the real-data CSI300 benchmark using the latest verified
 chenditc Qlib release. You need internet access for installation and the market
 dataset download. The initial demo needs **no API keys, market data, or GPU**.
@@ -29,7 +29,7 @@ The version check should print `Python 3.12.x`.
 
 ## 2. Download the project
 
-**Git is optional.** Download the [master branch ZIP](https://github.com/BenjiKCF/Neural-Net-with-Financial-Time-Series-Data/archive/refs/heads/master.zip),
+**Git is optional.** Download the [master branch ZIP](https://github.com/BenjiKCF/MIRA/archive/refs/heads/master.zip),
 extract it completely, and open the extracted folder. Do not work inside the ZIP.
 
 Open your terminal in the folder containing `pyproject.toml`, `README.md`,
@@ -41,8 +41,8 @@ and press Enter. On Linux, use your file manager's “Open in Terminal” action
 If Git is already installed, you can use these commands instead:
 
 ```bash
-git clone https://github.com/BenjiKCF/Neural-Net-with-Financial-Time-Series-Data.git
-cd Neural-Net-with-Financial-Time-Series-Data
+git clone https://github.com/BenjiKCF/MIRA.git
+cd MIRA
 ```
 
 The default branch is named `master`. Keep running the remaining commands from

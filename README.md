@@ -1,12 +1,12 @@
 # MIRA — Multiscale Investment Research Architecture
 
-![Financial Time-Series Lab: Qlib workflows, compact architectures, reproducible results](docs/assets/hero.svg)
+![MIRA — Multiscale Investment Research Architecture: Qlib workflows, compact models, reproducible results](docs/assets/hero.svg)
 
-[![CI](https://github.com/BenjiKCF/Neural-Net-with-Financial-Time-Series-Data/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/BenjiKCF/Neural-Net-with-Financial-Time-Series-Data/actions/workflows/ci.yml)
+[![CI](https://github.com/BenjiKCF/MIRA/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/BenjiKCF/MIRA/actions/workflows/ci.yml)
 [![Python 3.10–3.12](https://img.shields.io/badge/Python-3.10%E2%80%933.12-3776AB?logo=python&logoColor=white)](docs/getting-started.md)
 [![Qlib 0.9.7](https://img.shields.io/badge/Qlib-0.9.7-14b8a6)](https://github.com/microsoft/qlib)
 
-**A Python research framework for training financial forecasters, comparing models, and evaluating stock portfolios.** It combines PyTorch models with Qlib data, chronological evaluation, portfolio simulation, and native diagnostic charts.
+**MIRA is a Python research framework for training financial forecasters, comparing models, and evaluating stock portfolios.** It combines PyTorch models with Qlib data, chronological evaluation, portfolio simulation, and native diagnostic charts.
 
 Start with an offline CPU demo, then use a verified daily market-data snapshot or import your own OHLCV data. Each research workflow saves its configuration, predictions, metrics, and provenance so results can be inspected and reproduced.
 
@@ -19,15 +19,15 @@ Use **Python 3.10–3.12**; Python 3.12 is recommended. The CLI supports CPU and
 On Linux or macOS, from a terminal:
 
 ```bash
-git clone https://github.com/BenjiKCF/Neural-Net-with-Financial-Time-Series-Data.git
-cd Neural-Net-with-Financial-Time-Series-Data
+git clone https://github.com/BenjiKCF/MIRA.git
+cd MIRA
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -e ".[neural,visualization]"
 ```
 
-On macOS, install the `libomp` runtime as described in the setup guide before installing LightGBM. You can also [download the project ZIP](https://github.com/BenjiKCF/Neural-Net-with-Financial-Time-Series-Data/archive/refs/heads/master.zip) and run the installation commands from its extracted folder.
+On macOS, install the `libomp` runtime as described in the setup guide before installing LightGBM. You can also [download the project ZIP](https://github.com/BenjiKCF/MIRA/archive/refs/heads/master.zip) and run the installation commands from its extracted folder.
 
 | Extra | Enables |
 | --- | --- |
@@ -133,9 +133,31 @@ The search uses chronological validation for selection. Saved trials and the sel
 
 Keep new searches in their own output directory. The registered five-seed campaign and prospective operations pilot have separate protocols and acceptance criteria; see [current work and remaining requirements](docs/remaining-acceptance.md).
 
+### Experiment with Mixer routing, loops, ranking and multiple horizons
+
+The independent **Part 4** workflow compares nine fixed variants, including a Mixer–MoE hybrid, a weight-sharing looped Mixer, Huber plus same-date ranking, matched Muon/AdamW updates, and joint 1/5/10-day return heads.
+
+```bash
+fts part4 --provider .data/cn --config configs/part4_cpu.json --output runs/part4-cpu
+```
+
+The looped Mixer keeps **10,137 parameters** while making three passes through the same block. All variants use identical date splits and date batching; the optimizer ablation also verifies identical initialization, parameter-group learning rates and batch order. The 10-day target requires an eleven-session purge, so the frozen snapshot supports a shared final signal date of **11 November 2026**. These results need their own retrained controls and cannot be compared directly with the older table below.
+
+[Part 4 guide, exact recipes and evaluation rules](docs/part4-neural-research.md) · [90-fit five-seed preset](configs/part4_full.json) · [Parallel research workflow](.github/workflows/part4-neural-research.yml)
+
+**Completed:** all 90 fits (nine variants × two validation folds × five seeds,
+12 epochs each) passed evidence verification. Validation selected the matched
+AdamW Mixer (Rank IC 0.071121). Ranking weight 0.3 had the highest historical
+one-day test Rank IC (0.034526), while all seven paired ablation intervals
+included zero. The Transformer had the lowest test RMSE (0.025623).
+[Full results and uncertainty](docs/part4-full-results.md) ·
+[Independent training audit](reports/part4/training_receipt_audit.json) ·
+[Verified completion workflow](https://github.com/BenjiKCF/MIRA/actions/runs/46433952103).
+
+
 ## Current verified results
 
-The latest bounded CPU search selected **Multiscale Residual Mixer + Muon/AdamW + Huber loss**. It screened 24 configurations, then compared two finalists and the Transformer control across two chronological validation periods and three seeds. The chosen recipe uses **10,137 parameters per model**, versus 30,561 for the control.
+The recorded 24-trial CPU search selected **Multiscale Residual Mixer + Muon/AdamW + Huber loss**. It screened 24 configurations, then compared two finalists and the Transformer control across two chronological validation periods and three seeds. The chosen recipe uses **10,137 parameters per model**, versus 30,561 for the control.
 
 | Forecast | Mean validation Rank IC ↑ | Historical test Rank IC ↑ | Test RMSE ↓ |
 | --- | ---: | ---: | ---: |
@@ -157,6 +179,7 @@ The earlier 12-setup benchmark and SPX/SPY experiments remain in the [research h
 | Configure data, features, models, and portfolio costs | [Workflow guide](docs/workflow-guide.md) |
 | Reproduce CSI300 and interpret Qlib charts | [Benchmark guide](docs/chenditc-benchmark.md) |
 | Run and assess hyperparameter optimization | [Search guide and results](docs/hyperparameter-search.md) |
+| Compare hybrid/looped Mixers, ranking, optimizers and return horizons | [Part 4 experiments](docs/part4-neural-research.md) |
 | Understand the architecture adaptations | [DeepSeek](docs/architectures/deepseek.md) · [GLM/Qwen](docs/architectures/glm_qwen.md) · [TimesFM](docs/architectures/timesfm.md) · [Financial models](docs/architectures/financial.md) |
 | Evaluate rolling folds and cross-sectional models | [Rolling screen](docs/rolling-screening.md) · [Blends](docs/rolling-blend.md) · [Cross-sectional architectures](docs/architectures/cross-sectional.md) |
 | Run inference, monitoring, or paper workflows | [Operations](docs/production-operation.md) · [Implementation map](docs/production-implementation.md) |

@@ -1,0 +1,87 @@
+{
+  "dataset": {
+    "class": "SharedTSDatasetH",
+    "module_path": "financial_ts.shared_panel",
+    "kwargs": {
+      "handler": {
+        "class": "OHLCVAlpha158",
+        "module_path": "financial_ts.handler",
+        "kwargs": {
+          "instruments": "csi300",
+          "start_time": "2025-10-09",
+          "end_time": "2026-11-26",
+          "fit_start_time": "2026-01-09",
+          "fit_end_time": "2026-07-10",
+          "label": [
+            [
+              "Ref($close, -2) / Ref($close, -1) - 1",
+              "Ref($close, -6) / Ref($close, -1) - 1",
+              "Ref($close, -11) / Ref($close, -1) - 1"
+            ],
+            [
+              "return_1d",
+              "return_5d",
+              "return_10d"
+            ]
+          ],
+          "infer_processors": [
+            {
+              "class": "FiniteFeatures",
+              "module_path": "financial_ts.handler"
+            },
+            {
+              "class": "RobustZScoreNorm",
+              "kwargs": {
+                "fields_group": "feature",
+                "clip_outlier": true,
+                "fit_start_time": "2026-01-09",
+                "fit_end_time": "2026-07-10"
+              }
+            },
+            {
+              "class": "Fillna",
+              "kwargs": {
+                "fields_group": "feature"
+              }
+            }
+          ],
+          "learn_processors": []
+        }
+      },
+      "segments": {
+        "train": [
+          "2026-01-09",
+          "2026-07-10"
+        ],
+        "valid": [
+          "2026-07-28",
+          "2026-08-24"
+        ],
+        "test": [
+          "2026-09-09",
+          "2026-11-11"
+        ]
+      },
+      "step_len": 32
+    }
+  },
+  "targets": {
+    "horizons": [
+      1,
+      5,
+      10
+    ],
+    "columns": [
+      "return_1d",
+      "return_5d",
+      "return_10d"
+    ],
+    "expressions": [
+      "Ref($close, -2) / Ref($close, -1) - 1",
+      "Ref($close, -6) / Ref($close, -1) - 1",
+      "Ref($close, -11) / Ref($close, -1) - 1"
+    ],
+    "max_label_endpoint": 11,
+    "missing_labels": "Preserved; finite masks applied independently per horizon"
+  }
+}

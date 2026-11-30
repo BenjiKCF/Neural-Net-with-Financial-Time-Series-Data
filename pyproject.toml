@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "financial-ts-qlib"
 version = "2.3.0"
-description = "Reproducible financial time-series research with Qlib and PyTorch"
+description = "MIRA — Multiscale Investment Research Architecture: financial time-series research with Qlib and PyTorch"
 readme = "README.md"
 requires-python = ">=3.10,<3.13"
 dependencies = [
@@ -35,7 +35,7 @@ visualization = [
 fts = "financial_ts.cli:main"
 
 [project.urls]
-Repository = "https://github.com/BenjiKCF/Neural-Net-with-Financial-Time-Series-Data"
+Repository = "https://github.com/BenjiKCF/MIRA"
 
 [tool.setuptools.packages.find]
 where = ["src"]

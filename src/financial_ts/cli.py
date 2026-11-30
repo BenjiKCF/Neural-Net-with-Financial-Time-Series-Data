@@ -21,6 +21,11 @@ def _parser() -> argparse.ArgumentParser:
         prog="fts", description="Financial time-series research with Qlib and PyTorch."
     )
     commands = parser.add_subparsers(dest="command", required=True)
+    hpo = commands.add_parser("hpo", help="Run a sealed, resumable neural hyperparameter study")
+    hpo.add_argument("--provider", type=Path, required=True)
+    hpo.add_argument("--config", type=Path, required=True)
+    hpo.add_argument("--output", type=Path, required=True)
+    hpo.add_argument("--register-only", action="store_true")
     rolling = commands.add_parser(
         "rolling-evaluate", help="Register and run causal folds, seeds and objective/model controls"
     )
@@ -311,7 +316,17 @@ def main(argv: list[str] | None = None) -> int:
         from financial_ts.data import create_demo_csv, import_csv
         from financial_ts.workflow import load_config, run_workflow
 
-        if args.command == "rolling-evaluate":
+        if args.command == "hpo":
+            from financial_ts.hpo import run_hpo
+
+            result = run_hpo(
+                args.provider,
+                args.output,
+                json.loads(args.config.read_text()),
+                register_only=args.register_only,
+            )
+            print(json.dumps(result, indent=2, default=str))
+        elif args.command == "rolling-evaluate":
             from financial_ts.rolling import (
                 prepare_rolling_campaign,
                 run_rolling_campaign,

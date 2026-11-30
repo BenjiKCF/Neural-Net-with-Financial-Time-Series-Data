@@ -1,0 +1,68 @@
+{
+  "history": [
+    {
+      "epoch": 1,
+      "rank_ic": -0.06702906731962399,
+      "ic": -0.04240398762120314,
+      "rank_ic_days": 20,
+      "rmse": 0.020900924827850432,
+      "mae": 0.014512732036791381,
+      "zero_return_rmse": 0.020804196733472446,
+      "evaluated_count": 5987,
+      "best_rank_ic": -0.06702906731962399,
+      "train_rmse": 0.028651565520587872,
+      "optimizer_steps": 71,
+      "learning_rates": [
+        4.443595018126827e-05,
+        4.443595018126827e-05
+      ],
+      "elapsed_seconds": 17.738172666999162
+    },
+    {
+      "epoch": 2,
+      "rank_ic": -0.027099466997297823,
+      "ic": 0.0014043649343484482,
+      "rank_ic_days": 20,
+      "rmse": 0.020825492597182065,
+      "mae": 0.014460708547500997,
+      "zero_return_rmse": 0.020804196733472446,
+      "evaluated_count": 5987,
+      "best_rank_ic": -0.027099466997297823,
+      "train_rmse": 0.028610185083667118,
+      "optimizer_steps": 142,
+      "learning_rates": [
+        4.443595018126827e-05,
+        4.443595018126827e-05
+      ],
+      "elapsed_seconds": 38.00297399400006
+    }
+  ],
+  "config": {
+    "architecture": "multiscale_residual_mixer",
+    "d_feat": 157,
+    "d_model": 16,
+    "nhead": 2,
+    "num_layers": 2,
+    "dropout": 0.0,
+    "architecture_kwargs": {},
+    "sequence_length": 32,
+    "optimizer": "adamw",
+    "lr": 4.443595018126827e-05,
+    "weight_decay": 1.4784214656385959e-06,
+    "decay_mode": "selective",
+    "batch_size": 512,
+    "loss": "mse",
+    "huber_delta": 1.0,
+    "ic_weight": 0.1,
+    "grad_clip": 2.0,
+    "schedule": "constant",
+    "warmup_fraction": 0.0,
+    "min_lr_ratio": 0.05,
+    "beta1": 0.9,
+    "beta2": 0.98,
+    "momentum": 0.9,
+    "aux_loss_weight": 0.01,
+    "muon_lr": 0.02,
+    "muon_adjust_lr_fn": null
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "status": "completed",
+  "evaluation_started_at_utc": "2026-11-29T17:04:35.130304+00:00",
+  "completed_at_utc": "2026-11-29T17:06:38.079024+00:00",
+  "selected": "trial-0023",
+  "best_config": {
+    "architecture": "multiscale_residual_mixer",
+    "d_feat": 157,
+    "d_model": 32,
+    "nhead": 2,
+    "num_layers": 1,
+    "dropout": 0.0,
+    "architecture_kwargs": {},
+    "sequence_length": 32,
+    "optimizer": "muon",
+    "lr": 0.000589898886829059,
+    "weight_decay": 0.0,
+    "decay_mode": "selective",
+    "batch_size": 256,
+    "loss": "huber",
+    "huber_delta": 0.25201303004629527,
+    "ic_weight": 0.1,
+    "grad_clip": 2.0,
+    "schedule": "constant",
+    "warmup_fraction": 0.0,
+    "min_lr_ratio": 0.05,
+    "beta1": 0.9,
+    "beta2": 0.98,
+    "momentum": 0.95,
+    "aux_loss_weight": 0.01,
+    "muon_lr": 0.0010372401839298237,
+    "muon_adjust_lr_fn": null
+  },
+  "validation_ranking": [
+    {
+      "candidate": "trial-0023",
+      "mean_validation_rank_ic": 0.09586560198713688,
+      "std_across_fold_seeds": 0.01753726957602277,
+      "mean_validation_rmse": 0.024569686475785127,
+      "parameter_count": 10137,
+      "fits": 6
+    },
+    {
+      "candidate": "trial-0008",
+      "mean_validation_rank_ic": 0.08926192856555981,
+      "std_across_fold_seeds": 0.027376867867064964,
+      "mean_validation_rmse": 0.024677224587308935,
+      "parameter_count": 2210,
+      "fits": 6
+    },
+    {
+      "candidate": "incumbent",
+      "mean_validation_rank_ic": 0.04981130586544299,
+      "std_across_fold_seeds": 0.014523680284065733,
+      "mean_validation_rmse": 0.024832065907454567,
+      "parameter_count": 30561,
+      "fits": 6
+    }
+  ],
+  "test": {
+    "trial-0023": {
+      "prediction_count": 11977,
+      "evaluated_count": 11972,
+      "unavailable_label_count": 5,
+      "rmse": 0.027116122707823292,
+      "mae": 0.018611419539607838,
+      "zero_return_rmse": 0.027159815654158592,
+      "directional_accuracy": 0.529401937854995,
+      "pooled_pearson_correlation": 0.037147636033516764,
+      "ic": 0.030474376777898327,
+      "rank_ic": 0.045013018919830096,
+      "ic_ir": 0.14623992558622675,
+      "rank_ic_ir": 0.2290432546076442,
+      "ic_days": 40,
+      "rank_ic_days": 40
+    },
+    "incumbent": {
+      "prediction_count": 11977,
+      "evaluated_count": 11972,
+      "unavailable_label_count": 5,
+      "rmse": 0.027437945108053242,
+      "mae": 0.018808524136126,
+      "zero_return_rmse": 0.027159815654158592,
+      "directional_accuracy": 0.5040093551620448,
+      "pooled_pearson_correlation": -0.0436916074079631,
+      "ic": -0.03638804649800709,
+      "rank_ic": -0.026037982465380305,
+      "ic_ir": -0.12927654156637333,
+      "rank_ic_ir": -0.12130075318878314,
+      "ic_days": 40,
+      "rank_ic_days": 40
+    },
+    "zero_return": {
+      "prediction_count": 11977,
+      "evaluated_count": 11972,
+      "unavailable_label_count": 5,
+      "rmse": 0.027159815685545197,
+      "mae": 0.018664312529954232,
+      "zero_return_rmse": 0.027159815654158592,
+      "directional_accuracy": 0.02355496157701303,
+      "pooled_pearson_correlation": null,
+      "ic": null,
+      "rank_ic": null,
+      "ic_ir": null,
+      "rank_ic_ir": null,
+      "ic_days": 0,
+      "rank_ic_days": 0
+    }
+  },
+  "rank_ic_difference_block_bootstrap": {
+    "days": 40,
+    "mean_difference": 0.0710510013852104,
+    "lower_95": 0.007534052677944635,
+    "upper_95": 0.1297683453800417,
+    "block_sessions": 5,
+    "draws": 2000,
+    "seed": 913,
+    "interpretation": "Exploratory paired interval, not adjusted for prior historical reuse."
+  },
+  "selection_lock_sha256": "c5e9251c847a05518fbe9a0940e9989b58cd23d53d3c32255b3b0c25a8d7edbf",
+  "test_period": [
+    "2026-09-21",
+    "2026-11-23"
+  ],
+  "interpretation": "Bounded exploratory historical search. Selection used validation only; test interval previously inspected in other research. No portfolio profitability or prospective improvement claim."
+}

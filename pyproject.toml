@@ -21,6 +21,7 @@ dependencies = [
 
 [project.optional-dependencies]
 neural = ["torch>=2.5,<3"]
+search = ["torch>=2.5,<3", "optuna>=4.5,<5"]
 timesfm = ["torch>=2.5,<3", "timesfm[torch]==3.0.2"]
 dev = ["pytest>=8,<9", "ruff>=0.11,<1"]
 visualization = [

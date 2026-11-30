@@ -1,0 +1,235 @@
+{
+  "status": "passed",
+  "protocol_sha256": "05b098c05619c71b526ba55d24ca6977519c09d2e6b88a747a7e2f55b012df02",
+  "selection_lock_sha256": "c5e9251c847a05518fbe9a0940e9989b58cd23d53d3c32255b3b0c25a8d7edbf",
+  "selected": "trial-0023",
+  "trial_states": {
+    "COMPLETE": 9,
+    "PRUNED": 15
+  },
+  "full_resource_screening_ranking": [
+    {
+      "candidate": "trial-0023",
+      "state": "COMPLETE",
+      "rank_ic": 0.10779014484075788
+    },
+    {
+      "candidate": "trial-0008",
+      "state": "COMPLETE",
+      "rank_ic": 0.106531606967073
+    },
+    {
+      "candidate": "trial-0022",
+      "state": "COMPLETE",
+      "rank_ic": 0.10467573011657223
+    },
+    {
+      "candidate": "trial-0018",
+      "state": "COMPLETE",
+      "rank_ic": 0.10360514297810959
+    },
+    {
+      "candidate": "trial-0011",
+      "state": "COMPLETE",
+      "rank_ic": 0.09877533722255571
+    },
+    {
+      "candidate": "trial-0012",
+      "state": "PRUNED",
+      "rank_ic": 0.0949007558249542
+    },
+    {
+      "candidate": "trial-0010",
+      "state": "COMPLETE",
+      "rank_ic": 0.08873841989924038
+    },
+    {
+      "candidate": "trial-0020",
+      "state": "PRUNED",
+      "rank_ic": 0.08868695416056578
+    },
+    {
+      "candidate": "trial-0013",
+      "state": "PRUNED",
+      "rank_ic": 0.0830175897825203
+    },
+    {
+      "candidate": "trial-0009",
+      "state": "PRUNED",
+      "rank_ic": 0.05676550811719845
+    },
+    {
+      "candidate": "trial-0003",
+      "state": "COMPLETE",
+      "rank_ic": 0.043069871686032365
+    },
+    {
+      "candidate": "trial-0006",
+      "state": "PRUNED",
+      "rank_ic": 0.027472300323185116
+    },
+    {
+      "candidate": "trial-0001",
+      "state": "COMPLETE",
+      "rank_ic": 0.01240360585821792
+    }
+  ],
+  "full_resource_top_k_matches_shortlist": true,
+  "checkpoints_verified": [
+    {
+      "candidate": "incumbent",
+      "seed": 7,
+      "fold": "fold-1",
+      "weights_sha256": "de2e24477ea602cb8e92fe3e263c4be7b859a5fd3efecd10219844a08a6b8f5a",
+      "best_epoch": 3,
+      "parameter_count": 30561
+    },
+    {
+      "candidate": "incumbent",
+      "seed": 42,
+      "fold": "fold-1",
+      "weights_sha256": "a04582311a583afbe007468611a07ccbde2c01cc45e0c9fa1a69798de1ae56c3",
+      "best_epoch": 6,
+      "parameter_count": 30561
+    },
+    {
+      "candidate": "incumbent",
+      "seed": 2026,
+      "fold": "fold-1",
+      "weights_sha256": "d600679df116249f65fee3942fd3acf5907eb063538078f30f5648451aee7d36",
+      "best_epoch": 2,
+      "parameter_count": 30561
+    },
+    {
+      "candidate": "trial-0023",
+      "seed": 7,
+      "fold": "fold-1",
+      "weights_sha256": "f65989af56f790f1af25975d5d26a2ffdf893560ed84c25d94ed7c1f120974bd",
+      "best_epoch": 3,
+      "parameter_count": 10137
+    },
+    {
+      "candidate": "trial-0023",
+      "seed": 42,
+      "fold": "fold-1",
+      "weights_sha256": "22af97550b3b4ca6a88f6da25a6a77b0d398cee6c9c6f1ccc58e26eaf46fc168",
+      "best_epoch": 5,
+      "parameter_count": 10137
+    },
+    {
+      "candidate": "trial-0023",
+      "seed": 2026,
+      "fold": "fold-1",
+      "weights_sha256": "4c4c4380b6ba3a1ff86d43e4de6cf255098deaac1e938ed71c1432a0e46e0e19",
+      "best_epoch": 3,
+      "parameter_count": 10137
+    },
+    {
+      "candidate": "trial-0008",
+      "seed": 7,
+      "fold": "fold-1",
+      "weights_sha256": "50d3c8bcc2ec9884e3b83472569b3205d8f793181dbd2486cba153dde73d6060",
+      "best_epoch": 2,
+      "parameter_count": 2210
+    },
+    {
+      "candidate": "trial-0008",
+      "seed": 42,
+      "fold": "fold-1",
+      "weights_sha256": "d7a3e41aea62196d9f6ff5e3ae08ed6c70ea90ad48fcf57f7ae3807ed4d72326",
+      "best_epoch": 5,
+      "parameter_count": 2210
+    },
+    {
+      "candidate": "trial-0008",
+      "seed": 2026,
+      "fold": "fold-1",
+      "weights_sha256": "df8ab694177defa2ca6ef5b54183e3b34840cfbbb8696fe04b673123cd25afa2",
+      "best_epoch": 3,
+      "parameter_count": 2210
+    }
+  ],
+  "confirmation_fits_rescored": 18,
+  "validation_ranking_recomputed": [
+    {
+      "candidate": "trial-0023",
+      "mean_validation_rank_ic": 0.09586560198713688,
+      "std_across_fold_seeds": 0.01753726957602277,
+      "mean_validation_rmse": 0.024569686475785127,
+      "parameter_count": 10137,
+      "fits": 6
+    },
+    {
+      "candidate": "trial-0008",
+      "mean_validation_rank_ic": 0.08926192856555981,
+      "std_across_fold_seeds": 0.027376867867064964,
+      "mean_validation_rmse": 0.024677224587308935,
+      "parameter_count": 2210,
+      "fits": 6
+    },
+    {
+      "candidate": "incumbent",
+      "mean_validation_rank_ic": 0.04981130586544299,
+      "std_across_fold_seeds": 0.014523680284065733,
+      "mean_validation_rmse": 0.024832065907454567,
+      "parameter_count": 30561,
+      "fits": 6
+    }
+  ],
+  "test_metrics_recomputed": {
+    "trial-0023": {
+      "prediction_count": 11977,
+      "evaluated_count": 11972,
+      "unavailable_label_count": 5,
+      "rmse": 0.027116122707823452,
+      "mae": 0.01861141953960829,
+      "zero_return_rmse": 0.027159815685545312,
+      "directional_accuracy": 0.529401937854995,
+      "pooled_pearson_correlation": 0.03714763603352233,
+      "ic": 0.03047437677790214,
+      "rank_ic": 0.045013018919830096,
+      "ic_ir": 0.1462399255862448,
+      "rank_ic_ir": 0.2290432546076442,
+      "ic_days": 40,
+      "rank_ic_days": 40
+    },
+    "incumbent": {
+      "prediction_count": 11977,
+      "evaluated_count": 11972,
+      "unavailable_label_count": 5,
+      "rmse": 0.027437945108053443,
+      "mae": 0.01880852413612654,
+      "zero_return_rmse": 0.027159815685545312,
+      "directional_accuracy": 0.5040093551620448,
+      "pooled_pearson_correlation": -0.04369160740798028,
+      "ic": -0.036388046498024476,
+      "rank_ic": -0.026037982465380305,
+      "ic_ir": -0.12927654156642174,
+      "rank_ic_ir": -0.12130075318878314,
+      "ic_days": 40,
+      "rank_ic_days": 40
+    }
+  },
+  "zero_return_rmse": 0.027159815685545312,
+  "rank_ic_difference_block_bootstrap": {
+    "days": 40,
+    "mean_difference": 0.0710510013852104,
+    "lower_95": 0.007534052677944635,
+    "upper_95": 0.1297683453800417,
+    "block_sessions": 5,
+    "draws": 2000,
+    "seed": 913,
+    "interpretation": "Exploratory paired interval, not adjusted for prior historical reuse."
+  },
+  "execution_receipts": {
+    "registered": "2026-11-29T16:14:55.930572+00:00",
+    "selection_locked": "2026-11-29T17:04:35.117521+00:00",
+    "evaluation_started": "2026-11-29T17:04:35.130304+00:00",
+    "evaluation_completed": "2026-11-29T17:06:38.079024+00:00"
+  },
+  "timestamp_scope": "Recorded execution order plus code boundary; not an independent timestamp attestation or proof that historical prices were unseen.",
+  "csv_precision_tolerance": {
+    "relative": 2e-07,
+    "absolute": 2e-09
+  }
+}

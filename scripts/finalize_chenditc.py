@@ -243,8 +243,8 @@ def main():
         "The source's terminated-series/corporate-action valuation issue remains unresolved."
     )
     table = result_table(summary)
-    link = "[Full comparison CSV](reports/chenditc_csi300/comparison.csv) · [Numerical audit](reports/chenditc_csi300/audit.json)"
-    readme = Path("README.md").read_text(encoding="utf-8")
+    link = "[Full comparison CSV](../reports/chenditc_csi300/comparison.csv) · [Numerical audit](../reports/chenditc_csi300/audit.json)"
+    readme = Path("docs/research-history.md").read_text(encoding="utf-8")
     readme = replace_block(
         readme, "<!-- CHENDITC_RESULTS_START -->", "<!-- CHENDITC_RESULTS_END -->",
         qualification + "\n\n" + table + "\n\n" + link,
@@ -260,18 +260,18 @@ def main():
         f"**Validation-selected model: {DISPLAY[primary]}.** "
         "These figures are generated from the audited full test forecasts and "
         "deterministic Qlib portfolio replay. "
-        "[Offline interactive report](docs/assets/qlib/report.html) · "
-        "[Chart provenance and hashes](docs/assets/qlib/manifest.json)\n\n"
+        "[Offline interactive report](assets/qlib/report.html) · "
+        "[Chart provenance and hashes](assets/qlib/manifest.json)\n\n"
     )
     gallery_text += "\n\n".join(
-        f"![{chart_labels[name]}](docs/assets/qlib/{name}.png)" for name in REQUIRED_CHARTS
+        f"![{chart_labels[name]}](assets/qlib/{name}.png)" for name in REQUIRED_CHARTS
     )
-    gallery_text += "\n\n[All additional native Qlib diagnostics](docs/assets/qlib/)"
+    gallery_text += "\n\n[All additional native Qlib diagnostics](assets/qlib/)"
     readme = replace_block(
         readme, "<!-- CHENDITC_GALLERY_START -->", "<!-- CHENDITC_GALLERY_END -->",
         gallery_text,
     )
-    (bundle / "README.md").write_text(readme, encoding="utf-8")
+    (bundle / "docs/research-history.md").write_text(readme, encoding="utf-8")
     docs = Path("docs/chenditc-benchmark.md")
     detail = replace_block(
         docs.read_text(encoding="utf-8"),

@@ -145,6 +145,17 @@ The looped Mixer keeps **10,137 parameters** while making three passes through t
 
 [Part 4 guide, exact recipes and evaluation rules](docs/part4-neural-research.md) · [90-fit five-seed preset](configs/part4_full.json) · [Parallel research workflow](.github/workflows/part4-neural-research.yml)
 
+**Completed:** all 90 fits (nine variants × two validation folds × five seeds,
+12 epochs each) passed evidence verification. Validation selected the matched
+AdamW Mixer (Rank IC 0.071121). Ranking weight 0.3 had the highest historical
+one-day test Rank IC (0.034526), while all seven paired ablation intervals
+included zero. The Transformer had the lowest test RMSE (0.025623).
+[Full results and uncertainty](docs/part4-full-results.md) ·
+[Independent training audit](reports/part4/training_receipt_audit.json) ·
+[Verified completion workflow](https://github.com/BenjiKCF/Neural-Net-with-Financial-Time-Series-Data/actions/runs/46433952103).
+
+Suggested project name: **MIRA — Multiscale Investment Research Architecture**.
+
 ## Current verified results
 
 The latest bounded CPU search selected **Multiscale Residual Mixer + Muon/AdamW + Huber loss**. It screened 24 configurations, then compared two finalists and the Transformer control across two chronological validation periods and three seeds. The chosen recipe uses **10,137 parameters per model**, versus 30,561 for the control.

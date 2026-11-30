@@ -39,6 +39,52 @@
       2026
     ],
     "epochs": 12,
-    "status_at_publication": "running"
+    "status_at_publication": "completed_and_verified",
+    "completed_fits": 90,
+    "completion_workflow_run": 46433952103,
+    "evidence_commit": "9ebe33f75ee60a36d941676a504652b3800c805c",
+    "evidence": "full_20261130/manifest.json",
+    "manifest_sha256": "1ef157e79e805dad5eb994d07875a8ecc319a6204c24dceae9c7a1889dfeb4e3",
+    "verified_files": 707,
+    "original_protocols": 9,
+    "selected": "mixer_adamw_matched",
+    "protocol_sha256": "f8386efd6ed2c51234dc370d408709c6e9beeaef0ce676c19660d0cab4d7602e",
+    "local_reverification": "passed after fetching the published evidence",
+    "local_reverification_at_utc": "2026-11-30T14:27:44.116700+00:00",
+    "independent_training_audit": "training_receipt_audit.json",
+    "independent_training_audit_sha256": "263cd695e62a3d4d1044fbd2291a856cee18e9a361d8edc265a53405d04e539f",
+    "original_fits_retrained": false,
+    "source_metadata_aggregation_repair": "Original worker receipts retained intact; immutable data/source identity verified by completion workflow."
+  },
+  "latest_code_validation": {
+    "source_commit": "78ff1bffcb97b88f376e87d9ce1a18b3aa0311ef",
+    "workflow_run": 46435189202,
+    "full_pytest": {
+      "passed_each_environment": 1032,
+      "failed": 0,
+      "new_part4_tests": 187,
+      "environments": [
+        {
+          "python": "3.10",
+          "job_id": 141905166902,
+          "seconds": 67.76
+        },
+        {
+          "python": "3.12",
+          "job_id": 141905167287,
+          "seconds": 66.47
+        }
+      ]
+    },
+    "ruff": "passed in both environments",
+    "recorded_fixture_runtime_test": "Archived-prediction tests isolate their registered package environment; production aggregation still rejects mismatched runtime packages."
+  },
+  "aggregation_replay": {
+    "receipt": "aggregation_repair_validation.json",
+    "selected_model_exact": true,
+    "validation_rank_ic_exact": true,
+    "all_test_metrics_exact": true,
+    "maximum_validation_rmse_round_trip_difference": 2.525757381022231e-15,
+    "original_fits_retrained": false
   }
 }

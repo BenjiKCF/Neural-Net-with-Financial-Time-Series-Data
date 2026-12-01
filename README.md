@@ -162,9 +162,19 @@ Use the [native Qlib backtest guide](docs/hpo-qlib-backtest.md) to replay a comp
 
 [StockMamba-inspired and MIRA-R benchmark](docs/stockmamba-panel-benchmark.md) adds a compact selective state-space market gate, cross-stock attention, rank-position loss and a multiscale gated-expert candidate. The author-reported StockMamba Rank IC (0.069) is not directly comparable with MIRA H2's one-day 0.056088. The local comparison uses the frozen Nov 26 provider, 157 factors and common five-day labels. See [configuration](configs/panel_five_day.json), [model code](src/financial_ts/architectures/panel_regime.py) and [runner](scripts/run_panel_five_day.py). New measured results are pending the execution and audit; existing verified results above remain unchanged.
 
-### MIRA-R follow-up optimization
+### MIRA-R follow-up optimization — completed (validation only)
 
-[Independent validation-only search](docs/mira-r-validation-search.md): 12 one-factor architecture/training variations, two chronological folds, five-seed confirmation against fixed MIRA-R, MoE and linear controls. No test scores are claimed by this development study. [Preset](configs/mira_r_validation_search.json).
+[Independent validation-only search](docs/mira-r-validation-search.md) · [Preset](configs/mira_r_validation_search.json) · [Audited evidence](reports/mira-r-validation/audit-46649158561.json). All 74 fits completed; the original MIRA-R remains the validation-selected recipe. The screen's MSE leader did not retain its advantage under five-seed confirmation.
+
+| Model | Parameters | Mean Rank IC ↑ | Fit SD | Mean RMSE ↓ | Mean IC ↑ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| MIRA-R (reference) | 61,928 | 0.108933 | 0.074740 | 0.067551 | 0.128328 |
+| MIRA-R (MSE) | 61,928 | 0.100687 | 0.071309 | 0.066267 | 0.108086 |
+| MIRA-R (lighter rank) | 61,928 | 0.095559 | 0.072623 | 0.067388 | 0.102667 |
+| Regime Linear MoE | 10,850 | 0.092226 | 0.078813 | 0.066662 | 0.101346 |
+| Multiscale linear | 629 | 0.084370 | 0.067694 | 0.066750 | 0.094218 |
+
+Mean and population SD over two folds × five seeds (individual validation fits). Selected reference: width 32, state 8, 3 experts, factor gate temperature 1, lookback 8, AdamW LR 0.0013, rank-position + IC loss, 61,928 parameters. No test evaluation or prospective performance claim.
 
 ## Current verified results
 

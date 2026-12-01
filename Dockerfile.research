@@ -1,0 +1,10 @@
+FROM python:3.12-slim-bookworm
+ENV PYTHONUNBUFFERED=1 PIP_DISABLE_PIP_VERSION_CHECK=1 OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 git && rm -rf /var/lib/apt/lists/*
+WORKDIR /opt/mira
+COPY requirements/research-constraints.txt /tmp/research-constraints.txt
+RUN python -m pip install 'torch==2.15.0+cpu' --index-url https://download.pytorch.org/whl/cpu
+COPY . .
+RUN python -m pip install -c /tmp/research-constraints.txt '.[search,dev]' && python -m pip check && python -m pip freeze --all > /opt/mira/research-installed.txt
+RUN mkdir -p /data/cn /runs
+CMD ["fts", "--help"]

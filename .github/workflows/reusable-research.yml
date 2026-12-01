@@ -1,0 +1,71 @@
+name: Reusable MIRA research environment and matched benchmark
+on:
+  workflow_dispatch:
+  push:
+    branches: ['codex/reusable-research-benchmark-20261201']
+permissions:
+  contents: read
+concurrency:
+  group: mira-reusable-research-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and record portable CPU environment
+        run: |
+          mkdir -p .data runs
+          docker build --platform linux/amd64 -f Dockerfile.research -t mira-research:20261201 .
+          docker image inspect mira-research:20261201 > runs/image-inspect.json
+          docker image inspect python:3.12-slim-bookworm > runs/base-image-inspect.json
+          docker run --rm mira-research:20261201 cat /opt/mira/research-installed.txt > runs/installed.txt
+          docker run --rm mira-research:20261201 python -VV > runs/python.txt
+      - name: Verify environment and HPO preset
+        run: |
+          docker run --rm mira-research:20261201 python -m pytest tests/test_hpo.py tests/test_hpo_training.py -q
+          docker run --rm mira-research:20261201 python -c "import json; from financial_ts.hpo import validate_config; validate_config(json.load(open('configs/hpo_longer_history.json')))"
+      - name: Retain reusable image
+        run: |
+          docker save mira-research:20261201 | gzip -1 > runs/mira-research-image.tar.gz
+          sha256sum runs/mira-research-image.tar.gz > runs/mira-research-image.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mira-research-image-${{ github.run_id }}
+          path: |
+            runs/mira-research-image.tar.gz
+            runs/mira-research-image.sha256
+            runs/image-inspect.json
+            runs/base-image-inspect.json
+            runs/installed.txt
+            runs/python.txt
+          retention-days: 90
+          if-no-files-found: error
+      - name: Restore pinned historical data only
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          docker run --rm -e GITHUB_TOKEN -v "$PWD/.data:/data" mira-research:20261201 fts download-chenditc --provider /data/cn --release 2026-11-26
+      - name: Run matched Qlib-factor controls
+        run: |
+          docker run --rm -v "$PWD/.data:/data:ro" -v "$PWD/runs:/runs" mira-research:20261201 python scripts/run_matched_qlib_controls.py --provider /data/cn --reference reports/hyperparameter_search/stage2_20261130 --output /runs/matched-controls
+      - name: Register and run independent longer-history HPO
+        run: |
+          docker run --rm -v "$PWD/.data:/data:ro" -v "$PWD/runs:/runs" mira-research:20261201 fts hpo --provider /data/cn --config configs/hpo_longer_history.json --output /runs/hpo-longer-history
+      - name: Audit completed HPO
+        run: |
+          docker run --rm -v "$PWD/runs:/runs" mira-research:20261201 python scripts/publish_hpo_evidence.py --study /runs/hpo-longer-history --output /runs/hpo-longer-history-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mira-research-results-${{ github.run_id }}
+          path: |
+            runs/matched-controls/**
+            runs/hpo-longer-history/**
+            runs/hpo-longer-history-evidence/**
+            !runs/**/mlruns/**
+          retention-days: 90
+          if-no-files-found: warn

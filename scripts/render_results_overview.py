@@ -296,6 +296,40 @@ def reference_comparison_text(study):
     return ["".join(text)]
 
 
+def research2026_outcome(study):
+    if study["key"] != "H3":
+        return []
+    result = study["result"]
+    ranks = {row["candidate"]: row for row in result["validation_ranking"]}
+    references = set(study["config"].get("reference_candidates", {}))
+    new_candidates = [row for row in result["validation_ranking"]
+                      if row["candidate"] not in references | {"incumbent"}]
+    selected = result["selected"]
+    rank = ranks[selected]
+    validation = (f"**No 2026 hybrid upgrade was confirmed in H3.** Validation selected "
+                  f"**{hpo_name(study, selected)}**, with mean Rank IC "
+                  f"**{rank['mean_validation_rank_ic']:.6f} ± {rank['std_across_fold_seeds']:.6f}**. "
+                  "The two confirmed new candidates were Progressive Patch Mixers: ")
+    validation += "; ".join(
+        f"`{row['candidate']}` at **{row['mean_validation_rank_ic']:.6f}**"
+        for row in new_candidates)
+    validation += (
+        ". Both ranked below the retrained original Mixer and Stage 2 MoE references. "
+        "No spectral-family candidate advanced to confirmation in this bounded search. "
+        "The new finalists have validation evidence only; their historical test cells remain —.")
+    leader = max((candidate for candidate, metrics in result["test"].items()
+                  if metrics["rank_ic"] is not None), key=lambda candidate: result["test"][candidate]["rank_ic"])
+    testing = (f"**Validation selection and the historical test leader differ.** The selected "
+               f"Mixer's test Rank IC is **{result['test'][selected]['rank_ic']:.6f}**; "
+               f"**{hpo_name(study, leader)}** has the highest observed test Rank IC "
+               f"(**{result['test'][leader]['rank_ic']:.6f}**) among the evaluated H3 forecasts. "
+               "The locked selection remains the Mixer. The MoE's stronger historical forecasts "
+               "describe this reused interval and do not trigger reselection. "
+               "H3's MoE and Transformer repeat the H2 recipes on the same market dates; their "
+               "reproduced metrics do not add an independent evaluation period.")
+    return [validation, testing]
+
+
 def load_backtests(hpos):
     studies = {study["key"]: study for study in hpos}
     backtests = []
@@ -337,7 +371,7 @@ def backtest_section(backtests, prefix="../", level="##"):
         base, study = prefix + backtest["base"], backtest["study"]
         for candidate, value in backtest["result"]["candidates"].items():
             portfolio = value["portfolio"]
-            name = hpo_name(study, candidate)
+            name = f"[{hpo_name(study, candidate)}]({base}/{candidate}/qlib/report.html)"
             if value["validation_selected"]:
                 name = f"**{name}†**"
             rows.append((f"[{backtest['key']}]({base}/result.json)", name,
@@ -353,23 +387,35 @@ def backtest_section(backtests, prefix="../", level="##"):
                      f"({base}/{selected}/qlib/report.html) · [All portfolios and figures]"
                      f"({base}/README.md) · [Execution protocol]({base}/protocol.json) · "
                      f"[Manifest]({base}/manifest.json)")
+        order_audit = Path("reports/backtests/stage2_transactions_20261201/result.json")
+        if backtest["key"] == "H2" and (ROOT / order_audit).exists():
+            links[-1] += f" · [Native order and fee reconciliation]({prefix}{order_audit.as_posix()})"
     latest = backtests[0]
     selected = latest["result"]["selected"]
     value = latest["result"]["candidates"][selected]
     portfolio = value["portfolio"]
+    leader = max(latest["result"]["candidates"], key=lambda candidate:
+                 latest["result"]["candidates"][candidate]["portfolio"]["net_cumulative_return"])
     outcome = (f"The latest selected forecast has **{100 * portfolio['net_cumulative_return']:+.3f}% "
                f"net return** over {portfolio['portfolio_days']} portfolio days and "
                f"**{100 * portfolio['net_minus_benchmark_total_return']:+.3f} percentage points** "
                "relative to CSI300. ")
     if portfolio["net_cumulative_return"] < 0:
         outcome += "**It lost money over this historical interval.** "
+    if leader != selected:
+        leader_portfolio = latest["result"]["candidates"][leader]["portfolio"]
+        outcome += (f"The highest observed net return in {latest['key']} belongs to "
+                    f"**{hpo_name(latest['study'], leader)}** at "
+                    f"**{100 * leader_portfolio['net_cumulative_return']:+.3f}%**. ")
     outcome += "Selection remains the locked validation choice; portfolio returns do not rerank candidates."
     sections = [f"{level} Historical portfolio backtests and native Qlib charts", outcome,
         markdown_table(["Experiment", "Forecast", "Portfolio dates", "Gross return", "Net return",
                         "CSI300 return", "Net − CSI300", "Net max drawdown", "Mean daily turnover"],
                        rows, range(3, 9)),
         "† Validation-selected. The table compounds daily returns and includes initial capital in "
-        "drawdown. Shared execution: Qlib Top50/Drop5, 95% target exposure, RMB100 million starting "
+        "drawdown. Turnover counts both buys and sells and includes the initial purchases. "
+        "Shared execution: Qlib Top50/Drop5, risk setting 0.95 (realized exposure varies), "
+        "RMB100 million starting "
         "account, next-close execution, 5/15 basis-point entry/exit fees, RMB5 minimum fee, "
         "100-share lots, the 9.5% price-limit proxy and blocked suspensions. Final holdings are "
         "marked to market. Native account reconciliation passed for each reported portfolio.",
@@ -381,6 +427,9 @@ def backtest_section(backtests, prefix="../", level="##"):
         *links,
         f"![Native Qlib portfolio diagnostics for the {latest['key']} validation-selected model]"
         f"({prefix}{latest['base']}/{selected}/qlib/portfolio.png)",
+        *([f"![Native Qlib portfolio diagnostics for the {latest['key']} historical return leader; "
+           f"the validation selection is unchanged]({prefix}{latest['base']}/{leader}/qlib/portfolio.png)"]
+          if leader != selected else []),
         "These short, previously inspected simulations do not establish prospective profitability. "
         "The execution model has no liquidity or market-impact component; adjusted prices and "
         "historical membership are not certified point-in-time snapshots. Source-gap holdings "
@@ -423,6 +472,7 @@ def hpo_details(study):
     ])
     return "\n\n".join([
         f"## {study['key']}: {study['title']}", budget,
+        *research2026_outcome(study),
         f"Test: **{period(result)}**, {selected['rank_ic_days']} sessions; "
         f"{selected['evaluated_count']:,} observed labels from {selected['prediction_count']:,} forecasts "
         f"({selected['unavailable_label_count']} unavailable labels). "
@@ -530,7 +580,7 @@ def render_part4_details(study, audit):
         markdown_table(["Fold", "Training signals", "Validation signals", "Boundary purge (sessions)"], rows, [3]),
         f"The common historical test is **{period(result)}**: {selected['rank_ic_days']} sessions, "
         f"{selected['evaluated_count']:,} observed one-day labels and {selected['missing_labels']} missing labels. "
-        "The 10-day target needs an 11-session purge and shortens the final signal date to "
+        "The 10-day target needs an 11-session purge and moves the final signal date back to "
         "11 November; its final labels are observed by 26 November. "
         f"Validation averages ten individual fold/seed fits. Test averages the {len(cfg['seeds'])} "
         "final-fold seed forecasts in raw-return units.",
@@ -645,7 +695,7 @@ def render_overview(part4, hpos, audit, comparison, backtests=()):
         "training budgets, test dates and batching contracts differ.",
         "## Experiment key and budgets", study_index(part4, hpos),
         "The experiment column preserves the data and training contract behind each row. "
-        "Part 4 shortens the test to observe the 10-day target. HPO studies can share test "
+        "Part 4 uses an earlier test interval to observe the 10-day target. HPO studies can share test "
         "dates while differing in searches, confirmation epochs and ensemble sizes. The "
         "combined table supports inspection across experiments; causal architecture or "
         "optimizer comparisons require matched rows within an experiment.",
@@ -689,10 +739,21 @@ def render_readme_results(part4, hpos, comparison, backtests=()):
     optimizer = latest_result["best_config"]["optimizer"]
     optimizer_label = {"muon": "Muon + AdamW", "adamw": "AdamW", "radam": "RAdam"}.get(
         optimizer, optimizer)
+    summary = (f"The completed **{latest['config']['n_trials']}-trial search** selected "
+               f"**{selected_architecture} + {optimizer_label}**, with historical test Rank IC "
+               f"**{selected['rank_ic']:.6f}**.")
+    if latest["key"] == "H3":
+        reference = latest_result["test"]["reference_stage2_moe"]
+        summary = (
+            f"The completed **{latest['config']['n_trials']}-trial 2026 technique search (H3)** "
+            f"and **{len(latest['fits'])} confirmation fits** did **not confirm a 2026 hybrid upgrade**. "
+            f"Validation selected the **retrained original Mixer** using **{optimizer_label}**. "
+            f"The **Stage 2 MoE recipe remains the historical test leader**, with Rank IC "
+            f"**{reference['rank_ic']:.6f}**, compared with **{selected['rank_ic']:.6f}** for the "
+            "validation-selected Mixer. These are different roles: the historical ranking "
+            "does not replace the locked validation choice.")
     paragraphs = ["## Current verified results", "<!-- Generated by scripts/render_results_overview.py. -->",
-        f"The completed **{latest['config']['n_trials']}-trial search** selected "
-        f"**{selected_architecture} + {optimizer_label}**, with historical test Rank IC "
-        f"**{selected['rank_ic']:.6f}**. The separate **90-fit Part 4 study** completed all nine "
+        summary + " The separate **90-fit Part 4 study** completed all nine "
         "architecture/training ablations. The [complete results report](docs/results-overview.md) includes "
         "fold stability, paired intervals, horizon coverage and compute receipts. All common "
         "forecast metrics appear together below, with paper sources and experiment identity.",
@@ -714,6 +775,7 @@ def render_readme_results(part4, hpos, comparison, backtests=()):
         parameter_relation = "fewer" if reduction >= 0 else "more"
         error_relation = "lower" if error_gain >= 0 else "higher"
         interval = result["rank_ic_difference_block_bootstrap"]
+        paragraphs += research2026_outcome(study)
         paragraphs += [
             f"**{study['key']} — {study['title']}.** Validation averages {cfg['validation_folds']} folds × "
             f"{len(cfg['confirmation_seeds'])} seeds; test forecasts average "

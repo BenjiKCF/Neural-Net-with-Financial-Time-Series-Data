@@ -1,0 +1,141 @@
+{
+  "name": "csi300_2026_spectral_patch_search_v1",
+  "release": "2026-11-26",
+  "test_end": "2026-11-23",
+  "train_sessions": 120,
+  "valid_sessions": 20,
+  "test_sessions": 40,
+  "validation_folds": 2,
+  "warmup_sessions": 64,
+  "n_trials": 24,
+  "max_epochs": 6,
+  "min_resource": 2,
+  "confirmation_epochs": 12,
+  "top_k": 2,
+  "search_seed": 42,
+  "confirmation_seeds": [
+    7,
+    42,
+    101,
+    913,
+    2026
+  ],
+  "num_threads": 2,
+  "device": "cpu",
+  "pruner": "asha",
+  "timeout_seconds": 5400,
+  "space": {
+    "architectures": [
+      "spectral_regime_moe",
+      "progressive_patch_mixer",
+      "spectral_patch_moe"
+    ],
+    "widths": [
+      16,
+      32
+    ],
+    "depths": [
+      1,
+      2
+    ],
+    "lookbacks": [
+      32,
+      64
+    ],
+    "heads": [
+      2
+    ],
+    "optimizers": [
+      "adamw",
+      "muon"
+    ],
+    "losses": [
+      "mse",
+      "huber",
+      "ic"
+    ],
+    "batch_sizes": [
+      256
+    ],
+    "dropouts": [
+      0.0,
+      0.1
+    ],
+    "schedules": [
+      "constant",
+      "cosine"
+    ],
+    "beta1": [
+      0.9,
+      0.95
+    ],
+    "beta2": [
+      0.95,
+      0.98
+    ],
+    "grad_clips": [
+      0.5,
+      1,
+      2
+    ]
+  },
+  "confirmation_workers": 3,
+  "reference_candidates": {
+    "reference_stage2_moe": {
+      "architecture": "regime_linear_moe",
+      "d_feat": 157,
+      "d_model": 64,
+      "nhead": 2,
+      "num_layers": 3,
+      "dropout": 0,
+      "architecture_kwargs": {},
+      "sequence_length": 32,
+      "optimizer": "adamw",
+      "lr": 0.001313654821362057,
+      "weight_decay": 1.1091252872281416e-05,
+      "decay_mode": "selective",
+      "batch_size": 256,
+      "loss": "huber",
+      "huber_delta": 0.7575304824125262,
+      "ic_weight": 0.1,
+      "grad_clip": 0.5,
+      "schedule": "cosine",
+      "warmup_fraction": 0.1,
+      "min_lr_ratio": 0.024108446718138114,
+      "beta1": 0.95,
+      "beta2": 0.95,
+      "momentum": 0.9,
+      "aux_loss_weight": 0.01,
+      "muon_lr": 0.02,
+      "muon_adjust_lr_fn": null
+    },
+    "reference_initial_mixer": {
+      "architecture": "multiscale_residual_mixer",
+      "d_feat": 157,
+      "d_model": 32,
+      "nhead": 2,
+      "num_layers": 1,
+      "dropout": 0.0,
+      "architecture_kwargs": {},
+      "sequence_length": 32,
+      "optimizer": "muon",
+      "lr": 0.000589898886829059,
+      "weight_decay": 0.0,
+      "decay_mode": "selective",
+      "batch_size": 256,
+      "loss": "huber",
+      "huber_delta": 0.25201303004629527,
+      "ic_weight": 0.1,
+      "grad_clip": 2.0,
+      "schedule": "constant",
+      "warmup_fraction": 0.0,
+      "min_lr_ratio": 0.05,
+      "beta1": 0.9,
+      "beta2": 0.98,
+      "momentum": 0.95,
+      "aux_loss_weight": 0.01,
+      "muon_lr": 0.0010372401839298237,
+      "muon_adjust_lr_fn": null
+    }
+  }
+}

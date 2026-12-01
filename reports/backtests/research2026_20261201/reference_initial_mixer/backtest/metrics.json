@@ -1,0 +1,60 @@
+{
+  "test": {
+    "prediction_count": 11977,
+    "evaluated_count": 11972,
+    "unavailable_label_count": 5,
+    "rmse": 0.027153332783364122,
+    "mae": 0.018620438966054496,
+    "zero_return_rmse": 0.027159815654158592,
+    "directional_accuracy": 0.5222185098563314,
+    "pooled_pearson_correlation": 0.02790999957750081,
+    "ic": 0.019233392580982004,
+    "rank_ic": 0.033130985522028616,
+    "ic_ir": 0.08863061742829469,
+    "rank_ic_ir": 0.1704312226035086,
+    "ic_days": 40,
+    "rank_ic_days": 40
+  },
+  "portfolio": {
+    "gross_cumulative_return": -0.09906095640096424,
+    "net_cumulative_return": -0.10645737937470123,
+    "benchmark_cumulative_return": -0.14127579040866378,
+    "sum_daily_cost_ratios": 0.008227176086609661,
+    "benchmark": "SH000300",
+    "assumptions": "next-close execution; Qlib CN 100-share lots and 9.5% price-limit proxy unless explicitly overridden; suspensions blocked; explicit fees; no liquidity/slippage model; final positions marked to market",
+    "exchange_kwargs": {
+      "freq": "day",
+      "limit_threshold": 0.095,
+      "deal_price": "close",
+      "trade_unit": 100,
+      "open_cost": 0.0005,
+      "close_cost": 0.0015,
+      "min_cost": 5.0
+    },
+    "trade_signal": {
+      "order": [
+        "raw score descending",
+        "instrument ascending"
+      ],
+      "scope": "Each prediction date; trading input only",
+      "encoding": "Unique negative ordinal ranks: best=-1, second=-2, and so on",
+      "strategy": "Native qlib.contrib.strategy.TopkDropoutStrategy",
+      "forecast_metrics": "Original raw scores; no perturbation or ranking for RMSE/IC"
+    }
+  },
+  "qlib_metrics": {
+    "1day.excess_return_without_cost.mean": 0.001218549237427927,
+    "1day.excess_return_without_cost.std": 0.009730300151309242,
+    "1day.excess_return_without_cost.annualized_return": 0.2900147185078466,
+    "1day.excess_return_without_cost.information_ratio": 1.9319919992028667,
+    "1day.excess_return_without_cost.max_drawdown": -0.053011172032814,
+    "1day.excess_return_with_cost.mean": 0.0010178864060472036,
+    "1day.excess_return_with_cost.std": 0.009726270524692415,
+    "1day.excess_return_with_cost.annualized_return": 0.24225696463923446,
+    "1day.excess_return_with_cost.information_ratio": 1.614512635001614,
+    "1day.excess_return_with_cost.max_drawdown": -0.05376011699721654,
+    "1day.ffr": 1.0,
+    "1day.pa": 0.0,
+    "1day.pos": 0.0
+  }
+}

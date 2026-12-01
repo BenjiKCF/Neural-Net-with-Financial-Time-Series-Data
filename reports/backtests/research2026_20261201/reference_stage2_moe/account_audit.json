@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "days": 41,
+  "initial_account": 100000000,
+  "final_account": 94425301.40239646,
+  "final_cash": 460247.46758162,
+  "final_holdings": 50,
+  "max_holdings_cash_account_error": 5.960464477539063e-08,
+  "max_compounded_account_error": 1.4901161193847656e-07,
+  "interpretation": "Numerical reconciliation of Qlib simulation accounts; not brokerage settlement or liquidity validation."
+}

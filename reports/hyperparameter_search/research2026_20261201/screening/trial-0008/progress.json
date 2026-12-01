@@ -1,0 +1,76 @@
+{
+  "history": [
+    {
+      "epoch": 1,
+      "rank_ic": -0.053662420695301215,
+      "ic": -0.046079924089544574,
+      "rank_ic_days": 20,
+      "rmse": 0.02318796767544354,
+      "mae": 0.016667281768854462,
+      "zero_return_rmse": 0.020804196733472446,
+      "evaluated_count": 5987,
+      "best_rank_ic": -0.053662420695301215,
+      "train_rmse": 0.03177962285233633,
+      "optimizer_steps": 120,
+      "learning_rates": [
+        0.002878972857476642
+      ],
+      "elapsed_seconds": 11.045555163000245,
+      "train_direct_expert_loss": 0.0
+    },
+    {
+      "epoch": 2,
+      "rank_ic": 0.04981259632083963,
+      "ic": 0.04599428204026304,
+      "rank_ic_days": 20,
+      "rmse": 0.02225765843985232,
+      "mae": 0.01621905707318006,
+      "zero_return_rmse": 0.020804196733472446,
+      "evaluated_count": 5987,
+      "best_rank_ic": 0.04981259632083963,
+      "train_rmse": 0.030921644055659996,
+      "optimizer_steps": 240,
+      "learning_rates": [
+        0.002878972857476642
+      ],
+      "elapsed_seconds": 21.44677747200012,
+      "train_direct_expert_loss": 0.0
+    }
+  ],
+  "config": {
+    "architecture": "spectral_patch_moe",
+    "d_feat": 157,
+    "d_model": 16,
+    "nhead": 2,
+    "num_layers": 1,
+    "dropout": 0.1,
+    "architecture_kwargs": {
+      "window_size": 32,
+      "residual_gain_init": 0.88,
+      "patch_len": 8,
+      "interaction_dropout": 0.5,
+      "num_experts": 3,
+      "routing_temperature": 2.0,
+      "expert_loss_weight": 0.0
+    },
+    "sequence_length": 32,
+    "optimizer": "adamw",
+    "lr": 0.002878972857476642,
+    "weight_decay": 0.0,
+    "decay_mode": "selective",
+    "batch_size": 256,
+    "loss": "ic",
+    "huber_delta": 1.0,
+    "ic_weight": 0.28028621677794213,
+    "grad_clip": 0.5,
+    "schedule": "constant",
+    "warmup_fraction": 0.0,
+    "min_lr_ratio": 0.05,
+    "beta1": 0.95,
+    "beta2": 0.95,
+    "momentum": 0.9,
+    "aux_loss_weight": 0.01,
+    "muon_lr": 0.02,
+    "muon_adjust_lr_fn": null
+  }
+}

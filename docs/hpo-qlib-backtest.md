@@ -91,6 +91,10 @@ The summary table compounds daily returns. Its maximum drawdown uses compounded
 NAV and includes initial capital. Net-minus-benchmark total return is a
 percentage-point difference between two compounded totals.
 
+Mean daily turnover averages Qlib's total buy-and-sell value divided by the
+preceding account value. It includes the initial purchases and the final
+valuation session; it is a two-sided traded-value measure.
+
 Qlib's native portfolio figures instead **sum daily returns**. Its native risk
 analysis uses **238 sessions per year** in the installed version. Those figures
 are labeled as additive returns, not relabeled as compounded NAV or CAGR.

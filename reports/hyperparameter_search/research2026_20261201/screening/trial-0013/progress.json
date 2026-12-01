@@ -1,0 +1,78 @@
+{
+  "history": [
+    {
+      "epoch": 1,
+      "rank_ic": 0.05183408400671328,
+      "ic": 0.04287430289128314,
+      "rank_ic_days": 20,
+      "rmse": 0.02081677365971656,
+      "mae": 0.01441827816706662,
+      "zero_return_rmse": 0.020804196733472446,
+      "evaluated_count": 5987,
+      "best_rank_ic": 0.05183408400671328,
+      "train_rmse": 0.028629756240034734,
+      "optimizer_steps": 141,
+      "learning_rates": [
+        0.0002803314078973886,
+        0.0002803314078973886
+      ],
+      "elapsed_seconds": 11.779139149000002,
+      "train_direct_expert_loss": 0.036630250961155984
+    },
+    {
+      "epoch": 2,
+      "rank_ic": 0.025851990879072573,
+      "ic": 0.03134201142797858,
+      "rank_ic_days": 20,
+      "rmse": 0.020897316915531598,
+      "mae": 0.014524871011847636,
+      "zero_return_rmse": 0.020804196733472446,
+      "evaluated_count": 5987,
+      "best_rank_ic": 0.05183408400671328,
+      "train_rmse": 0.028533143968951295,
+      "optimizer_steps": 282,
+      "learning_rates": [
+        0.0002803314078973886,
+        0.0002803314078973886
+      ],
+      "elapsed_seconds": 22.88477771099997,
+      "train_direct_expert_loss": 0.03645401886551938
+    }
+  ],
+  "config": {
+    "architecture": "spectral_patch_moe",
+    "d_feat": 157,
+    "d_model": 32,
+    "nhead": 2,
+    "num_layers": 1,
+    "dropout": 0.0,
+    "architecture_kwargs": {
+      "window_size": 32,
+      "residual_gain_init": 0.12,
+      "patch_len": 8,
+      "interaction_dropout": 0.0,
+      "num_experts": 3,
+      "routing_temperature": 1.0,
+      "expert_loss_weight": 0.1
+    },
+    "sequence_length": 32,
+    "optimizer": "adamw",
+    "lr": 0.0002803314078973886,
+    "weight_decay": 0.004979599041889059,
+    "decay_mode": "selective",
+    "batch_size": 256,
+    "loss": "mse",
+    "huber_delta": 1.0,
+    "ic_weight": 0.1,
+    "grad_clip": 1,
+    "schedule": "constant",
+    "warmup_fraction": 0.0,
+    "min_lr_ratio": 0.05,
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "momentum": 0.9,
+    "aux_loss_weight": 0.01,
+    "muon_lr": 0.02,
+    "muon_adjust_lr_fn": null
+  }
+}

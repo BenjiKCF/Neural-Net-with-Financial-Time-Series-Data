@@ -1,0 +1,86 @@
+{
+  "history": [
+    {
+      "epoch": 1,
+      "rank_ic": -0.011535480108234849,
+      "ic": -0.003728490398026077,
+      "rank_ic_days": 20,
+      "rmse": 0.020910209807745845,
+      "mae": 0.014542224426189656,
+      "zero_return_rmse": 0.020804196733472446,
+      "evaluated_count": 5987,
+      "best_rank_ic": -0.011535480108234849,
+      "train_rmse": 0.028637401527236248,
+      "optimizer_steps": 282,
+      "learning_rates": [
+        0.00014362358273412653,
+        0.00014362358273412653
+      ],
+      "elapsed_seconds": 5.953006318000007
+    },
+    {
+      "epoch": 2,
+      "rank_ic": 0.038096295240928765,
+      "ic": 0.043728239338220586,
+      "rank_ic_days": 20,
+      "rmse": 0.020813115411070365,
+      "mae": 0.014466088527547188,
+      "zero_return_rmse": 0.020804196733472446,
+      "evaluated_count": 5987,
+      "best_rank_ic": 0.038096295240928765,
+      "train_rmse": 0.02856677164159314,
+      "optimizer_steps": 564,
+      "learning_rates": [
+        0.00013375855481558528,
+        0.00013375855481558528
+      ],
+      "elapsed_seconds": 11.208242096999811
+    },
+    {
+      "epoch": 3,
+      "rank_ic": 0.021204490409436776,
+      "ic": 0.033878680206657276,
+      "rank_ic_days": 20,
+      "rmse": 0.020906155352019798,
+      "mae": 0.014574157034533495,
+      "zero_return_rmse": 0.020804196733472446,
+      "evaluated_count": 5987,
+      "best_rank_ic": 0.038096295240928765,
+      "train_rmse": 0.028502364749174933,
+      "optimizer_steps": 846,
+      "learning_rates": [
+        0.00011582390665889322,
+        0.00011582390665889322
+      ],
+      "elapsed_seconds": 16.689150431999906
+    }
+  ],
+  "config": {
+    "architecture": "regime_linear_moe",
+    "d_feat": 157,
+    "d_model": 16,
+    "nhead": 2,
+    "num_layers": 2,
+    "dropout": 0,
+    "architecture_kwargs": {},
+    "sequence_length": 32,
+    "optimizer": "adamw",
+    "lr": 0.00014508233564889284,
+    "weight_decay": 1.328560130099052e-06,
+    "decay_mode": "selective",
+    "batch_size": 128,
+    "loss": "mse",
+    "huber_delta": 1.0,
+    "ic_weight": 0.1,
+    "grad_clip": 1,
+    "schedule": "cosine",
+    "warmup_fraction": 0.05,
+    "min_lr_ratio": 0.010683480065110159,
+    "beta1": 0.85,
+    "beta2": 0.95,
+    "momentum": 0.9,
+    "aux_loss_weight": 0.01,
+    "muon_lr": 0.02,
+    "muon_adjust_lr_fn": null
+  }
+}

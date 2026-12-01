@@ -1,5 +1,12 @@
 # Hyperparameter search
 
+The [completed 48-trial Stage 2 search](hpo-mixer-moe-stage2.md) selected a
+Regime Linear MoE with AdamW, with historical test Rank IC **0.056088**. The
+[expanded results report](results-overview.md) compares its full evidence with
+the initial 24-trial study documented below and the separate Part 4 experiments.
+The [Stage 3 proposal](architecture-search-stage3.md) describes further
+architecture comparisons; it has not been launched.
+
 `fts hpo` runs a reproducible search over the project's scratch neural models. It saves every trial, rechecks shortlisted candidates across chronological folds and seeds, then evaluates the validation-selected model against a fixed Transformer control and zero-return forecast.
 
 The framework is separate from the registered five-seed campaign and prospective operations pilot. It does not alter their configurations, models, or observations. See the [project guide](../README.md) for installation and the [acceptance guide](remaining-acceptance.md) for their status.

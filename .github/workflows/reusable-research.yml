@@ -1,8 +1,6 @@
 name: Reusable MIRA research environment and matched benchmark
 on:
   workflow_dispatch:
-  push:
-    branches: ['codex/reusable-research-benchmark-20261201']
 permissions:
   contents: read
 concurrency:
@@ -85,6 +83,11 @@ jobs:
         if: ${{ always() && !cancelled() && steps.longer.outcome == 'success' }}
         run: |
           docker run --rm -v "$PWD/runs:/runs" mira-research:20261201 python scripts/publish_hpo_evidence.py --study /runs/hpo-longer-history --output /runs/hpo-longer-history-evidence
+      - name: Make retained research evidence readable by the runner
+        if: always()
+        run: |
+          sudo chown -R "$(id -u):$(id -g)" runs
+          chmod -R u+rX runs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

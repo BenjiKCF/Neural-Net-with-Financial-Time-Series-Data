@@ -24,11 +24,11 @@ from financial_ts.architectures.panel_regime import (
 from financial_ts.hpo import _paired_interval, _score
 from financial_ts.model import _Windows
 from financial_ts.part4_data import make_part4_folds, prepare_part4_dataset
-from financial_ts.workflow import _provider_fingerprint, _read_calendar
+from financial_ts.workflow import _provider_fingerprint, _read_calendar, _json_ready
 
 
 def save(path, value):
-    path.write_text(json.dumps(value, indent=2, allow_nan=False, default=str) + "\n")
+    path.write_text(json.dumps(_json_ready(value), indent=2, allow_nan=False, default=str) + "\n")
 
 
 def sha(path):
@@ -222,7 +222,7 @@ def run(provider, root, cfg, reference):
                                 for p in sorted(root.rglob("*")) if p.is_file()
                                 and "mlruns" not in p.parts and p.name != "manifest.json"})
     verify(root)
-    print(json.dumps(summary, indent=2, allow_nan=False), flush=True)
+    print(json.dumps(_json_ready(summary), indent=2, allow_nan=False), flush=True)
 
 
 def verify(root):

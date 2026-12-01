@@ -1,0 +1,73 @@
+name: MIRA targeted evidence recovery and matched controls
+on:
+  workflow_dispatch:
+  push:
+    branches: ['codex/reusable-research-benchmark-20261201']
+    paths:
+      - '.github/workflows/research-recovery.yml'
+      - 'scripts/run_matched_qlib_controls.py'
+      - 'scripts/recover_panel_evidence.py'
+      - 'scripts/run_panel_five_day.py'
+      - 'tests/test_research_controls.py'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: mira-recovery-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build portable environment and run focused regressions
+        run: |
+          mkdir -p .data runs retained
+          docker pull --platform linux/amd64 python:3.12-slim-bookworm
+          base="$(docker image inspect python:3.12-slim-bookworm --format '{{index .RepoDigests 0}}')"
+          docker build --platform linux/amd64 --build-arg BASE_IMAGE="$base" -f Dockerfile.research -t mira-recovery:20261201 .
+          docker run --rm mira-recovery:20261201 python -m pytest tests/test_research_controls.py tests/test_shared_panel.py tests/test_panel_regime.py -q
+      - name: Download and authenticate retained original panel archive
+        id: retained
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          curl --fail --silent --show-error --location --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/actions/artifacts/15488435604/zip" -o retained/initial.zip
+          echo "26fc8f74bb8ec44fa9cc3a07b8f647d9931a3c61a4c2afaedfc774aed703cd17  retained/initial.zip" | sha256sum -c
+          unzip -tq retained/initial.zip
+          unzip -q retained/initial.zip -d retained/extracted
+          panel="$(find retained/extracted -type d -name panel-five-day)"
+          test -f "$panel/protocol.json"
+          cp -a "$panel" runs/panel-five-day
+      - name: Recover panel summary and manifest without retraining
+        if: steps.retained.outcome == 'success'
+        run: |
+          docker run --rm -v "$PWD/retained:/retained:ro" -v "$PWD/runs:/runs" mira-recovery:20261201 python scripts/recover_panel_evidence.py --root /runs/panel-five-day --source-zip /retained/initial.zip
+          docker run --rm -v "$PWD/runs:/runs:ro" mira-recovery:20261201 python scripts/run_panel_five_day.py --output /runs/panel-five-day --verify
+      - name: Restore frozen data for missing controls only
+        id: provider
+        if: ${{ always() && !cancelled() }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: docker run --rm -e GITHUB_TOKEN -v "$PWD/.data:/data" mira-recovery:20261201 fts download-chenditc --provider /data/cn --release 2026-11-26
+      - name: Run only the missing matched one-day controls
+        if: ${{ always() && !cancelled() && steps.provider.outcome == 'success' }}
+        run: docker run --rm -v "$PWD/.data:/data:ro" -v "$PWD/runs:/runs" mira-recovery:20261201 python scripts/run_matched_qlib_controls.py --provider /data/cn --reference reports/hyperparameter_search/stage2_20261130 --output /runs/matched-controls
+      - name: Make artifacts readable
+        if: always()
+        run: |
+          sudo chown -R "$(id -u):$(id -g)" runs
+          chmod -R u+rX runs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mira-targeted-recovery-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            runs/panel-five-day/**
+            runs/matched-controls/**
+            !runs/**/mlruns/**
+          retention-days: 90
+          if-no-files-found: warn

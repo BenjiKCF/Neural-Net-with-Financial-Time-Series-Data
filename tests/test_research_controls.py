@@ -26,7 +26,7 @@ def test_control_flat_group_fetch():
     labels = pd.DataFrame({"LABEL0": [0.01, 0.02]}, index=idx)
 
     def fetch(segment, *, col_set, data_key):
-        assert col_set in ("feature", "label")
+        assert (col_set, data_key) in (("feature", "infer"), ("label", "learn"))
         return {"feature": features, "label": labels}[col_set]
 
     dataset = SimpleNamespace(segments={"train": ["2026-01-05", "2026-01-05"]},
@@ -35,8 +35,11 @@ def test_control_flat_group_fetch():
     pd.testing.assert_frame_equal(frame["feature"], features)
     pd.testing.assert_frame_equal(frame["label"], labels)
     pd.testing.assert_frame_equal(m.frame(dataset, "train", False), features)
-    labels = labels.iloc[::-1]
-    with pytest.raises(ValueError, match="ordered endpoints"):
+    labels = labels.iloc[::-1].iloc[:1]
+    aligned = m.frame(dataset, "train", True)
+    pd.testing.assert_frame_equal(aligned["feature"], features.reindex(labels.index))
+    labels.index = pd.MultiIndex.from_tuples([(pd.Timestamp("2026-01-05"), "MISSING")], names=idx.names)
+    with pytest.raises(ValueError, match="matching feature endpoints"):
         m.frame(dataset, "train", True)
 
 
@@ -59,3 +62,30 @@ def test_membership_intervals_deduplicated(tmp_path):
     masks, scope = m.membership(tmp_path, pd.date_range("2026-01-05", periods=4),
                                 "2026-01-05", "2026-01-07")
     assert scope.sum() == masks["sh600000"].sum() == 3
+
+
+def test_real_shared_handler_learning_roster():
+    from test_shared_panel import _datasets
+
+    native, shared = _datasets()
+    m = module("run_matched_qlib_controls")
+    for segment in ("train", "valid"):
+        actual = m.frame(shared, segment, True)
+        expected_features = native.handler.fetch(native.segments[segment], col_set="feature",
+                                                 data_key="learn")
+        expected_labels = native.handler.fetch(native.segments[segment], col_set="label",
+                                               data_key="learn")
+        pd.testing.assert_frame_equal(actual["feature"], expected_features)
+        pd.testing.assert_frame_equal(actual["label"], expected_labels)
+
+
+def test_panel_json_undefined_correlations_are_null(tmp_path):
+    import json
+
+    m = module("run_panel_five_day")
+    path = tmp_path / "result.json"
+    m.save(path, {"zero_return": {"ic": float("nan"), "rank_ic": np.float64("nan"),
+                                 "rmse": 0.058}})
+    assert json.loads(path.read_text()) == {
+        "zero_return": {"ic": None, "rank_ic": None, "rmse": 0.058}
+    }

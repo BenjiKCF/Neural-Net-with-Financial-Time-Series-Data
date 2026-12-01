@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "operation": "Native Qlib order-result capture with exact holdings/price replay and account roundoff audit",
+  "registered_at_utc": "2026-12-01T00:34:29.039281+00:00",
+  "backtest_protocol_sha256": "ff5e320897f3d2724c17dc2727ae99b9f7f440b02deeae7d658cf1bb74e2896b",
+  "backtest_result_sha256": "57b65a86aa94e45635e98d5caa4133a6a4cad292b36b2daf38efdf7fce2ab095",
+  "source_backtest": "/workspace/scratch/50ca652dca95/mira/reports/backtests/stage2_20261201",
+  "selected": "trial-0029",
+  "candidates": [
+    "trial-0029",
+    "incumbent"
+  ],
+  "execution_recipe": "Unchanged retained forecast/resolved_config.json for each candidate",
+  "capture_method": "Observe SimulatorExecutor._collect_data return tuples after native execution",
+  "audit_script_sha256": "03b0f42ed384260d973aac4971338141038282869513d193ad89256903e24bab",
+  "inputs": {
+    "protocol.json": "ff5e320897f3d2724c17dc2727ae99b9f7f440b02deeae7d658cf1bb74e2896b",
+    "result.json": "57b65a86aa94e45635e98d5caa4133a6a4cad292b36b2daf38efdf7fce2ab095",
+    "trial-0029/forecast/resolved_config.json": "f13a4e768623d959a42faa477574b97f0b95d29b35b0cb46a488cb0745feae44",
+    "trial-0029/forecast/metrics.json": "9cbdfef1179cd6feb46cb6d2a01a93449aa3cc3f45eef7b449a51665f9a43a92",
+    "trial-0029/forecast/predictions.csv.gz": "5e27f1f013bf638f9456e7238320c3cdc61107072c6591741dcf289158c60742",
+    "trial-0029/forecast/run.json": "6fe1b4b21e9ac944088f8b4479ac534b97e75b3ff4aa05071a0e8d1c351bdff2",
+    "trial-0029/backtest/portfolio.csv": "62a65fbffed595b62cb36e1d40770d92ad7860bbca97760b0e04dc69e51adb9d",
+    "trial-0029/backtest/positions.json.gz": "f628a0aa038dee0a9fb58492475ac9af3d4a1a97303c30144f62c06e2f5a6230",
+    "incumbent/forecast/resolved_config.json": "f13a4e768623d959a42faa477574b97f0b95d29b35b0cb46a488cb0745feae44",
+    "incumbent/forecast/metrics.json": "62edde9bb19f1c04a567a7307fc46c9b74383493e039e5d49fc7c96833dfbbb3",
+    "incumbent/forecast/predictions.csv.gz": "fc234e38456a1b4345734f76a17980c5741d8c1d4e1828e8a166d2a6d9db2b66",
+    "incumbent/forecast/run.json": "4a3b8d9cb3c6fa5dd882a4732aa7b57d0a17a8037e51fa940434d5112707f844",
+    "incumbent/backtest/portfolio.csv": "57256abf1bf0092ccf66e17dfcc6c8cb68367ecffcf68966761f7628a4e25a2e",
+    "incumbent/backtest/positions.json.gz": "f6ccddd126c34130417f3a38ba262b9641b2dae130be4ba30922b5dc7a8d963a"
+  }
+}

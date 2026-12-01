@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "operation": "Backtest previously validation-selected HPO forecasts with native Qlib",
+  "registered_at_utc": "2026-12-01T00:26:22.434969+00:00",
+  "source_study_name": "csi300_neural_hpo_mixer_moe_stage2_v1",
+  "source_study_identity_sha256": "d4e63835039361a0d6420203a85c709c4d157bd353cdbe5f2995a739956880db",
+  "selected": "trial-0029",
+  "candidates": [
+    "trial-0029",
+    "incumbent"
+  ],
+  "selection_lock_sha256": "97141d3f02815a2a9469ad759264929ee8f575863104a706e0015a295b95c31d",
+  "test_period": [
+    "2026-09-21",
+    "2026-11-23"
+  ],
+  "provider": {
+    "sha256": "1b6c53d8fa6a7caa1c59719e0621555f8930713c3deaacd9985dedc812ceb7a8",
+    "file_count": 61788,
+    "bytes": 730118170
+  },
+  "provider_release": "2026-11-26",
+  "execution_recipe": {
+    "enabled": true,
+    "topk": 50,
+    "n_drop": 5,
+    "risk_degree": 0.95,
+    "account": 100000000,
+    "benchmark": "SH000300",
+    "open_cost": 0.0005,
+    "close_cost": 0.0015,
+    "min_cost": 5.0,
+    "limit_threshold": 0.095,
+    "trade_unit": 100
+  },
+  "input_files": {
+    "protocol.json": {
+      "sha256": "b4cbb0c6c577da92aad6c75a78d10c254ee749d904c269b863a39d3eded83a86",
+      "bytes": 17592
+    },
+    "result.json": {
+      "sha256": "bda457b787d43e782ca1297c792f15c96eb3a90f9cb695343e5fc1360ab70601",
+      "bytes": 4218
+    },
+    "selection_lock.json": {
+      "sha256": "97141d3f02815a2a9469ad759264929ee8f575863104a706e0015a295b95c31d",
+      "bytes": 4413
+    },
+    "test-trial-0029.csv.gz": {
+      "sha256": "5e27f1f013bf638f9456e7238320c3cdc61107072c6591741dcf289158c60742",
+      "bytes": 213745
+    },
+    "test-incumbent.csv.gz": {
+      "sha256": "fc234e38456a1b4345734f76a17980c5741d8c1d4e1828e8a166d2a6d9db2b66",
+      "bytes": 213553
+    },
+    "manifest.json": {
+      "sha256": "abe5e844a92c2a9b465882da53d5e93e64a379236a698566429be27606524c8d",
+      "bytes": 45934
+    }
+  },
+  "source": {
+    "script_sha256": "8f0fc934bf29ed71eeaa83091a234b415b9928dfce5d750ddaa3d805523c794d",
+    "python": "3.12.14"
+  },
+  "packages": {
+    "pyqlib": "0.9.7",
+    "pandas": "2.3.3",
+    "numpy": "1.26.4",
+    "plotly": "5.24.1"
+  },
+  "interpretation": "Fixed post-selection historical simulation. No portfolio-return-based selection; no profitability or prospective claim."
+}

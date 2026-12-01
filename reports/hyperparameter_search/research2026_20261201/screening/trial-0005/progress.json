@@ -1,0 +1,76 @@
+{
+  "history": [
+    {
+      "epoch": 1,
+      "rank_ic": 0.025451305666832964,
+      "ic": 0.02653212856699997,
+      "rank_ic_days": 20,
+      "rmse": 0.02085785579693694,
+      "mae": 0.01447174022358395,
+      "zero_return_rmse": 0.020804196733472446,
+      "evaluated_count": 5987,
+      "best_rank_ic": 0.025451305666832964,
+      "train_rmse": 0.028641035244947922,
+      "optimizer_steps": 141,
+      "learning_rates": [
+        0.0003125783982178447,
+        0.0003125783982178447
+      ],
+      "elapsed_seconds": 11.009005233000153,
+      "train_direct_expert_loss": 0.0
+    },
+    {
+      "epoch": 2,
+      "rank_ic": 0.041339788451922495,
+      "ic": 0.05330857370683804,
+      "rank_ic_days": 20,
+      "rmse": 0.02084094461915295,
+      "mae": 0.01450478201118264,
+      "zero_return_rmse": 0.020804196733472446,
+      "evaluated_count": 5987,
+      "best_rank_ic": 0.041339788451922495,
+      "train_rmse": 0.028495882801309935,
+      "optimizer_steps": 282,
+      "learning_rates": [
+        0.0003125783982178447,
+        0.0003125783982178447
+      ],
+      "elapsed_seconds": 20.741051625000182,
+      "train_direct_expert_loss": 0.0
+    }
+  ],
+  "config": {
+    "architecture": "spectral_regime_moe",
+    "d_feat": 157,
+    "d_model": 32,
+    "nhead": 2,
+    "num_layers": 2,
+    "dropout": 0.0,
+    "architecture_kwargs": {
+      "window_size": 32,
+      "residual_gain_init": 0.88,
+      "num_experts": 3,
+      "routing_temperature": 0.5,
+      "expert_loss_weight": 0.0
+    },
+    "sequence_length": 32,
+    "optimizer": "adamw",
+    "lr": 0.0003125783982178447,
+    "weight_decay": 0.00040350753858371284,
+    "decay_mode": "selective",
+    "batch_size": 256,
+    "loss": "mse",
+    "huber_delta": 1.0,
+    "ic_weight": 0.1,
+    "grad_clip": 0.5,
+    "schedule": "constant",
+    "warmup_fraction": 0.0,
+    "min_lr_ratio": 0.05,
+    "beta1": 0.95,
+    "beta2": 0.95,
+    "momentum": 0.9,
+    "aux_loss_weight": 0.01,
+    "muon_lr": 0.02,
+    "muon_adjust_lr_fn": null
+  }
+}

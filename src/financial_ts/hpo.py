@@ -10,17 +10,20 @@ import copy
 import hashlib
 import importlib.metadata
 import json
+import multiprocessing
 import os
 import platform
+import re
 import subprocess
 import time
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 from filelock import FileLock
 
-from financial_ts.catalog import NEURAL_MODELS
+from financial_ts.catalog import NEURAL_MODELS, RESEARCH_NEURAL_MODELS
 from financial_ts.workflow import (
     LABEL,
     LABEL_HORIZON,
@@ -114,7 +117,8 @@ def validate_config(config):
         "timeout_seconds",
         "space",
     }
-    if set(config) != required:
+    optional = {"reference_candidates", "confirmation_workers"}
+    if not required <= set(config) or set(config) - required - optional:
         raise ValueError(f"HPO configuration fields differ: {sorted(set(config) ^ required)}")
     for key in (
         "train_sessions",
@@ -138,6 +142,25 @@ def validate_config(config):
         raise ValueError("pruner must be asha or hyperband.")
     if config["device"] not in {"cpu", "cuda"}:
         raise ValueError("device must be cpu or cuda.")
+    workers = config.get("confirmation_workers", 1)
+    if type(workers) is not int or not 1 <= workers <= 8:
+        raise ValueError("confirmation_workers must be an integer in [1,8].")
+    if workers > 1 and config["device"] != "cpu":
+        raise ValueError("Parallel confirmation currently requires CPU workers.")
+    references = config.get("reference_candidates", {})
+    if not isinstance(references, dict):
+        raise ValueError("reference_candidates must map stable names to recipes.")
+    if references:
+        from financial_ts.hpo_training import resolve_config
+
+        for name, candidate in references.items():
+            if (
+                not isinstance(name, str)
+                or not re.fullmatch(r"reference_[a-z0-9_]+", name)
+                or not isinstance(candidate, dict)
+            ):
+                raise ValueError("Reference IDs must match reference_[a-z0-9_]+.")
+            config["reference_candidates"][name] = resolve_config(candidate)
     if config["min_resource"] > config["max_epochs"]:
         raise ValueError("min_resource cannot exceed max_epochs.")
     if config["confirmation_epochs"] < config["max_epochs"]:
@@ -170,7 +193,7 @@ def validate_config(config):
     for key, values in space.items():
         if not isinstance(values, list) or not values or len(set(values)) != len(values):
             raise ValueError(f"space.{key} must be a nonempty distinct list.")
-    if set(space["architectures"]) - set(NEURAL_MODELS):
+    if set(space["architectures"]) - set((*NEURAL_MODELS, *RESEARCH_NEURAL_MODELS)):
         raise ValueError("Only implemented scratch sequence architectures are searchable.")
     if set(space["optimizers"]) - {"adamw", "radam", "sgd", "muon"}:
         raise ValueError("Unsupported optimizer.")
@@ -185,6 +208,9 @@ def validate_config(config):
         raise ValueError("All width/head combinations must have an even per-head dimension.")
     if config["warmup_sessions"] < max(60, *space["lookbacks"], 32):
         raise ValueError("Warmup must cover 60 factor sessions and every lookback.")
+    if set(space["architectures"]) & set(RESEARCH_NEURAL_MODELS):
+        if any(length < 32 or length % 32 for length in space["lookbacks"]):
+            raise ValueError("2026 research lookbacks must be multiples of 32 sessions.")
     for key in ("dropouts", "beta1", "beta2"):
         if any(
             not isinstance(v, (float, int)) or not np.isfinite(v) or not 0 <= v < 1
@@ -256,7 +282,8 @@ def sample_candidate(trial, space):
         "sequence_length": choose("sequence_length", space["lookbacks"]),
         "nhead": (
             min(space["heads"])
-            if architecture in {"multiscale_residual_mixer", "regime_linear_moe"}
+            if architecture
+            in {"multiscale_residual_mixer", "regime_linear_moe", "spectral_regime_moe"}
             else choose("nhead", space["heads"])
         ),
         "dropout": choose("dropout", space["dropouts"]),
@@ -309,6 +336,22 @@ def sample_candidate(trial, space):
         kwargs.update(
             patch_len=choose("timesfm_patch_len", [2, 4, 8]),
             num_variates=choose("timesfm_variates", [4, 8]),
+        )
+    if architecture in RESEARCH_NEURAL_MODELS:
+        kwargs.update(
+            window_size=config["sequence_length"],
+            residual_gain_init=choose("research_residual_gain", [0.12, 0.5, 0.88]),
+        )
+    if architecture in {"progressive_patch_mixer", "spectral_patch_moe"}:
+        kwargs.update(
+            patch_len=choose("research_patch_len", [4, 8]),
+            interaction_dropout=choose("research_interaction_dropout", [0.0, 0.25, 0.5]),
+        )
+    if architecture in {"spectral_regime_moe", "spectral_patch_moe"}:
+        kwargs.update(
+            num_experts=3,
+            routing_temperature=choose("research_routing_temperature", [0.5, 1.0, 2.0]),
+            expert_loss_weight=choose("research_expert_loss_weight", [0.0, 0.05, 0.1]),
         )
     config["architecture_kwargs"] = kwargs
     return config
@@ -482,6 +525,12 @@ def _register(provider, output, config):
         "precision": "float32",
         "incumbent": incumbent_config(),
     }
+    if config.get("reference_candidates"):
+        identity["selection"] += (
+            " Registered reference recipes are retrained on the same confirmation "
+            "folds/seeds/epoch ceiling, remain eligible for selection, and receive "
+            "test evaluation only after the validation selection lock."
+        )
     digest = _digest(identity)
     path = output / "protocol.json"
     if path.exists():
@@ -565,7 +614,11 @@ def _run_search(protocol, provider, output):
             ):
                 trial.set_user_attr("stop_reason", "screening wall-time budget reached")
                 raise optuna.TrialPruned("Screening wall-time budget reached at epoch boundary.")
-            if not trial.user_attrs.get("incumbent") and trial.should_prune():
+            if (
+                not trial.user_attrs.get("incumbent")
+                and epoch < cfg["max_epochs"]
+                and trial.should_prune()
+            ):
                 raise optuna.TrialPruned(f"ASHA/Hyperband stopped after epoch {epoch}.")
 
         try:
@@ -612,6 +665,7 @@ def _run_search(protocol, provider, output):
         raise RuntimeError("No completed search trial; inspect trials.json and repair the cause.")
     ranking = sorted(complete, key=lambda t: (-t.value, t.number))
     candidates = {"incumbent": resolve_config(incumbent_config())}
+    candidates.update(cfg.get("reference_candidates", {}))
     contenders = [trial for trial in ranking if not trial.user_attrs.get("incumbent")]
     for trial in contenders[: cfg["top_k"]]:
         candidates[f"trial-{trial.number:04d}"] = trial.user_attrs["config"]
@@ -629,51 +683,91 @@ def _run_search(protocol, provider, output):
     return candidates
 
 
-def _confirm(protocol, provider, output, candidates):
+_CONFIRMATION_WORKER = None
+
+
+def _confirmation_fit(name, candidate, seed, fold, cfg, output, dataset):
     from financial_ts.hpo_training import train_candidate
 
+    dataset.step_len = candidate["sequence_length"]
+    folder = Path(output) / "confirmation" / name / fold["id"] / f"seed-{seed}"
+    if (folder / "fit.json").exists():
+        result = json.loads((folder / "fit.json").read_text())
+        if result["config"] != candidate or result["seed"] != seed:
+            raise ValueError("Existing confirmation differs from the declared candidate.")
+    else:
+        if folder.exists():
+            archive = Path(output) / "interrupted" / name / fold["id"]
+            archive.mkdir(parents=True, exist_ok=True)
+            folder.rename(archive / f"seed-{seed}-{time.time_ns()}")
+        print(f"Confirm {name}, {fold['id']}, seed={seed}", flush=True)
+        model = train_candidate(
+            dataset,
+            candidate,
+            seed=seed,
+            max_epochs=cfg["confirmation_epochs"],
+            threads=cfg["num_threads"],
+            device=cfg["device"],
+        )
+        result = _record_fit(
+            model, folder, dataset, save_weights=fold["id"] == cfg["final_fold_id"]
+        )
+    return {
+        "candidate": name,
+        "fold": fold["id"],
+        "seed": seed,
+        "rank_ic": result["validation"]["rank_ic"],
+        "rmse": result["validation"]["rmse"],
+        "parameter_count": result["parameter_count"],
+        "fit_seconds": result["fit_seconds"],
+    }
+
+
+def _confirmation_worker_init(provider, fold, output, cfg):
+    global _CONFIRMATION_WORKER
+    runtime = Path(output) / "worker-runtime" / fold["id"] / str(os.getpid())
+    dataset = prepare_dataset(provider, fold, runtime)
+    _CONFIRMATION_WORKER = (fold, cfg, Path(output), dataset)
+
+
+def _confirmation_worker_fit(task):
+    if _CONFIRMATION_WORKER is None:
+        raise RuntimeError("Confirmation worker was not initialized")
+    return _confirmation_fit(*task, *_CONFIRMATION_WORKER)
+
+
+def _confirm(protocol, provider, output, candidates):
     cfg, rows = protocol["config"], []
+    fit_cfg = cfg | {"final_fold_id": protocol["folds"][-1]["id"]}
+    tasks = [
+        (name, candidate, seed)
+        for name, candidate in candidates.items()
+        for seed in cfg["confirmation_seeds"]
+    ]
     for fold in protocol["folds"]:
-        dataset = prepare_dataset(provider, fold, output)
-        for name, candidate in candidates.items():
-            dataset.step_len = candidate["sequence_length"]
-            for seed in cfg["confirmation_seeds"]:
-                folder = output / "confirmation" / name / fold["id"] / f"seed-{seed}"
-                if (folder / "fit.json").exists():
-                    result = json.loads((folder / "fit.json").read_text())
-                    if result["config"] != candidate or result["seed"] != seed:
-                        raise ValueError(
-                            "Existing confirmation differs from the declared candidate."
-                        )
-                else:
-                    if folder.exists():
-                        archive = output / "interrupted" / name / fold["id"]
-                        archive.mkdir(parents=True, exist_ok=True)
-                        folder.rename(archive / f"seed-{seed}-{time.time_ns()}")
-                    print(f"Confirm {name}, {fold['id']}, seed={seed}", flush=True)
-                    model = train_candidate(
-                        dataset,
-                        candidate,
-                        seed=seed,
-                        max_epochs=cfg["confirmation_epochs"],
-                        threads=cfg["num_threads"],
-                        device=cfg["device"],
-                    )
-                    result = _record_fit(
-                        model, folder, dataset, save_weights=fold == protocol["folds"][-1]
-                    )
-                rows.append(
-                    {
-                        "candidate": name,
-                        "fold": fold["id"],
-                        "seed": seed,
-                        "rank_ic": result["validation"]["rank_ic"],
-                        "rmse": result["validation"]["rmse"],
-                        "parameter_count": result["parameter_count"],
-                        "fit_seconds": result["fit_seconds"],
-                    }
-                )
+        workers = cfg.get("confirmation_workers", 1)
+        if workers == 1:
+            dataset = prepare_dataset(provider, fold, output)
+            for task in tasks:
+                rows.append(_confirmation_fit(*task, fold, fit_cfg, output, dataset))
                 pd.DataFrame(rows).to_csv(output / "confirmation.csv", index=False)
+        else:
+            completed = {}
+            with ProcessPoolExecutor(
+                max_workers=min(workers, len(tasks)),
+                mp_context=multiprocessing.get_context("spawn"),
+                initializer=_confirmation_worker_init,
+                initargs=(str(provider), fold, str(output), fit_cfg),
+            ) as executor:
+                futures = {
+                    executor.submit(_confirmation_worker_fit, task): i
+                    for i, task in enumerate(tasks)
+                }
+                for future in as_completed(futures):
+                    completed[futures[future]] = future.result()
+                    partial = rows + [completed[i] for i in sorted(completed)]
+                    pd.DataFrame(partial).to_csv(output / "confirmation.csv", index=False)
+            rows.extend(completed[i] for i in range(len(tasks)))
     summary = []
     frame = pd.DataFrame(rows)
     for name, group in frame.groupby("candidate"):
@@ -713,8 +807,12 @@ def _evaluate(protocol, provider, output, lock):
     dataset = prepare_dataset(provider, fold, output, evaluation=True)
     labels = _labels(dataset, "test")
     summaries, daily_scores = {}, {}
-    # The selected contender and the fixed control are predeclared. Never rerank on test.
-    for name in dict.fromkeys([lock["selected"], "incumbent"]):
+    # Every evaluated recipe is declared before selection. Never rerank on test.
+    evaluated = list(
+        dict.fromkeys([lock["selected"], "incumbent", *cfg.get("reference_candidates", {})])
+    )
+    expected_index = None
+    for name in evaluated:
         candidate = lock["candidates"][name]
         dataset.step_len = candidate["sequence_length"]
         predictions = []
@@ -728,6 +826,10 @@ def _evaluate(protocol, provider, output, lock):
         if aligned.isna().any().any():
             raise ValueError("Ensemble predictions are not aligned or contain missing values.")
         metrics, daily, joined = _score(aligned.mean(axis=1), labels)
+        if expected_index is None:
+            expected_index = joined.index
+        elif not joined.index.equals(expected_index):
+            raise ValueError("Evaluated candidates must share identical forecast endpoints.")
         joined.to_csv(output / f"test-{name}.csv", float_format="%.12g")
         daily.to_csv(output / f"test-daily-{name}.csv", float_format="%.12g")
         summaries[name], daily_scores[name] = metrics, daily
@@ -754,6 +856,14 @@ def _evaluate(protocol, provider, output, lock):
         "only; test interval previously inspected in other research. "
         "No portfolio profitability or prospective improvement claim.",
     }
+    if cfg.get("reference_candidates"):
+        result["reference_comparisons"] = {
+            name: _paired_interval(
+                daily_scores[lock["selected"]].rank_ic, daily_scores[name].rank_ic
+            )
+            for name in cfg["reference_candidates"]
+            if name != lock["selected"]
+        }
     _save_json(output / "result.json", result)
     return result
 

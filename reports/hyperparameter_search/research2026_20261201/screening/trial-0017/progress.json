@@ -1,0 +1,73 @@
+{
+  "history": [
+    {
+      "epoch": 1,
+      "rank_ic": 0.05612127272263547,
+      "ic": 0.055591997790150026,
+      "rank_ic_days": 20,
+      "rmse": 0.020819877154152382,
+      "mae": 0.014425873519766489,
+      "zero_return_rmse": 0.020804196733472446,
+      "evaluated_count": 5987,
+      "best_rank_ic": 0.05612127272263547,
+      "train_rmse": 0.028668074302719247,
+      "optimizer_steps": 141,
+      "learning_rates": [
+        0.0003083697523427432,
+        0.0009987929302295064
+      ],
+      "elapsed_seconds": 10.40863623999985
+    },
+    {
+      "epoch": 2,
+      "rank_ic": 0.06881896732793027,
+      "ic": 0.07543112691682116,
+      "rank_ic_days": 20,
+      "rmse": 0.020743103474247657,
+      "mae": 0.014400486714670143,
+      "zero_return_rmse": 0.020804196733472446,
+      "evaluated_count": 5987,
+      "best_rank_ic": 0.06881896732793027,
+      "train_rmse": 0.028595934156865725,
+      "optimizer_steps": 282,
+      "learning_rates": [
+        0.0002577684056430398,
+        0.0008348979082314278
+      ],
+      "elapsed_seconds": 20.36760373900006
+    }
+  ],
+  "config": {
+    "architecture": "progressive_patch_mixer",
+    "d_feat": 157,
+    "d_model": 16,
+    "nhead": 2,
+    "num_layers": 2,
+    "dropout": 0.0,
+    "architecture_kwargs": {
+      "window_size": 32,
+      "residual_gain_init": 0.12,
+      "patch_len": 4,
+      "interaction_dropout": 0.5
+    },
+    "sequence_length": 32,
+    "optimizer": "muon",
+    "lr": 0.0003193821944977157,
+    "weight_decay": 0.0,
+    "decay_mode": "selective",
+    "batch_size": 256,
+    "loss": "huber",
+    "huber_delta": 0.5164803825323582,
+    "ic_weight": 0.1,
+    "grad_clip": 1,
+    "schedule": "cosine",
+    "warmup_fraction": 0.05,
+    "min_lr_ratio": 0.05018547418630994,
+    "beta1": 0.95,
+    "beta2": 0.95,
+    "momentum": 0.9,
+    "aux_loss_weight": 0.01,
+    "muon_lr": 0.001034461634067627,
+    "muon_adjust_lr_fn": null
+  }
+}

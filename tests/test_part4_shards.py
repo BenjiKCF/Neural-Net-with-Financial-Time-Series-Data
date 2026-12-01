@@ -145,8 +145,30 @@ def test_original_artifact_symlink_rejected(originals):
 
 
 @pytest.fixture
-def aggregate_fixture(originals, tmp_path, monkeypatch):
-    registered_packages = shards._read(EVIDENCE / "protocol.json")["packages"]
+def archived_source_runtime(originals, tmp_path, monkeypatch):
+    """Retain a source-consistent boundary for recorded-prediction custody tests.
+
+    These tests do not replay numerical inference. They supply the archived
+    training environment and the explicitly permitted current aggregation
+    files; all source/provider guards and retained-source hashes still run.
+    Independent production drift checks below do not use this fixture.
+    """
+    registered = shards._read(EVIDENCE / "protocol.json")
+    source = tmp_path / "registered-runtime"
+    shutil.copytree(EVIDENCE / "source", source)
+    assert shards._source_hashes(source) == registered["code"]
+    current = Path(shards.__file__).resolve().parent
+    for name in shards.ORCHESTRATION_FILES | shards.ADDED_AGGREGATION_FILES:
+        shutil.copy2(current / name, source / name)
+    # The production copier must retain the same bytes the identity seam reads.
+    monkeypatch.setattr(shards, "__file__", str(source / "part4_shards.py"))
+    monkeypatch.setattr(shards, "_code_identity", lambda: shards._source_hashes(source))
+    monkeypatch.setattr(shards, "_versions", lambda: copy.deepcopy(registered["packages"]))
+    return source
+
+
+@pytest.fixture
+def aggregate_fixture(originals, tmp_path, monkeypatch, archived_source_runtime):
 
     def provider_receipt(provider, common):
         raw = shards._read(EVIDENCE / "protocol.json")["source"]
@@ -181,10 +203,6 @@ def aggregate_fixture(originals, tmp_path, monkeypatch):
 
     monkeypatch.setattr(shards, "_verify_provider", provider_receipt)
     monkeypatch.setattr(shards, "_evaluate", recorded_evaluation)
-    # This fixture reuses recorded predictions to test custody, not numerical
-    # inference under the CI interpreter. Supply its registered environment at
-    # the same test boundary; real aggregation must still require exact versions.
-    monkeypatch.setattr(shards, "_versions", lambda: copy.deepcopy(registered_packages))
     output = tmp_path / "aggregate"
     result = shards.aggregate_part4_shards(
         tmp_path / "provider", originals, output, source_snapshot=EVIDENCE / "source"
@@ -226,10 +244,12 @@ def test_rehashed_stale_claims_remain_rejected(aggregate_fixture, mutation):
         shards.verify_part4_shards(output)
 
 
-def test_provider_byte_mismatch_blocks_before_output(originals, tmp_path, monkeypatch):
+def test_provider_byte_mismatch_blocks_before_output(
+    originals, tmp_path, monkeypatch, archived_source_runtime
+):
     _, _, common = shards._read_originals(roots(originals))
-    # Reach the provider-integrity gate independently of CI package versions.
-    monkeypatch.setattr(shards, "_versions", lambda: copy.deepcopy(common["packages"]))
+    # The archived runtime fixture lets this exercise the provider-integrity
+    # gate independently of subsequent source additions and CI package versions.
     provider = tmp_path / "provider"
     provider.mkdir()
     _save_json(provider / "metadata.json", shards._read(EVIDENCE / "protocol.json")["source"])

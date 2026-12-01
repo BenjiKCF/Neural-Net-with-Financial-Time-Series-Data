@@ -1,0 +1,16 @@
+{
+  "status": "forecasts_completed",
+  "operation": "Adapter of retained HPO evidence for native Qlib portfolio replay",
+  "provider": {
+    "sha256": "1b6c53d8fa6a7caa1c59719e0621555f8930713c3deaacd9985dedc812ceb7a8",
+    "file_count": 61788,
+    "bytes": 730118170
+  },
+  "source_study_identity_sha256": "e43d75ec3c67a45649fdbb2a74d130a8c659ac4c7c767e888d602345d0011479",
+  "source_study_name": "csi300_2026_spectral_patch_search_v1",
+  "candidate": "incumbent",
+  "validation_selected": false,
+  "forecast_source_sha256": "fc234e38456a1b4345734f76a17980c5741d8c1d4e1828e8a166d2a6d9db2b66",
+  "selection_lock_sha256": "f224ad0d01e4b2f70c7592ca2188b759d0d3205845a873cefcf631f235a8c4be",
+  "forecast_rows_with_missing_labels_are_retained_for_trading": true
+}

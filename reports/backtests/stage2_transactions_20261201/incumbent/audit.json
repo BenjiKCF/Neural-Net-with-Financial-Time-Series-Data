@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "sessions": 41,
+  "submitted_orders": 432,
+  "filled_orders": 432,
+  "unfilled_orders": 0,
+  "buy_value": 442847583.8348533,
+  "sell_value": 344020011.29120684,
+  "transaction_fees": 737453.808854237,
+  "max_daily_reconciliation_error": {
+    "trade_value": 1.5832483768463135e-07,
+    "cost": 2.837623469531536e-10,
+    "cash_flow": 2.9802322387695312e-08
+  },
+  "interpretation": "Actual native Qlib simulator order results, not brokerage fills. The strategy may filter unavailable stocks before order submission. Amounts and deal prices are Qlib-adjusted units.",
+  "portfolio_reproduction": {
+    "daily_holdings_quantities_prices_and_durations": "exactly identical",
+    "portfolio_values": "Match within floating-point accumulation tolerance",
+    "tolerance": {
+      "relative": 2e-14,
+      "absolute_ratios": 2e-14,
+      "absolute_currency": 1e-06
+    },
+    "max_absolute_report_difference": {
+      "account": 4.470348358154297e-08,
+      "return": 8.187894806610529e-16,
+      "total_turnover": 0.0,
+      "turnover": 1.1102230246251565e-16,
+      "total_cost": 2.9103830456733704e-11,
+      "cost": 3.2526065174565133e-19,
+      "value": 4.470348358154297e-08,
+      "cash": 3.725290298461914e-09,
+      "bench": 0.0
+    }
+  }
+}

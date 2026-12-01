@@ -52,6 +52,11 @@ jobs:
           python scripts/publish_hpo_evidence.py --verify reports/hyperparameter_search/stage2_20261130
           mkdir -p runs/ci-evidence
           python scripts/compare_hpo_forecasts.py --left reports/hyperparameter_search/cpu_20261129 --right reports/hyperparameter_search/stage2_20261130 --output runs/ci-evidence/stage2-comparison.json
+      - name: Verify 2026 search and regenerate unified results
+        run: |
+          python scripts/publish_hpo_evidence.py --verify reports/hyperparameter_search/research2026_20261201
+          python scripts/render_results_overview.py
+          git diff --exit-code -- README.md docs/results-overview.md docs/assets/results/overview-data.json
       - name: Verify complete rolling research evidence
         run: |
           mkdir -p runs/ci-evidence

@@ -1,0 +1,16 @@
+{
+  "status": "forecasts_completed",
+  "operation": "Adapter of retained HPO evidence for native Qlib portfolio replay",
+  "provider": {
+    "sha256": "1b6c53d8fa6a7caa1c59719e0621555f8930713c3deaacd9985dedc812ceb7a8",
+    "file_count": 61788,
+    "bytes": 730118170
+  },
+  "source_study_identity_sha256": "d4e63835039361a0d6420203a85c709c4d157bd353cdbe5f2995a739956880db",
+  "source_study_name": "csi300_neural_hpo_mixer_moe_stage2_v1",
+  "candidate": "trial-0029",
+  "validation_selected": true,
+  "forecast_source_sha256": "5e27f1f013bf638f9456e7238320c3cdc61107072c6591741dcf289158c60742",
+  "selection_lock_sha256": "97141d3f02815a2a9469ad759264929ee8f575863104a706e0015a295b95c31d",
+  "forecast_rows_with_missing_labels_are_retained_for_trading": true
+}

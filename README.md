@@ -82,18 +82,18 @@ Configure the universe, dates, model, and portfolio rules in the YAML file. Use 
 
 ## Model catalog
 
-The eight trainable models include a tree baseline and seven neural architectures. The `*_mini` models are independently implemented, randomly initialized adaptations of architecture ideas for numeric financial inputs. Their names identify the design inspiration; their documentation explains the retained and omitted components.
+The eight catalog models include a tree baseline and seven neural architectures. The `*_mini` models are independently implemented, randomly initialized adaptations of architecture ideas for numeric financial inputs. Their names identify the design inspiration; the [model provenance and bibliography](docs/model-provenance.md) identifies the original papers or official technical releases and explains the retained and omitted components. Recent research hybrids use a separate search registry.
 
-| CLI model | Main idea | Configuration and notes |
-| --- | --- | --- |
-| `lightgbm` | Gradient-boosted-tree baseline | [Config](configs/lightgbm.yaml) |
-| `transformer` | Temporal self-attention baseline | [Config](configs/transformer.yaml) |
-| `deepseek_v41_mini` | Compressed retrieval, shared KV reuse, hyper-connections, and experts | [Config](configs/deepseek_v41_mini.yaml) · [Architecture](docs/architectures/deepseek.md) |
-| `glm54_mini` | Repeated passes through shared Transformer blocks | [Config](configs/glm54_mini.yaml) · [Architecture](docs/architectures/glm_qwen.md#glm-54-adaptation-a-loop-transformer) |
-| `qwen4_mini` | Gated-delta mixing, sparse attention, and experts | [Config](configs/qwen4_mini.yaml) · [Architecture](docs/architectures/glm_qwen.md#qwen4-adaptation) |
-| `timesfm3_mini` | Patching, temporal/variate mixing, and forecast refinement | [Config](configs/timesfm3_mini.yaml) · [Architecture](docs/architectures/timesfm.md#timesfm3_mini) |
-| `multiscale_residual_mixer` | Linear forecast path with multiscale convolution/MLP residuals | [Config](configs/multiscale_residual_mixer.yaml) · [Architecture](docs/architectures/financial.md#multiscale-residual-mixer) |
-| `regime_linear_moe` | Linear experts combined by a historical-feature gate | [Config](configs/regime_linear_moe.yaml) · [Architecture](docs/architectures/financial.md#regime-gated-linear-experts) |
+| CLI model | Main idea | Primary source / relationship | Configuration and notes |
+| --- | --- | --- | --- |
+| `lightgbm` | Gradient-boosted-tree baseline | [Ke et al., NeurIPS 2017](https://proceedings.neurips.cc/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html) | [Config](configs/lightgbm.yaml) |
+| `transformer` | Temporal self-attention baseline | [Vaswani et al., NeurIPS 2017](https://arxiv.org/abs/1706.03762), numeric sequence adaptation | [Config](configs/transformer.yaml) |
+| `deepseek_v41_mini` | Compressed retrieval, shared KV reuse, hyper-connections, and experts | [DeepSeek-AI, 2026 technical report/model card](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017), local adaptation | [Config](configs/deepseek_v41_mini.yaml) · [Architecture](docs/architectures/deepseek.md) |
+| `glm54_mini` | Repeated passes through shared Transformer blocks | [Z.ai, GLM-5.4, 2026 technical release](https://z.ai/blog/glm-5.4?lang=en), local adaptation | [Config](configs/glm54_mini.yaml) · [Architecture](docs/architectures/glm_qwen.md#glm-54-adaptation-a-loop-transformer) |
+| `qwen4_mini` | Gated-delta mixing, sparse attention, and experts | [Qwen Team, Qwen4-Max, 2026 technical release](https://qwen.ai/blog?id=qwen4-max), local adaptation | [Config](configs/qwen4_mini.yaml) · [Architecture](docs/architectures/glm_qwen.md#qwen4-adaptation) |
+| `timesfm3_mini` | Patching, temporal/variate mixing, and forecast refinement | [Jain and Sen, Google Research, 2026](https://www.research.google/blog/timesfm-3-a-zero-shot-foundation-model-for-multivariate-forecasting/), local adaptation | [Config](configs/timesfm3_mini.yaml) · [Architecture](docs/architectures/timesfm.md#timesfm3_mini) |
+| `multiscale_residual_mixer` | Linear forecast path with multiscale convolution/MLP residuals | MIRA design; [TSMixer](https://arxiv.org/abs/2303.06053) / [TimeMixer](https://proceedings.iclr.cc/paper_files/paper/2024/hash/a7ac8a21e5a27e7ab31a5f42a0117bdb-Abstract-Conference.html) inspiration | [Config](configs/multiscale_residual_mixer.yaml) · [Architecture](docs/architectures/financial.md#multiscale-residual-mixer) |
+| `regime_linear_moe` | Linear experts combined by a historical-feature gate | MIRA design; [Jacobs et al., 1991](https://www.cs.toronto.edu/~hinton/absps/jjnh91.pdf) MoE principle | [Config](configs/regime_linear_moe.yaml) · [Architecture](docs/architectures/financial.md#regime-gated-linear-experts) |
 
 ### Optional pretrained TimesFM
 
@@ -141,73 +141,127 @@ The independent **Part 4** workflow compares nine fixed variants, including a Mi
 fts part4 --provider .data/cn --config configs/part4_cpu.json --output runs/part4-cpu
 ```
 
-The looped Mixer keeps **10,137 parameters** while making three passes through the same block. All variants use identical date splits and date batching; the optimizer ablation also verifies identical initialization, parameter-group learning rates and batch order. The 10-day target requires an eleven-session purge, so the frozen snapshot supports a shared final signal date of **11 November 2026**. The completed 90-fit study and its retrained controls appear in the [results section](#part-4-all-nine-matched-variants).
+The looped Mixer keeps **10,137 parameters** while making three passes through the same block. All variants use identical date splits and date batching; the optimizer ablation also verifies identical initialization, parameter-group learning rates and batch order. The 10-day target requires an eleven-session purge, so the frozen snapshot supports a shared final signal date of **11 November 2026**. The completed 90-fit study and its retrained controls appear in the [unified results table](#unified-one-day-results).
 
 [Part 4 guide, exact recipes and evaluation rules](docs/part4-neural-research.md) · [90-fit five-seed preset](configs/part4_full.json) · [Parallel research workflow](.github/workflows/part4-neural-research.yml)
+
+### Search the 2026 spectral and patch hybrids
+
+The [2026 research preset](configs/hpo_research2026.json) searches three local hybrids: **Spectral Regime MoE**, inspired by [M²FMoE (Huang et al., AAAI 2026)](https://arxiv.org/abs/2601.08631); **Progressive Patch Mixer**, inspired by [SEMixer (Zhang et al., WWW 2026)](https://arxiv.org/abs/2602.16220v3); and **Spectral Patch MoE**, which combines both mechanisms. The spectral families also expose optional direct expert supervision inspired by [EliMoE (El Mahtout and Ziel, 2026 preprint)](https://arxiv.org/abs/2605.10330v4). The [provenance guide](docs/model-provenance.md#2026-research-hybrids) describes the exact adaptations and omitted paper components.
+
+```bash
+fts hpo --provider .data/cn --config configs/hpo_research2026.json \
+  --output runs/hpo-research2026
+```
+
+The preset screens 24 trials, then confirms the top two new candidates alongside the original Mixer recipe, Stage 2 MoE recipe and Transformer. Each confirmation uses 12 epochs, two chronological folds and five seeds, for up to 50 fits. Every reference is retrained under the new study, and validation selects among all confirmed candidates. The completed, audited H3 study appears in the unified results table below.
+
+Use the [native Qlib backtest guide](docs/hpo-qlib-backtest.md) to replay a completed study's selected forecast and controls with the fixed Top50/Drop5 portfolio and transaction-cost assumptions.
 
 ## Current verified results
 
 <!-- Generated by scripts/render_results_overview.py. -->
 
-The completed **48-trial search** selected **Regime Linear MoE + AdamW**, with historical test Rank IC **0.056088**. The separate **90-fit Part 4 study** completed all nine architecture/training ablations. The [complete results report](docs/results-overview.md) includes IC, Rank IC, RMSE, MAE, fold stability, paired intervals, horizon coverage and compute receipts.
+The completed **24-trial 2026 technique search (H3)** and **50 confirmation fits** did **not confirm a 2026 hybrid upgrade**. Validation selected the **retrained original Mixer** using **Muon + AdamW**. The **Stage 2 MoE recipe remains the historical test leader**, with Rank IC **0.056088**, compared with **0.033131** for the validation-selected Mixer. These are different roles: the historical ranking does not replace the locked validation choice. The separate **90-fit Part 4 study** completed all nine architecture/training ablations. The [complete results report](docs/results-overview.md) includes fold stability, paired intervals, horizon coverage and compute receipts. All common forecast metrics appear together below, with paper sources and experiment identity.
 
-| Study | Search / confirmation | Per-fit confirmation budget | Historical test signals | Validation selection |
+| Experiment key / study | Search / confirmation | Per-fit confirmation budget | Historical test signals | Validation selection |
 | --- | --- | --- | --- | --- |
-| [Stage 2: 48-trial search](reports/hyperparameter_search/stage2_20261130/MODEL_CARD.md) | 48 trials; 40 confirmation fits | 12 epochs · 5 seeds | 2026-09-21–2026-11-23 | Regime Linear MoE (selected) |
-| [Initial 24-trial search](reports/hyperparameter_search/cpu_20261129/MODEL_CARD.md) | 24 trials; 18 confirmation fits | 6 epochs · 3 seeds | 2026-09-21–2026-11-23 | Multiscale Residual Mixer (selected) |
-| [Part 4 matched ablations](docs/part4-full-results.md) | 9 variants; 90 fits | 12 epochs · 5 seeds | 2026-09-09–2026-11-11 | Mixer · matched AdamW |
+| **H3** · [2026 technique search](reports/hyperparameter_search/research2026_20261201/MODEL_CARD.md) | 24 trials; 50 confirmation fits | 12 epochs · 5 seeds | 2026-09-21–2026-11-23 | Multiscale Residual Mixer (H1 recipe; selected) |
+| **H2** · [Stage 2: 48-trial search](reports/hyperparameter_search/stage2_20261130/MODEL_CARD.md) | 48 trials; 40 confirmation fits | 12 epochs · 5 seeds | 2026-09-21–2026-11-23 | Regime Linear MoE (selected) |
+| **H1** · [Initial 24-trial search](reports/hyperparameter_search/cpu_20261129/MODEL_CARD.md) | 24 trials; 18 confirmation fits | 6 epochs · 3 seeds | 2026-09-21–2026-11-23 | Multiscale Residual Mixer (selected) |
+| **P4** · [Part 4 matched ablations](docs/part4-full-results.md) | 9 variants; 90 fits | 12 epochs · 5 seeds | 2026-09-09–2026-11-11 | Mixer · matched AdamW |
 
-All studies use the **26 November 2026** snapshot. Their budgets and data contracts differ: HPO uses sample batches and a two-session purge; Part 4 uses date batches and an eleven-session purge. Compare models within their study. These reused historical periods provide exploratory evidence, and portfolio profitability remains unproven. Validation SD measures variation across fold/seed fits; it is not a confidence interval.
+All studies use the **26 November 2026** snapshot. Their budgets and data contracts differ: HPO uses sample batches and a two-session purge; Part 4 uses date batches and an eleven-session purge. Compare models within their study. These reused historical periods provide exploratory evidence. Historical portfolio results, when available, have a separate execution and cost contract.
 
-### Stage 2: 48-trial search
+### Unified one-day results
 
-| Forecast | Parameters | Validation Rank IC, mean ± SD ↑ | Test Rank IC ↑ | Test RMSE ↓ | RMSE gain vs zero ↑ |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Regime Linear MoE (selected) | 10,850 | 0.085759 ± 0.030587 | 0.056088 | 0.027062 | +0.359% |
-| Transformer (control) | 30,561 | 0.058010 ± 0.012804 | -0.022207 | 0.027390 | -0.847% |
-| Zero-return forecast | 0 | — | — | 0.027160 | — |
+| Experiment | Model / source | Parameters | Validation Rank IC, mean ± SD ↑ | Validation RMSE ↓ | Test IC ↑ | Test Rank IC ↑ | Test RMSE ↓ | Test MAE ↓ | RMSE gain vs zero ↑ |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [H3](reports/hyperparameter_search/research2026_20261201/result.json) | **Multiscale Residual Mixer (H1 recipe; selected)†** [MIRA design](docs/model-provenance.md#mira-mixer-and-moe-designs) | 10,137 | 0.096642 ± 0.015674 | 0.024555 | 0.019233 | 0.033131 | 0.027153 | 0.018620 | +0.024% |
+| [H3](reports/hyperparameter_search/research2026_20261201/result.json) | Regime Linear MoE (H2 recipe) [MIRA design](docs/model-provenance.md#mira-mixer-and-moe-designs) | 10,850 | 0.085759 ± 0.030587 | 0.024689 | 0.045572 | 0.056088 | 0.027062 | 0.018565 | +0.359% |
+| [H3](reports/hyperparameter_search/research2026_20261201/result.json) | Progressive Patch Mixer (trial-0015) [Zhang et al., 2026](https://arxiv.org/abs/2602.16220v3) | 7,961 | 0.084741 ± 0.013057 | 0.024693 | — | — | — | — | — |
+| [H3](reports/hyperparameter_search/research2026_20261201/result.json) | Progressive Patch Mixer (trial-0016) [Zhang et al., 2026](https://arxiv.org/abs/2602.16220v3) | 11,903 | 0.079361 ± 0.028384 | 0.024476 | — | — | — | — | — |
+| [H3](reports/hyperparameter_search/research2026_20261201/result.json) | Transformer (control) [Vaswani et al., 2017](https://arxiv.org/abs/1706.03762) | 30,561 | 0.058010 ± 0.012804 | 0.025161 | -0.031760 | -0.022207 | 0.027390 | 0.018772 | -0.847% |
+| [H3](reports/hyperparameter_search/research2026_20261201/result.json) | Zero return | 0 | — | — | — | — | 0.027160 | 0.018664 | Reference |
+| [H2](reports/hyperparameter_search/stage2_20261130/result.json) | **Regime Linear MoE (selected)†** [MIRA design](docs/model-provenance.md#mira-mixer-and-moe-designs) | 10,850 | 0.085759 ± 0.030587 | 0.024689 | 0.045572 | 0.056088 | 0.027062 | 0.018565 | +0.359% |
+| [H2](reports/hyperparameter_search/stage2_20261130/result.json) | Regime Linear MoE (trial-0041) [MIRA design](docs/model-provenance.md#mira-mixer-and-moe-designs) | 10,850 | 0.078476 ± 0.030067 | 0.024550 | — | — | — | — | — |
+| [H2](reports/hyperparameter_search/stage2_20261130/result.json) | Regime Linear MoE (trial-0040) [MIRA design](docs/model-provenance.md#mira-mixer-and-moe-designs) | 10,850 | 0.078101 ± 0.030024 | 0.024538 | — | — | — | — | — |
+| [H2](reports/hyperparameter_search/stage2_20261130/result.json) | Transformer (control) [Vaswani et al., 2017](https://arxiv.org/abs/1706.03762) | 30,561 | 0.058010 ± 0.012804 | 0.025161 | -0.031760 | -0.022207 | 0.027390 | 0.018772 | -0.847% |
+| [H2](reports/hyperparameter_search/stage2_20261130/result.json) | Zero return | 0 | — | — | — | — | 0.027160 | 0.018664 | Reference |
+| [H1](reports/hyperparameter_search/cpu_20261129/result.json) | **Multiscale Residual Mixer (selected)†** [MIRA design](docs/model-provenance.md#mira-mixer-and-moe-designs) | 10,137 | 0.095866 ± 0.017537 | 0.024570 | 0.030474 | 0.045013 | 0.027116 | 0.018611 | +0.161% |
+| [H1](reports/hyperparameter_search/cpu_20261129/result.json) | Regime Linear MoE (trial-0008) [MIRA design](docs/model-provenance.md#mira-mixer-and-moe-designs) | 2,210 | 0.089262 ± 0.027377 | 0.024677 | — | — | — | — | — |
+| [H1](reports/hyperparameter_search/cpu_20261129/result.json) | Transformer (control) [Vaswani et al., 2017](https://arxiv.org/abs/1706.03762) | 30,561 | 0.049811 ± 0.014524 | 0.024832 | -0.036388 | -0.026038 | 0.027438 | 0.018809 | -1.024% |
+| [H1](reports/hyperparameter_search/cpu_20261129/result.json) | Zero return | 0 | — | — | — | — | 0.027160 | 0.018664 | Reference |
+| [P4](reports/part4/full_20261130/result.json) | **Mixer · matched AdamW†** [MIRA design](docs/model-provenance.md#mira-mixer-and-moe-designs) | 10,137 | 0.071121 ± 0.043812 | 0.030183 | 0.013707 | 0.020172 | 0.025776 | 0.017554 | -0.319% |
+| [P4](reports/part4/full_20261130/result.json) | Looped Mixer · 3 passes [MIRA design](docs/model-provenance.md#mira-mixer-and-moe-designs) | 10,137 | 0.071105 ± 0.043915 | 0.030183 | 0.013850 | 0.020181 | 0.025775 | 0.017553 | -0.316% |
+| [P4](reports/part4/full_20261130/result.json) | Mixer · Muon + AdamW [MIRA design](docs/model-provenance.md#mira-mixer-and-moe-designs) | 10,137 | 0.071089 ± 0.043816 | 0.030183 | 0.013716 | 0.020194 | 0.025776 | 0.017554 | -0.319% |
+| [P4](reports/part4/full_20261130/result.json) | Mixer · ranking 0.1 [MIRA design](docs/model-provenance.md#mira-mixer-and-moe-designs) | 10,137 | 0.070966 ± 0.040972 | 0.030199 | 0.019185 | 0.026211 | 0.025759 | 0.017538 | -0.253% |
+| [P4](reports/part4/full_20261130/result.json) | Mixer–MoE hybrid [MIRA design](docs/model-provenance.md#mira-mixer-and-moe-designs) | 12,808 | 0.070453 ± 0.044817 | 0.030163 | 0.010735 | 0.016024 | 0.025796 | 0.017567 | -0.398% |
+| [P4](reports/part4/full_20261130/result.json) | Mixer · 1/5/10-day heads [MIRA design](docs/model-provenance.md#mira-mixer-and-moe-designs) | 11,461 | 0.070019 ± 0.044146 | 0.030166 | 0.012065 | 0.018447 | 0.025789 | 0.017560 | -0.371% |
+| [P4](reports/part4/full_20261130/result.json) | Mixer · ranking 0.3 [MIRA design](docs/model-provenance.md#mira-mixer-and-moe-designs) | 10,137 | 0.070017 ± 0.036288 | 0.030292 | 0.028525 | 0.034526 | 0.025735 | 0.017518 | -0.159% |
+| [P4](reports/part4/full_20261130/result.json) | Combined · loop/MoE/rank/heads [MIRA design](docs/model-provenance.md#mira-mixer-and-moe-designs) | 16,780 | 0.064590 ± 0.047273 | 0.030172 | 0.019498 | 0.032282 | 0.025743 | 0.017518 | -0.192% |
+| [P4](reports/part4/full_20261130/result.json) | Transformer [Vaswani et al., 2017](https://arxiv.org/abs/1706.03762) | 30,561 | 0.058718 ± 0.046582 | 0.030173 | 0.022006 | 0.029669 | 0.025623 | 0.017446 | +0.277% |
+| [P4](reports/part4/full_20261130/evaluation/mixer_adamw_matched_predictions.csv.gz) | Zero return | 0 | — | — | — | — | 0.025694 | 0.017582 | Reference |
 
-Validation averages 2 folds × 5 seeds; test forecasts average 5 final-fold seeds on **2026-09-21–2026-11-23**. The selected model has **64.50% fewer parameters** and **1.20% lower test RMSE** than its retrained Transformer control (same confirmation epochs/folds/seeds; batch sizes and optimizer steps can differ). Its paired test Rank IC advantage is **+0.078295**, exploratory 95% interval **[+0.014962, +0.135201]**. That interval is unadjusted for previous historical reuse.
+† Validation-selected within its experiment. Rows are grouped by experiment and retain validation order so the common metrics remain tied to their training and data protocols. **— means undefined or not evaluated, never zero.** HPO finalists without test evaluation retain their validation metrics. SD is the population variation across fold/seed fits, not a confidence interval. Parameters are counted per seed model; test predictions average the final-fold seeds listed in the experiment key. IC and Rank IC are mean daily cross-sectional Pearson and Spearman correlations. RMSE/MAE are in fractional-return units. RMSE gain is `100 × (1 − model RMSE / that experiment's zero-return RMSE)`; positive means lower error. Citations identify paper-derived mechanisms; [model provenance](docs/model-provenance.md) distinguishes local MIRA designs, adaptations and official pretrained models.
 
-[Full selection, metrics and configuration](docs/results-overview.md) · [Audited evidence](reports/hyperparameter_search/stage2_20261130/MODEL_CARD.md)
+### What the experiments establish
 
-### Initial 24-trial search
+**No 2026 hybrid upgrade was confirmed in H3.** Validation selected **Multiscale Residual Mixer (H1 recipe; selected)**, with mean Rank IC **0.096642 ± 0.015674**. The two confirmed new candidates were Progressive Patch Mixers: `trial-0015` at **0.084741**; `trial-0016` at **0.079361**. Both ranked below the retrained original Mixer and Stage 2 MoE references. No spectral-family candidate advanced to confirmation in this bounded search. The new finalists have validation evidence only; their historical test cells remain —.
 
-| Forecast | Parameters | Validation Rank IC, mean ± SD ↑ | Test Rank IC ↑ | Test RMSE ↓ | RMSE gain vs zero ↑ |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Multiscale Residual Mixer (selected) | 10,137 | 0.095866 ± 0.017537 | 0.045013 | 0.027116 | +0.161% |
-| Transformer (control) | 30,561 | 0.049811 ± 0.014524 | -0.026038 | 0.027438 | -1.024% |
-| Zero-return forecast | 0 | — | — | 0.027160 | — |
+**Validation selection and the historical test leader differ.** The selected Mixer's test Rank IC is **0.033131**; **Regime Linear MoE (H2 recipe)** has the highest observed test Rank IC (**0.056088**) among the evaluated H3 forecasts. The locked selection remains the Mixer. The MoE's stronger historical forecasts describe this reused interval and do not trigger reselection. H3's MoE and Transformer repeat the H2 recipes on the same market dates; their reproduced metrics do not add an independent evaluation period.
 
-Validation averages 2 folds × 3 seeds; test forecasts average 3 final-fold seeds on **2026-09-21–2026-11-23**. The selected model has **66.83% fewer parameters** and **1.17% lower test RMSE** than its retrained Transformer control (same confirmation epochs/folds/seeds; batch sizes and optimizer steps can differ). Its paired test Rank IC advantage is **+0.071051**, exploratory 95% interval **[+0.007534, +0.129768]**. That interval is unadjusted for previous historical reuse.
+**H3 — 2026 technique search.** Validation averages 2 folds × 5 seeds; test forecasts average 5 final-fold seeds on **2026-09-21–2026-11-23**. The selected model has **66.83% fewer parameters** and **0.86% lower test RMSE** than its retrained Transformer control (same confirmation epochs/folds/seeds; batch sizes and optimizer steps can differ). Its paired test Rank IC difference is **+0.055338**, exploratory 95% interval **[+0.006225, +0.101864]**. That interval is unadjusted for previous historical reuse.
 
-[Full selection, metrics and configuration](docs/results-overview.md) · [Audited evidence](reports/hyperparameter_search/cpu_20261129/MODEL_CARD.md)
+[Audited evidence](reports/hyperparameter_search/research2026_20261201/MODEL_CARD.md)
+
+Retrained recipe references use this experiment's confirmation budget. Selected minus Regime Linear MoE (H2 recipe): **-0.022957** test Rank IC, exploratory 95% interval **[-0.037194, -0.004866]**. These paired intervals are unadjusted for repeated searches and historical reuse.
+
+**H2 — Stage 2: 48-trial search.** Validation averages 2 folds × 5 seeds; test forecasts average 5 final-fold seeds on **2026-09-21–2026-11-23**. The selected model has **64.50% fewer parameters** and **1.20% lower test RMSE** than its retrained Transformer control (same confirmation epochs/folds/seeds; batch sizes and optimizer steps can differ). Its paired test Rank IC difference is **+0.078295**, exploratory 95% interval **[+0.014962, +0.135201]**. That interval is unadjusted for previous historical reuse.
+
+[Audited evidence](reports/hyperparameter_search/stage2_20261130/MODEL_CARD.md)
+
+**H1 — Initial 24-trial search.** Validation averages 2 folds × 3 seeds; test forecasts average 3 final-fold seeds on **2026-09-21–2026-11-23**. The selected model has **66.83% fewer parameters** and **1.17% lower test RMSE** than its retrained Transformer control (same confirmation epochs/folds/seeds; batch sizes and optimizer steps can differ). Its paired test Rank IC difference is **+0.071051**, exploratory 95% interval **[+0.007534, +0.129768]**. That interval is unadjusted for previous historical reuse.
+
+[Audited evidence](reports/hyperparameter_search/cpu_20261129/MODEL_CARD.md)
 
 **Measured change from the initial search:** On the same 11,977 forecast endpoints and 11,972 observed labels, Stage 2's selected MoE has **+0.011075 higher test Rank IC** and **0.199% lower RMSE** than the initial search's selected Mixer. The post-hoc paired 95% Rank IC interval **[-0.003017, +0.022951] includes zero**. Confirmation changed from six epochs/three seeds to twelve epochs/five seeds; the difference does not isolate an architecture or optimizer gain. [Same-endpoint comparison audit](reports/hyperparameter_search/stage2_comparison_audit.json)
 
-### Part 4: all nine matched variants
-
-| Variant | Parameters | Validation Rank IC, mean ± SD ↑ | Test Rank IC ↑ | Test RMSE ↓ | RMSE gain vs zero ↑ |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| **Mixer · matched AdamW†** | 10,137 | 0.071121 ± 0.043812 | 0.020172 | 0.025776 | -0.319% |
-| Looped Mixer · 3 passes | 10,137 | 0.071105 ± 0.043915 | 0.020181 | 0.025775 | -0.316% |
-| Mixer · Muon + AdamW | 10,137 | 0.071089 ± 0.043816 | 0.020194 | 0.025776 | -0.319% |
-| Mixer · ranking 0.1 | 10,137 | 0.070966 ± 0.040972 | 0.026211 | 0.025759 | -0.253% |
-| Mixer–MoE hybrid | 12,808 | 0.070453 ± 0.044817 | 0.016024 | 0.025796 | -0.398% |
-| Mixer · 1/5/10-day heads | 11,461 | 0.070019 ± 0.044146 | 0.018447 | 0.025789 | -0.371% |
-| Mixer · ranking 0.3 | 10,137 | 0.070017 ± 0.036288 | 0.034526 | 0.025735 | -0.159% |
-| Combined · loop/MoE/rank/heads | 16,780 | 0.064590 ± 0.047273 | 0.032282 | 0.025743 | -0.192% |
-| Transformer | 30,561 | 0.058718 ± 0.046582 | 0.029669 | 0.025623 | +0.277% |
-
-† **Validation selected matched AdamW.** Rows stay in validation order; SD describes variation across the ten fold/seed fits, not a confidence interval. Positive RMSE gain means lower error than zero return (RMSE **0.025694**). The ranking-0.3 Mixer has the highest observed one-day test Rank IC, while the Transformer has the lowest RMSE. **All seven paired ablation intervals include zero**, so none establishes an independent improvement from Muon, looping, routing, ranking or joint horizons under this budget.
+**P4 — matched ablations.** Validation selected matched AdamW. The ranking-0.3 Mixer has the highest observed one-day test Rank IC, while the Transformer has the lowest RMSE. **All seven paired ablation intervals include zero**, so none establishes an independent improvement from Muon, looping, routing, ranking or joint horizons under this budget.
 
 ![Part 4 scorecard with validation variation and zero-return comparison](docs/assets/results/part4-scorecard.svg)
 
-The 5- and 10-day heads, full IC/MAE tables, paired uncertainty and training-resource records are in the [detailed results report](docs/results-overview.md). [Part 4 protocol and recipes](docs/part4-neural-research.md) · [Independent training audit](reports/part4/training_receipt_audit.json)
+The 5- and 10-day heads, paired uncertainty and training-resource records are in the [detailed results report](docs/results-overview.md). [Part 4 protocol and recipes](docs/part4-neural-research.md) · [Independent training audit](reports/part4/training_receipt_audit.json)
 
 Earlier CSI300 and SPX/SPY experiments remain in [research history](docs/research-history.md). The [acceptance guide](docs/remaining-acceptance.md) tracks the separate frozen study, prospective pilot and corporate-action accounting requirements.
 
-The [Stage 3 architecture search proposal](docs/architecture-search-stage3.md) sets out the next validation-led comparisons and their budgets; it is a proposal, not an executed result.
+The broader [Stage 3 architecture search proposal](docs/architecture-search-stage3.md) records further comparisons and budgets. The unified table includes only completed experiments with verified saved evidence.
+
+### Historical portfolio backtests and native Qlib charts
+
+The latest selected forecast has **-10.646% net return** over 41 portfolio days and **+3.482 percentage points** relative to CSI300. **It lost money over this historical interval.** The highest observed net return in H3 belongs to **Regime Linear MoE (H2 recipe)** at **-5.575%**. Selection remains the locked validation choice; portfolio returns do not rerank candidates.
+
+| Experiment | Forecast | Portfolio dates | Gross return | Net return | CSI300 return | Net − CSI300 | Net max drawdown | Mean daily turnover |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [H3](reports/backtests/research2026_20261201/result.json) | **[Multiscale Residual Mixer (H1 recipe; selected)](reports/backtests/research2026_20261201/reference_initial_mixer/qlib/report.html)†** | 2026-09-22–2026-11-25 | -9.906% | -10.646% | -14.128% | +3.482 pp | -10.646% | 21.268% |
+| [H3](reports/backtests/research2026_20261201/result.json) | [Transformer (control)](reports/backtests/research2026_20261201/incumbent/qlib/report.html) | 2026-09-22–2026-11-25 | -21.352% | -21.997% | -14.128% | -7.869 pp | -21.997% | 21.195% |
+| [H3](reports/backtests/research2026_20261201/result.json) | [Regime Linear MoE (H2 recipe)](reports/backtests/research2026_20261201/reference_stage2_moe/qlib/report.html) | 2026-09-22–2026-11-25 | -4.798% | -5.575% | -14.128% | +8.553 pp | -6.118% | 21.161% |
+| [H2](reports/backtests/stage2_20261201/result.json) | **[Regime Linear MoE (selected)](reports/backtests/stage2_20261201/trial-0029/qlib/report.html)†** | 2026-09-22–2026-11-25 | -4.798% | -5.575% | -14.128% | +8.553 pp | -6.118% | 21.161% |
+| [H2](reports/backtests/stage2_20261201/result.json) | [Transformer (control)](reports/backtests/stage2_20261201/incumbent/qlib/report.html) | 2026-09-22–2026-11-25 | -21.352% | -21.997% | -14.128% | -7.869 pp | -21.997% | 21.195% |
+
+† Validation-selected. The table compounds daily returns and includes initial capital in drawdown. Turnover counts both buys and sells and includes the initial purchases. Shared execution: Qlib Top50/Drop5, risk setting 0.95 (realized exposure varies), RMB100 million starting account, next-close execution, 5/15 basis-point entry/exit fees, RMB5 minimum fee, 100-share lots, the 9.5% price-limit proxy and blocked suspensions. Final holdings are marked to market. Native account reconciliation passed for each reported portfolio.
+
+**Qlib's native portfolio figures accumulate daily returns additively.** Their risk analysis uses 238 sessions per year in this installation. The table above uses compounded returns, so the chart's endpoint follows a different return convention. Score-quintile returns are forecast-label diagnostics before costs. See the [backtest guide](docs/hpo-qlib-backtest.md) for definitions and reproduction.
+
+**H3**: [Selected-model interactive Qlib report](reports/backtests/research2026_20261201/reference_initial_mixer/qlib/report.html) · [All portfolios and figures](reports/backtests/research2026_20261201/README.md) · [Execution protocol](reports/backtests/research2026_20261201/protocol.json) · [Manifest](reports/backtests/research2026_20261201/manifest.json)
+
+**H2**: [Selected-model interactive Qlib report](reports/backtests/stage2_20261201/trial-0029/qlib/report.html) · [All portfolios and figures](reports/backtests/stage2_20261201/README.md) · [Execution protocol](reports/backtests/stage2_20261201/protocol.json) · [Manifest](reports/backtests/stage2_20261201/manifest.json) · [Native order and fee reconciliation](reports/backtests/stage2_transactions_20261201/result.json)
+
+![Native Qlib portfolio diagnostics for the H3 validation-selected model](reports/backtests/research2026_20261201/reference_initial_mixer/qlib/portfolio.png)
+
+![Native Qlib portfolio diagnostics for the H3 historical return leader; the validation selection is unchanged](reports/backtests/research2026_20261201/reference_stage2_moe/qlib/portfolio.png)
+
+These short, previously inspected simulations do not establish prospective profitability. The execution model has no liquidity or market-impact component; adjusted prices and historical membership are not certified point-in-time snapshots. Source-gap holdings audits and the complete native chart provenance are retained with each portfolio.
 
 <!-- End generated results. -->
 
@@ -218,11 +272,13 @@ The [Stage 3 architecture search proposal](docs/architecture-search-stage3.md) s
 | Install and understand the first run | [Getting started](docs/getting-started.md) |
 | Configure data, features, models, and portfolio costs | [Workflow guide](docs/workflow-guide.md) |
 | Reproduce CSI300 and interpret Qlib charts | [Benchmark guide](docs/chenditc-benchmark.md) |
+| Backtest a selected HPO forecast and view native Qlib diagnostics | [HPO backtest guide](docs/hpo-qlib-backtest.md) |
 | Run and assess hyperparameter optimization | [Search guide and results](docs/hyperparameter-search.md) |
 | Compare verified results, uncertainty, horizons and resource costs | [Complete results report](docs/results-overview.md) |
 | Plan the next architecture comparisons and validation budget | [Stage 3 search proposal](docs/architecture-search-stage3.md) |
 | Compare hybrid/looped Mixers, ranking, optimizers and return horizons | [Part 4 experiments](docs/part4-neural-research.md) |
 | Understand the architecture adaptations | [DeepSeek](docs/architectures/deepseek.md) · [GLM/Qwen](docs/architectures/glm_qwen.md) · [TimesFM](docs/architectures/timesfm.md) · [Financial models](docs/architectures/financial.md) |
+| Find original papers and distinguish local adaptations | [Model provenance and primary references](docs/model-provenance.md) |
 | Evaluate rolling folds and cross-sectional models | [Rolling screen](docs/rolling-screening.md) · [Blends](docs/rolling-blend.md) · [Cross-sectional architectures](docs/architectures/cross-sectional.md) |
 | Run inference, monitoring, or paper workflows | [Operations](docs/production-operation.md) · [Implementation map](docs/production-implementation.md) |
 | Review current campaign and promotion requirements | [Remaining acceptance](docs/remaining-acceptance.md) · [Five-seed campaign](docs/five-seed-campaign.md) |

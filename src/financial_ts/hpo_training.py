@@ -25,7 +25,7 @@ from qlib.data.dataset.handler import DataHandlerLP
 from torch import nn
 from torch.utils.data import DataLoader, Sampler
 
-from financial_ts.catalog import build_mini_encoder
+from financial_ts.catalog import RESEARCH_NEURAL_MODELS, build_mini_encoder
 from financial_ts.model import SequenceForecastModel, _TemporalEncoder, _Windows
 
 DEFAULT_CONFIG = {
@@ -97,10 +97,25 @@ def resolve_config(config: dict) -> dict:
         raise ValueError("muon_adjust_lr_fn must be null or 'match_rms_adamw'")
     # Reuse the established shape and architecture validation without changing it.
     _adapter(result, device="cpu", threads=1, seed=0)
+    if result["architecture"] in RESEARCH_NEURAL_MODELS:
+        kwargs = result["architecture_kwargs"]
+        if not isinstance(kwargs, dict) or kwargs.get("window_size") != result["sequence_length"]:
+            raise ValueError("Research window_size must equal sequence_length")
+        # Validate the new constructor without changing caller random state.
+        with torch.random.fork_rng(devices=[]):
+            _network(result)
     return result
 
 
 def _adapter(config: dict, *, device: str, threads: int, seed: int):
+    # This object supplies only feature/target window extraction in HPO. The
+    # research network is constructed separately by _network, so the native
+    # trainer and its archived default model catalog remain unchanged.
+    identity = (
+        {"architecture": "transformer", "architecture_kwargs": {}}
+        if config["architecture"] in RESEARCH_NEURAL_MODELS
+        else {}
+    )
     return SequenceForecastModel(
         **{
             name: config[name]
@@ -117,7 +132,8 @@ def _adapter(config: dict, *, device: str, threads: int, seed: int):
                 "weight_decay",
                 "aux_loss_weight",
             )
-        },
+        }
+        | identity,
         device=device,
         num_threads=threads,
         seed=seed,
@@ -137,6 +153,12 @@ def _network(config: dict) -> nn.Module:
     }
     if config["architecture"] == "transformer":
         return _TemporalEncoder(**dimensions)
+    if config["architecture"] in RESEARCH_NEURAL_MODELS:
+        from financial_ts.architectures.research2026 import build_research_encoder
+
+        return build_research_encoder(
+            config["architecture"], **dimensions, **config["architecture_kwargs"]
+        )
     return build_mini_encoder(config["architecture"], **dimensions, **config["architecture_kwargs"])
 
 
@@ -510,7 +532,7 @@ def train_candidate(
     history, steps = [], 0
     for epoch in range(1, max_epochs + 1):
         model.train()
-        total_mse, count = 0.0, 0
+        total_mse, total_expert_loss, count = 0.0, 0.0, 0
         for features, padding, targets in loader:
             steps += 1
             factor = learning_rate_factor(steps, total_steps, config)
@@ -523,6 +545,15 @@ def train_candidate(
             auxiliary = getattr(model, "aux_loss", 0.0)
             if auxiliary is not None:
                 loss = loss + config["aux_loss_weight"] * auxiliary
+            supervised_auxiliary = getattr(model, "supervised_auxiliary_loss", None)
+            if supervised_auxiliary is not None:
+                # New research models expose a separately configured direct
+                # expert learning signal. It consumes training labels only.
+                direct_expert_loss = supervised_auxiliary(
+                    targets.to(adapter.device), config["huber_delta"]
+                )
+                loss = loss + direct_expert_loss
+                total_expert_loss += direct_expert_loss.detach().item() * len(targets)
             if not torch.isfinite(loss):
                 raise ValueError("Training loss became non-finite")
             loss.backward()
@@ -553,6 +584,8 @@ def train_candidate(
             "learning_rates": [group["lr"] for opt in optimizers for group in opt.param_groups],
             "elapsed_seconds": time.perf_counter() - started,
         }
+        if hasattr(model, "supervised_auxiliary_loss"):
+            row["train_direct_expert_loss"] = total_expert_loss / count
         history.append(row)
         if epoch_callback is not None:
             epoch_callback(epoch, row.copy())

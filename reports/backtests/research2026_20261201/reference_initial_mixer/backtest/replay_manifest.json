@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "operation": "Native Qlib portfolio-only replay; no fitting or forecast modification",
+  "trade_signal": {
+    "order": [
+      "raw score descending",
+      "instrument ascending"
+    ],
+    "scope": "Each prediction date; trading input only",
+    "encoding": "Unique negative ordinal ranks: best=-1, second=-2, and so on",
+    "strategy": "Native qlib.contrib.strategy.TopkDropoutStrategy",
+    "forecast_metrics": "Original raw scores; no perturbation or ranking for RMSE/IC"
+  },
+  "source_run": "/workspace/scratch/50ca652dca95/mira/reports/backtests/research2026_20261201/reference_initial_mixer/forecast",
+  "original_run": {
+    "status": "forecasts_completed",
+    "operation": "Adapter of retained HPO evidence for native Qlib portfolio replay",
+    "provider": {
+      "sha256": "1b6c53d8fa6a7caa1c59719e0621555f8930713c3deaacd9985dedc812ceb7a8",
+      "file_count": 61788,
+      "bytes": 730118170
+    },
+    "source_study_identity_sha256": "e43d75ec3c67a45649fdbb2a74d130a8c659ac4c7c767e888d602345d0011479",
+    "source_study_name": "csi300_2026_spectral_patch_search_v1",
+    "candidate": "reference_initial_mixer",
+    "validation_selected": true,
+    "forecast_source_sha256": "d9760c7cefd7dfee4d9496c42895fe365729c7e54e11bd012ddbe23825a8fd91",
+    "selection_lock_sha256": "f224ad0d01e4b2f70c7592ca2188b759d0d3205845a873cefcf631f235a8c4be",
+    "forecast_rows_with_missing_labels_are_retained_for_trading": true
+  },
+  "input_files": {
+    "predictions.csv.gz": {
+      "sha256": "d9760c7cefd7dfee4d9496c42895fe365729c7e54e11bd012ddbe23825a8fd91",
+      "bytes": 213554
+    },
+    "resolved_config.json": {
+      "sha256": "f13a4e768623d959a42faa477574b97f0b95d29b35b0cb46a488cb0745feae44",
+      "bytes": 529
+    },
+    "run.json": {
+      "sha256": "5ebcf472c340cdad28dade168e8a04240d4fef302ce0d73ccd018bd6d323e4ae",
+      "bytes": 772
+    },
+    "metrics.json": {
+      "sha256": "76c3d95c66bd0bec6a4178a60994bca835070fad75f089980c99817868439a89",
+      "bytes": 514
+    }
+  },
+  "provider": {
+    "sha256": "1b6c53d8fa6a7caa1c59719e0621555f8930713c3deaacd9985dedc812ceb7a8",
+    "file_count": 61788,
+    "bytes": 730118170
+  },
+  "portfolio_config": {
+    "strategy": {
+      "class": "TopkDropoutStrategy",
+      "module_path": "qlib.contrib.strategy",
+      "kwargs": {
+        "signal": {
+          "class": "DeterministicRankSignal",
+          "module_path": "financial_ts.cn_portfolio",
+          "kwargs": {
+            "signal": "<PRED>"
+          }
+        },
+        "topk": 50,
+        "n_drop": 5,
+        "risk_degree": 0.95
+      }
+    },
+    "backtest": {
+      "start_time": "2026-09-22",
+      "end_time": "2026-11-25",
+      "account": 100000000.0,
+      "benchmark": "SH000300",
+      "exchange_kwargs": {
+        "freq": "day",
+        "limit_threshold": 0.095,
+        "deal_price": "close",
+        "trade_unit": 100,
+        "open_cost": 0.0005,
+        "close_cost": 0.0015,
+        "min_cost": 5.0
+      }
+    }
+  },
+  "exact_score_ties": {
+    "dates": 0,
+    "rows": 0,
+    "largest_group": 0
+  },
+  "forecast_values": "CSV floats parsed with round_trip; original prediction and forecast-metric files retained",
+  "native_risk_convention": "Qlib additive daily-return risk_analysis; its installed daily frequency uses 238 sessions. Portfolio cumulative returns are compounded.",
+  "replay_source": {
+    "git_commit": "fdf3615a1594ebb9dfd195389944178146344c79",
+    "git_dirty": true,
+    "python": "3.12.14",
+    "packages": {
+      "pyqlib": "0.9.7",
+      "pandas": "2.3.3",
+      "numpy": "1.26.4"
+    },
+    "files": {
+      "cn_portfolio.py": "f6d9ed97ae3ff519bb0d9ff489e7e78c9cf933c51bd02223e9383142a4bab89a",
+      "workflow.py": "1bd8404e7ba1d985d9a345583e6ded6a9dea51a1e2118e11c6f42c59f0d4352f",
+      "signal_strategy.py": "b1b4145e94065879768cfc9750c08a7c3af8880d3c338e0de675f5fb6b78d932"
+    }
+  },
+  "outputs": {
+    "metrics.json": {
+      "sha256": "84297729a3121f2a20463ffd02bc7bc6658ae4a7698a566ce1db7518164a7f97",
+      "bytes": 2419
+    },
+    "native_risk.csv": {
+      "sha256": "00e3b1fd6fbde35615b519876f55bf5306a17b10b59f1cded03b1da4240fc1e4",
+      "bytes": 579
+    },
+    "portfolio.csv": {
+      "sha256": "4745214b6e12f5d7575128cc978f21654c5d1ad78185a5648847c9e83dab681e",
+      "bytes": 7713
+    },
+    "positions.json.gz": {
+      "sha256": "bf8469e01b87f417d8ec576c1c0a95513bfaf57ef6250e63a12743b640e11567",
+      "bytes": 50716
+    },
+    "source_gap_holdings.json": {
+      "sha256": "3acbb26f493e88eb15f174a438eeb156695843d24ccf5d0e3b1478310686f17e",
+      "bytes": 325
+    }
+  }
+}

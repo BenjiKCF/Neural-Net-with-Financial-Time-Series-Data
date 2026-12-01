@@ -1,0 +1,75 @@
+{
+  "name": "mira_five_day_panel_v1",
+  "release": "2026-11-26",
+  "test_end_requested": "2026-11-23",
+  "train_sessions": 120,
+  "valid_sessions": 20,
+  "test_sessions": 40,
+  "validation_folds": 2,
+  "warmup_sessions": 64,
+  "sequence_length": 8,
+  "epochs": 6,
+  "seeds": [
+    7,
+    42,
+    2026
+  ],
+  "num_threads": 2,
+  "d_feat": 157,
+  "lr": 0.0013,
+  "weight_decay": 0.00001,
+  "grad_clip": 1,
+  "tail_weight": 2,
+  "ic_weight": 0.1,
+  "candidates": {
+    "linear": {
+      "architecture": "linear",
+      "loss": "mse"
+    },
+    "mixer": {
+      "architecture": "mixer",
+      "loss": "mse",
+      "width": 32,
+      "depth": 1
+    },
+    "moe": {
+      "architecture": "moe",
+      "loss": "mse",
+      "width": 64,
+      "depth": 3
+    },
+    "static_gate": {
+      "architecture": "static",
+      "loss": "rank",
+      "width": 32,
+      "heads": 4,
+      "stock_heads": 2,
+      "state_dim": 8
+    },
+    "stockmamba_inspired_mse": {
+      "architecture": "scan",
+      "loss": "mse",
+      "width": 32,
+      "heads": 4,
+      "stock_heads": 2,
+      "state_dim": 8
+    },
+    "stockmamba_inspired_rank": {
+      "architecture": "scan",
+      "loss": "rank",
+      "width": 32,
+      "heads": 4,
+      "stock_heads": 2,
+      "state_dim": 8
+    },
+    "mira_r": {
+      "architecture": "mira_r",
+      "loss": "rank",
+      "width": 32,
+      "heads": 4,
+      "stock_heads": 2,
+      "state_dim": 8,
+      "experts": 3
+    }
+  }
+}

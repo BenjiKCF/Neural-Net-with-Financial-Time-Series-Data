@@ -265,6 +265,10 @@ These short, previously inspected simulations do not establish prospective profi
 
 <!-- End generated results. -->
 
+### Academic five-day panel research
+
+[StockMamba-inspired and MIRA-R benchmark](docs/stockmamba-panel-benchmark.md) adds a compact selective state-space market gate, cross-stock attention, rank-position loss and a multiscale gated-expert candidate. The author-reported StockMamba Rank IC (0.069) is not directly comparable with MIRA H2's one-day 0.056088. The local comparison uses the frozen Nov 26 provider, 157 factors and common five-day labels. See [configuration](configs/panel_five_day.json), [model code](src/financial_ts/architectures/panel_regime.py) and [runner](scripts/run_panel_five_day.py). New measured results are pending the execution and audit; existing verified results above remain unchanged.
+
 ## Documentation
 
 | Task | Guide |

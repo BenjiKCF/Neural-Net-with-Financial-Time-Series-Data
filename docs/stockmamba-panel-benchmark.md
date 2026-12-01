@@ -27,3 +27,7 @@ The runner writes protocol, full per-fit weights/receipts, validation-only selec
 | Local five-day comparison | — | — | — | Execution pending; no fabricated results |
 
 Next: qualify full Alpha158/VWAP and source index histories; reproduce upstream MASTER, TRA and DoubleEnsemble where input/licensing permits; use matched folds and targets, then search expert count, context width, lookback, rank weight, temperature and training history. Retain economic evaluation separately with a costed Qlib portfolio policy and explicit overlapping-horizon position rules.
+
+## Input-qualification follow-up
+
+The read-only [coverage audit](../scripts/qualify_alpha158_context.py) verifies the exact H2 provider fingerprint, derives the upstream Qlib Alpha158 expression field requirements, and counts native finite values on the historical CSI300 membership/close roster over the five-day study span. It checks actual CSI300/CSI500/CSI800 index binaries (SH000300/SH000905/SH000906), not constituent-derived synthetic indices. No daily update, external data, or imputed VWAP. Coverage alone cannot certify economic units or the paper's exact 63 descriptors; the full reproduction remains gated on those checks. The earlier workflow failed in matched controls before panel training; the Docker image artifact and failed logs remain available at [run 46636873140](https://github.com/BenjiKCF/MIRA/actions/runs/46636873140). The corrected run keeps the seven-arm scientific configuration unchanged.

@@ -14,14 +14,18 @@ from financial_ts.workflow import _provider_fingerprint
 
 
 def frame(dataset, segment, learning):
-    df = dataset.handler.fetch(
-        dataset.segments[segment],
-        col_set=["feature", "label"] if learning else "feature",
-        data_key=DataHandlerLP.DK_L if learning else DataHandlerLP.DK_I,
-    )
-    if not df.index.is_unique:
+    # Qlib's list-of-groups selection is incompatible with the pinned
+    # pandas MultiIndex path. Single groups are the supported flat view.
+    key = DataHandlerLP.DK_L if learning else DataHandlerLP.DK_I
+    features = dataset.handler.fetch(dataset.segments[segment], col_set="feature", data_key=key)
+    if not features.index.is_unique:
         raise ValueError("Duplicate control endpoints")
-    return df
+    if not learning:
+        return features
+    labels = dataset.handler.fetch(dataset.segments[segment], col_set="label", data_key=key)
+    if not labels.index.is_unique or not labels.index.equals(features.index):
+        raise ValueError("Control features and labels have different ordered endpoints")
+    return pd.concat({"feature": features, "label": labels}, axis=1)
 
 
 def align(score, reference):

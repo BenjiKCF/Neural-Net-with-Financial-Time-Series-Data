@@ -28,7 +28,7 @@ jobs:
           docker run --rm mira-research:20261201 python -VV > runs/python.txt
       - name: Verify environment and HPO preset
         run: |
-          docker run --rm mira-research:20261201 python -m pytest tests/test_hpo.py tests/test_hpo_training.py tests/test_panel_regime.py -q
+          docker run --rm mira-research:20261201 python -m pytest tests/test_hpo.py tests/test_hpo_training.py tests/test_panel_regime.py tests/test_research_controls.py -q
           docker run --rm mira-research:20261201 python -c "import json; from financial_ts.hpo import validate_config; validate_config(json.load(open('configs/hpo_longer_history.json')))"
       - name: Retain reusable image
         run: |
@@ -52,22 +52,37 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           docker run --rm -e GITHUB_TOKEN -v "$PWD/.data:/data" mira-research:20261201 fts download-chenditc --provider /data/cn --release 2026-11-26
+      - name: Qualify Alpha158 and native market index coverage
+        if: ${{ always() && !cancelled() && steps.provider.outcome == 'success' }}
+        run: |
+          docker run --rm -v "$PWD/.data:/data:ro" -v "$PWD/runs:/runs" mira-research:20261201 python scripts/qualify_alpha158_context.py --provider /data/cn --output /runs/input-qualification.json
       - name: Run matched Qlib-factor controls
-        if: steps.provider.outcome == 'success'
+        if: ${{ always() && !cancelled() && steps.provider.outcome == 'success' }}
         run: |
           docker run --rm -v "$PWD/.data:/data:ro" -v "$PWD/runs:/runs" mira-research:20261201 python scripts/run_matched_qlib_controls.py --provider /data/cn --reference reports/hyperparameter_search/stage2_20261130 --output /runs/matched-controls
       - name: Execute and verify independent five-day panel study
-        if: steps.provider.outcome == 'success'
+        if: ${{ always() && !cancelled() && steps.provider.outcome == 'success' }}
         run: |
           docker run --rm -v "$PWD/.data:/data:ro" -v "$PWD/runs:/runs" mira-research:20261201 python scripts/run_panel_five_day.py --provider /data/cn --config configs/panel_five_day.json --output /runs/panel-five-day
           docker run --rm -v "$PWD/runs:/runs:ro" mira-research:20261201 python scripts/run_panel_five_day.py --output /runs/panel-five-day --verify
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mira-initial-benchmark-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            runs/input-qualification.json
+            runs/matched-controls/**
+            runs/panel-five-day/**
+            !runs/**/mlruns/**
+          retention-days: 90
+          if-no-files-found: warn
       - name: Register and run independent longer-history HPO
         id: longer
-        if: steps.provider.outcome == 'success'
+        if: ${{ always() && !cancelled() && steps.provider.outcome == 'success' }}
         run: |
           docker run --rm -v "$PWD/.data:/data:ro" -v "$PWD/runs:/runs" mira-research:20261201 fts hpo --provider /data/cn --config configs/hpo_longer_history.json --output /runs/hpo-longer-history
       - name: Audit completed HPO
-        if: steps.longer.outcome == 'success'
+        if: ${{ always() && !cancelled() && steps.longer.outcome == 'success' }}
         run: |
           docker run --rm -v "$PWD/runs:/runs" mira-research:20261201 python scripts/publish_hpo_evidence.py --study /runs/hpo-longer-history --output /runs/hpo-longer-history-evidence
       - uses: actions/upload-artifact@v4
@@ -75,6 +90,7 @@ jobs:
         with:
           name: mira-research-results-${{ github.run_id }}
           path: |
+            runs/input-qualification.json
             runs/matched-controls/**
             runs/panel-five-day/**
             runs/hpo-longer-history/**

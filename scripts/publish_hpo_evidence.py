@@ -195,6 +195,12 @@ def audit_study(root):
         raise ValueError("Selected configuration differs from selection lock")
     if _read(root / "shortlist.json")["candidates"] != lock["candidates"]:
         raise ValueError("Shortlist and locked candidates differ")
+    references = protocol["config"].get("reference_candidates", {})
+    for name, recipe in references.items():
+        if name not in lock["candidates"] or resolve_config(recipe) != resolve_config(
+            lock["candidates"][name]
+        ):
+            raise ValueError("Registered reference recipe differs from confirmation lock")
     seeds = protocol["config"]["confirmation_seeds"]
     if lock["ensemble_seeds"] != seeds:
         raise ValueError("Ensemble seeds differ from the registered protocol")
@@ -303,8 +309,18 @@ def audit_study(root):
         raise ValueError("Checkpoint roster differs from the locked final-fold candidates/seeds")
 
     scores, daily_scores = {}, {}
-    for name in dict.fromkeys([selected, "incumbent"]):
+    expected_tests = list(dict.fromkeys([selected, "incumbent", *references]))
+    if set(result["test"]) != {*expected_tests, "zero_return"}:
+        raise ValueError("Test candidate roster differs from the registered evaluation set")
+    expected_index, expected_labels = None, None
+    for name in expected_tests:
         frame = _prediction_frame(root, name)
+        if expected_index is None:
+            expected_index, expected_labels = frame.index, frame["label"].to_numpy()
+        elif not frame.index.equals(expected_index) or not np.array_equal(
+            frame["label"].to_numpy(), expected_labels, equal_nan=True
+        ):
+            raise ValueError("Test forecasts do not share identical endpoints and labels")
         metrics, daily, _ = _score(frame["score"], frame["label"])
         _assert_close(metrics, result["test"][name], f"test.{name}")
         scores[name], daily_scores[name] = metrics, daily
@@ -312,6 +328,13 @@ def audit_study(root):
     _assert_close(zero, result["test"]["zero_return"], "test.zero_return")
     interval = _paired_interval(daily_scores[selected].rank_ic, daily_scores["incumbent"].rank_ic)
     _assert_close(interval, result["rank_ic_difference_block_bootstrap"], "paired_interval")
+    if references:
+        comparisons = {
+            name: _paired_interval(daily_scores[selected].rank_ic, daily_scores[name].rank_ic)
+            for name in references
+            if name != selected
+        }
+        _assert_close(comparisons, result["reference_comparisons"], "reference_comparisons")
     trials = _read(root / "trials.json")["trials"]
     if len({row["number"] for row in trials}) != len(trials):
         raise ValueError("Duplicate trial numbers")
@@ -332,7 +355,9 @@ def audit_study(root):
             )
     full_resource.sort(key=lambda row: (-row["rank_ic"], row["candidate"]))
     top_full = [row["candidate"] for row in full_resource[: protocol["config"]["top_k"]]]
-    admitted = [name for name in lock["candidates"] if name != "incumbent"]
+    admitted = [
+        name for name in lock["candidates"] if name != "incumbent" and name not in references
+    ]
     return {
         "status": "passed",
         "protocol_sha256": protocol["identity_sha256"],
@@ -390,7 +415,9 @@ def _model_card(protocol, lock, result):
         "| Forecast | Test daily RankIC | Test RMSE |",
         "| --- | ---: | ---: |",
     ]
-    for name in dict.fromkeys([selected, "incumbent", "zero_return"]):
+    for name in dict.fromkeys(
+        [selected, "incumbent", *protocol["config"].get("reference_candidates", {}), "zero_return"]
+    ):
         row = result["test"][name]
         rank = "undefined" if row["rank_ic"] is None else f"{row['rank_ic']:.6f}"
         lines.append(f"| {name} | {rank} | {row['rmse']:.8f} |")

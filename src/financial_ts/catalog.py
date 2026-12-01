@@ -9,6 +9,12 @@ MINI_ARCHITECTURES = {
     "regime_linear_moe": ("financial", "RegimeLinearMoEEncoder"),
 }
 NEURAL_MODELS = ("transformer", *MINI_ARCHITECTURES)
+# Explicit HPO-only additions; keep the archived benchmark/default catalog stable.
+RESEARCH_NEURAL_MODELS = (
+    "spectral_regime_moe",
+    "progressive_patch_mixer",
+    "spectral_patch_moe",
+)
 TRAINABLE_MODELS = ("lightgbm", *NEURAL_MODELS)
 MODEL_NAMES = (*TRAINABLE_MODELS, "timesfm3_pretrained")
 

@@ -708,7 +708,11 @@ def render_overview(part4, hpos, audit, comparison, backtests=()):
     if comparison:
         paragraphs.append(cross_study_text(comparison))
     paragraphs += backtest_section(backtests)
-    paragraphs += [render_part4_details(part4, audit),
+    paragraphs.append(render_part4_details(part4, audit))
+    recovered_panel = ROOT / "docs/panel-five-day-recovered.md"
+    if recovered_panel.is_file():
+        paragraphs.append(recovered_panel.read_text(encoding="utf-8").strip())
+    paragraphs += [
         "## Reproduce the report",
         "```bash\npython scripts/render_results_overview.py\n```",
         "The script verifies SHA-256 and file sizes against each frozen study manifest, "

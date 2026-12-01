@@ -31,3 +31,7 @@ Next: qualify full Alpha158/VWAP and source index histories; reproduce upstream 
 ## Input-qualification follow-up
 
 The read-only [coverage audit](../scripts/qualify_alpha158_context.py) verifies the exact H2 provider fingerprint, derives the upstream Qlib Alpha158 expression field requirements, and counts native finite values on the historical CSI300 membership/close roster over the five-day study span. It checks actual CSI300/CSI500/CSI800 index binaries (SH000300/SH000905/SH000906), not constituent-derived synthetic indices. No daily update, external data, or imputed VWAP. Coverage alone cannot certify economic units or the paper's exact 63 descriptors; the full reproduction remains gated on those checks. The earlier workflow failed in matched controls before panel training; the Docker image artifact and failed logs remain available at [run 46636873140](https://github.com/BenjiKCF/MIRA/actions/runs/46636873140). The corrected run keeps the seven-arm scientific configuration unchanged.
+
+## Recovered numerical evidence
+
+See the [independently recovered five-day result](panel-five-day-recovered.md) and [compact audit](../reports/panel-five-day/recovered-46643405097.json). All 42 validation fits and seven forecast sets were retained; the original workflow stage did not finalize its result/manifest. No official StockMamba reproduction or prospective claim.

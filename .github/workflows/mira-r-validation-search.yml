@@ -28,6 +28,11 @@ jobs:
         run: |
           docker run --rm mira-r-validation:20261201 python -m pytest tests/test_panel_regime.py tests/test_mira_r_validation_search.py -q
           docker run --rm mira-r-validation:20261201 python scripts/run_mira_r_validation_search.py --validate-config
+      - name: Verify mounted checkout identity before training
+        env:
+          EXPECTED_COMMIT: ${{ github.sha }}
+        run: |
+          docker run --rm -e EXPECTED_COMMIT -v "$PWD/.git:/opt/mira/.git:ro" mira-r-validation:20261201 python -c 'import os, sys; from pathlib import Path; sys.path.insert(0, "scripts"); from run_mira_r_validation_search import source_commit; actual = source_commit(Path.cwd()); assert actual == os.environ["EXPECTED_COMMIT"], (actual, os.environ["EXPECTED_COMMIT"]); print(actual)'
       - name: Restore the same pinned historical release
         env:
           GITHUB_TOKEN: ${{ github.token }}

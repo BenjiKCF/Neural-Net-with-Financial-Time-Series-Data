@@ -28,3 +28,7 @@ python scripts/run_mira_r_validation_search.py --output runs/mira-r-validation -
 
 The runner saves the exact registered recipe, provider fingerprint, source hashes, validation forecasts, per-fit numerical checkpoints, full fit roster, shortlist, selected recipe, and artifact hashes. No historical test result or profitability claim is made. After this study, choose any subsequent held-out evaluation separately and preserve the original seven-arm result. If the 42-fit baseline or the new search is incomplete, label the status accordingly.
 
+
+## Execution history
+
+- [Run 46645391425](https://github.com/BenjiKCF/MIRA/actions/runs/46645391425), initial commit `d4440b0`: Docker build, eight focused tests, parameter ceiling and frozen data restore succeeded. Source-commit readback failed on Git's ownership check before the first fit. The retained [environment-only artifact](https://github.com/BenjiKCF/MIRA/actions/runs/46645391425/artifacts/15487522711) has ZIP digest `sha256:34bb4179c72a8f3dd4b59aaaf1d6739f485f856cf5cfbc3cf94299d935be6fa8`. No fit or validation result exists for this attempt. The continuation uses a checkout-specific, command-local Git trust exception and verifies the mounted HEAD against the workflow SHA before restoring data. Scientific configuration is unchanged.

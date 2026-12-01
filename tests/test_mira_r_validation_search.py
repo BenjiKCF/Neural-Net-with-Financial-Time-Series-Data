@@ -49,3 +49,23 @@ def test_selection_and_roster_fail_closed(search):
     assert search.rank(rows)[0]["model"] == "b"
     with pytest.raises(ValueError):
         search.roster(rows[:1], ["a", "b"], [{"id": "f"}], [42])
+
+
+def test_source_commit_uses_only_checkout_exception(search, tmp_path, monkeypatch):
+    repo = tmp_path / "checkout"
+    repo.mkdir()
+    calls = []
+
+    def fake_git(args, **kwargs):
+        calls.append((args, kwargs))
+        return "a" * 40 + "\n"
+
+    monkeypatch.setattr(search.subprocess, "check_output", fake_git)
+    assert search.source_commit(repo) == "a" * 40
+    assert calls == [(
+        ["git", "-c", f"safe.directory={repo.resolve()}", "rev-parse", "HEAD"],
+        {"cwd": repo.resolve(), "text": True},
+    )]
+    monkeypatch.setattr(search.subprocess, "check_output", lambda *a, **k: "bad")
+    with pytest.raises(ValueError, match="full Git commit"):
+        search.source_commit(repo)

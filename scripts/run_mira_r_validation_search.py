@@ -22,6 +22,22 @@ from run_panel_five_day import fit, network, panel, restore, save, sha
 OVERRIDES = {"sequence_length", "lr", "weight_decay", "grad_clip", "tail_weight", "ic_weight"}
 
 
+def source_commit(repo):
+    """Trust only this explicit checkout for this read-only Git command.
+
+    Actions mounts its host-owned .git directory into a root-owned image.
+    A command-local exception avoids disabling ownership checks globally.
+    """
+    repo = Path(repo).resolve()
+    commit = subprocess.check_output(
+        ["git", "-c", f"safe.directory={repo}", "rev-parse", "HEAD"],
+        cwd=repo, text=True,
+    ).strip()
+    if len(commit) != 40 or any(c not in "0123456789abcdef" for c in commit):
+        raise ValueError("Expected a full Git commit identity")
+    return commit
+
+
 def recipe_config(config, arm, epochs):
     if set(arm) != {"recipe", "overrides"} or set(arm["overrides"]) - OVERRIDES:
         raise ValueError("Unknown arm or override")
@@ -136,8 +152,7 @@ def run(provider, root, config, reference):
     paths += sorted((repo / "src/financial_ts").rglob("*.py"))
     protocol = {"config": config, "provider": fingerprint, "folds": folds,
                 "parameters": counts, "torch": torch.__version__,
-                "source_commit": subprocess.check_output(
-                    ["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip(),
+                "source_commit": source_commit(repo),
                 "source_sha256": {str(p.resolve().relative_to(repo)): sha(p) for p in paths},
                 "scope": "Validation-only development on previously used historical periods.",
                 "selection": "Screen all challengers on both folds, seed 42; "

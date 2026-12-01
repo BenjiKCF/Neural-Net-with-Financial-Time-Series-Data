@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "kind": "external_scheduler_collection_blocker",
+  "recorded_at_utc": "2026-12-01T10:18:06Z",
+  "local_session": "2026-12-01",
+  "actual_check_hkt": "2026-12-01T18:18:06+08:00",
+  "protocol_id": "e0130e4dbcb1e6a8240e1ce91e428623775c052e95f39c57b5cf83a5ccaf1edb",
+  "phase": "pre_cutoff",
+  "status": "blocked_before_service_entry",
+  "registered_cutoff_hkt": "19:00",
+  "registered_publication_deadline_hkt": "19:30",
+  "repository": {
+    "id": 85841405,
+    "canonical": "BenjiKCF/MIRA",
+    "old_name_redirect": 301,
+    "pr25": "closed/merged before invocation",
+    "branch": "codex/run-five-seed-acceptance-20261127",
+    "prior_head": "bf6658e498f906af1c014bc890a11f3b0827c904"
+  },
+  "environment": {
+    "checkout_present": false,
+    "registered_interpreter_present": false,
+    "registered_python": "3.12.14",
+    "available_python": "3.13.5",
+    "registered_platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "available_platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "direct_clone": "git ls-remote failed DNS resolution",
+    "exact_qualification": "not possible"
+  },
+  "source_metadata_checks": {
+    "url": "https://api.github.com/repos/chenditc/investment_data/releases/tags/2026-12-01",
+    "attempts": 2,
+    "results": [
+      "HTTP 404",
+      "HTTP 404"
+    ],
+    "qualification": "Metadata-only checks, no provider acquisition or registered receipt. Not proof of source state at later times. Polling stopped early because the registered execution environment is unavailable."
+  },
+  "recovery": {
+    "reviewed": [
+      "docs/prospective-service.md",
+      "docs/prospective-checkpoints.md",
+      "reports/remaining_acceptance/continuation"
+    ],
+    "last_verified_registration_observations": 0,
+    "prior_publication_blocker": "2026-11-30T111732Z-publication-blocked.json",
+    "library_search": "Recent 100 Library items and named checkpoint search did not surface a prospective state checkpoint; historical reference custody manifest found. Recursive listing incomplete for Google Drive; absence not certified.",
+    "initial_archive_restored": false
+  },
+  "prior_session": {
+    "session": "2026-11-30",
+    "deadline_elapsed": true,
+    "status": "No qualifying observation verified; previous publication blocked, actual store inaccessible. Treat as unverified/missing for reported delivery; not a frozen evaluator adjudication. No retrospective repair."
+  },
+  "current_session": {
+    "verified_pre_cutoff_arrival": false,
+    "forecast_observation_created": false,
+    "label_created": false,
+    "checkpoint_created": false,
+    "cutoff_elapsed_as_of_check": false
+  },
+  "provider_evicted": false,
+  "production_ready": false,
+  "orders_submitted": false,
+  "qualification": "External diagnostic only; no registered service entry or evaluator incident. No changes to protocol, scientific source, or default branch."
+}

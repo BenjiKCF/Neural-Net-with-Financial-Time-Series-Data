@@ -1,4 +1,4 @@
-"""Render MIRA's study-separated result tables and figures from frozen evidence.
+"""Render MIRA's unified result table and diagnostics from frozen evidence.
 
 Only report files are written. The renderer checks every included study's
 manifest, selection lock and validation aggregates before using its numbers.
@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import gzip
 import hashlib
 import json
 import math
@@ -21,8 +22,13 @@ PART4 = Path("reports/part4/full_20261130")
 TRAINING_AUDIT = Path("reports/part4/training_receipt_audit.json")
 CROSS_STUDY = Path("reports/hyperparameter_search/stage2_comparison_audit.json")
 HPO_STUDIES = (
-    ("Stage 2: 48-trial search", Path("reports/hyperparameter_search/stage2_20261130")),
-    ("Initial 24-trial search", Path("reports/hyperparameter_search/cpu_20261129")),
+    ("H3", "2026 technique search", Path("reports/hyperparameter_search/research2026_20261201")),
+    ("H2", "Stage 2: 48-trial search", Path("reports/hyperparameter_search/stage2_20261130")),
+    ("H1", "Initial 24-trial search", Path("reports/hyperparameter_search/cpu_20261129")),
+)
+BACKTESTS = (
+    ("H3", Path("reports/backtests/research2026_20261201")),
+    ("H2", Path("reports/backtests/stage2_20261201")),
 )
 NAMES = {
     "mixer_adamw_matched": "Mixer · matched AdamW",
@@ -34,11 +40,23 @@ NAMES = {
     "mixer_rank_03": "Mixer · ranking 0.3",
     "combined": "Combined · loop/MoE/rank/heads",
     "transformer": "Transformer",
+    "spectral_regime_moe": "Spectral Regime MoE",
+    "progressive_patch_mixer": "Progressive Patch Mixer",
+    "spectral_patch_moe": "Spectral Patch MoE",
+}
+MODEL_REFERENCES = {
+    "transformer": ("Vaswani et al., 2017", "https://arxiv.org/abs/1706.03762"),
+    "spectral_regime_moe": ("Huang et al., 2026", "https://arxiv.org/abs/2601.08631"),
+    "progressive_patch_mixer": ("Zhang et al., 2026", "https://arxiv.org/abs/2602.16220v3"),
+    "spectral_patch_moe": ("2026 sources", "docs/model-provenance.md#2026-research-hybrids"),
 }
 ARCHITECTURES = {
     "multiscale_residual_mixer": "Multiscale Residual Mixer",
     "regime_linear_moe": "Regime Linear MoE",
     "transformer": "Transformer",
+    "spectral_regime_moe": "Spectral Regime MoE",
+    "progressive_patch_mixer": "Progressive Patch Mixer",
+    "spectral_patch_moe": "Spectral Patch MoE",
 }
 
 
@@ -130,84 +148,269 @@ def sources(study, prefix="../"):
     return " · ".join(f"[{label}]({base}/{file})" for label, file in links)
 
 
-def part4_scorecard(study):
-    result = study["result"]
-    rows = []
-    for rank in result["validation_ranking"]:
-        arm = rank["arm"]
-        test = result["test"][arm]
-        name = NAMES[arm]
-        if arm == result["selected"]:
-            name = f"**{name}†**"
-        rows.append((name, f"{rank['parameter_count']:,}",
-                     f"{rank['mean_validation_rank_ic']:.6f} ± {rank['std_fold_seed_rank_ic']:.6f}",
-                     number(test["rank_ic"]), number(test["rmse"]),
-                     f"{rmse_gain(test):+.3f}%"))
-    return markdown_table(
-        ["Variant", "Parameters", "Validation Rank IC, mean ± SD ↑",
-         "Test Rank IC ↑", "Test RMSE ↓", "RMSE gain vs zero ↑"], rows, range(1, 6))
-
-
 def hpo_name(study, candidate):
     if candidate == "zero_return":
         return "Zero-return forecast"
     config = study["shortlist"]["candidates"][candidate]
     name = ARCHITECTURES.get(config["architecture"], config["architecture"])
+    references = {"reference_stage2_moe": "H2 recipe", "reference_initial_mixer": "H1 recipe"}
+    if candidate in references:
+        suffix = references[candidate]
+        if candidate == study["result"]["selected"]:
+            suffix += "; selected"
+        return f"{name} ({suffix})"
     suffix = "selected" if candidate == study["result"]["selected"] else "control"
     if candidate not in {study["result"]["selected"], "incumbent"}:
         suffix = candidate
     return f"{name} ({suffix})"
 
 
-def hpo_test_table(study, full=False):
-    result = study["result"]
-    ranks = {row["candidate"]: row for row in result["validation_ranking"]}
+def cited_model(name, architecture, prefix="../"):
+    """Cite papers directly, while identifying local designs honestly."""
+    label, url = MODEL_REFERENCES.get(
+        architecture, ("MIRA design", "docs/model-provenance.md#mira-mixer-and-moe-designs")
+    )
+    if not url.startswith("https://"):
+        url = prefix + url
+    return f"{name} [{label}]({url})"
+
+
+def unified_records(part4, hpos):
+    """Retain experiment and selection identity instead of ranking across studies."""
+    import numpy as np
+
+    records = []
+    for study in hpos:
+        result = study["result"]
+        for rank in result["validation_ranking"]:
+            candidate = rank["candidate"]
+            config = study["shortlist"]["candidates"][candidate]
+            records.append({
+                "experiment": study["key"], "candidate": candidate,
+                "model": hpo_name(study, candidate), "architecture": config["architecture"],
+                "parameters": rank["parameter_count"],
+                "validation_rank_ic": rank["mean_validation_rank_ic"],
+                "validation_rank_ic_sd": rank["std_across_fold_seeds"],
+                "validation_rmse": rank["mean_validation_rmse"],
+                "selected": candidate == result["selected"],
+                "test": result["test"].get(candidate),
+                "source": f"{study['base']}/result.json",
+            })
+        records.append({
+            "experiment": study["key"], "candidate": "zero_return",
+            "model": "Zero return", "architecture": None, "parameters": 0,
+            "validation_rank_ic": None, "validation_rank_ic_sd": None,
+            "validation_rmse": None, "selected": False,
+            "test": result["test"]["zero_return"], "source": f"{study['base']}/result.json",
+        })
+    result = part4["result"]
+    for rank in result["validation_ranking"]:
+        arm = rank["arm"]
+        records.append({
+            "experiment": "P4", "candidate": arm, "model": NAMES[arm],
+            "architecture": "transformer" if arm == "transformer" else "mira_part4",
+            "parameters": rank["parameter_count"],
+            "validation_rank_ic": rank["mean_validation_rank_ic"],
+            "validation_rank_ic_sd": rank["std_fold_seed_rank_ic"],
+            "validation_rmse": rank["mean_validation_rmse"],
+            "selected": arm == result["selected"], "test": result["test"][arm],
+            "source": f"{part4['base']}/result.json",
+        })
+    selected = result["test"][result["selected"]]
+    zero_source = f"{part4['base']}/evaluation/{result['selected']}_predictions.csv.gz"
+    with gzip.open(ROOT / zero_source, "rt", encoding="utf-8", newline="") as handle:
+        labels = [float(row["label_return_1d"]) for row in csv.DictReader(handle)
+                  if row["label_return_1d"] and math.isfinite(float(row["label_return_1d"]))]
+    if len(labels) != selected["evaluated_count"]:
+        raise ValueError("Part 4 zero baseline coverage changed")
+    # Match the frozen scorer's float32 label reduction; decimal CSV parsing alone
+    # otherwise changes the reduction precision, although not the displayed result.
+    zero_labels = np.asarray(labels, dtype=np.float32)
+    close(float(np.sqrt(np.mean(zero_labels ** 2))),
+          selected["zero_return_rmse"], "Part 4 zero-return RMSE")
+    records.append({
+        "experiment": "P4", "candidate": "zero_return", "model": "Zero return",
+        "architecture": None, "parameters": 0, "validation_rank_ic": None,
+        "validation_rank_ic_sd": None, "validation_rmse": None, "selected": False,
+        "test": {"ic": None, "rank_ic": None, "rmse": selected["zero_return_rmse"],
+                 "mae": float(np.mean(np.abs(zero_labels))),
+                 "zero_return_rmse": selected["zero_return_rmse"]},
+        "source": zero_source,
+    })
+    return records
+
+
+def unified_table(part4, hpos, *, prefix="../"):
     rows = []
-    for candidate, test in result["test"].items():
-        rank = ranks.get(candidate)
-        if full:
-            rows.append((hpo_name(study, candidate), number(test["ic"]),
-                         number(test["rank_ic"]), number(test["rank_ic_ir"]),
-                         number(test["rmse"]), number(test["mae"]),
-                         "—" if candidate == "zero_return" else f"{rmse_gain(test):+.3f}%"))
-        else:
-            validation = (f"{rank['mean_validation_rank_ic']:.6f} ± "
-                          f"{rank['std_across_fold_seeds']:.6f}") if rank else "—"
-            rows.append((hpo_name(study, candidate),
-                         f"{rank['parameter_count']:,}" if rank else "0",
-                         validation, number(test["rank_ic"]), number(test["rmse"]),
-                         "—" if candidate == "zero_return" else f"{rmse_gain(test):+.3f}%"))
-    headers = (["Forecast", "Test IC ↑", "Test Rank IC ↑", "Daily Rank IC / SD ↑",
-                "RMSE ↓", "MAE ↓", "RMSE gain vs zero ↑"] if full else
-               ["Forecast", "Parameters", "Validation Rank IC, mean ± SD ↑",
-                "Test Rank IC ↑", "Test RMSE ↓", "RMSE gain vs zero ↑"])
-    return markdown_table(headers, rows, range(1, len(headers)))
+    for record in unified_records(part4, hpos):
+        test = record["test"] or {}
+        name = record["model"]
+        if record["selected"]:
+            name = f"**{name}†**"
+        if record["architecture"]:
+            name = cited_model(name, record["architecture"], prefix)
+        validation = (f"{record['validation_rank_ic']:.6f} ± {record['validation_rank_ic_sd']:.6f}"
+                      if record["validation_rank_ic"] is not None else "—")
+        common = (f"[{record['experiment']}]({prefix}{record['source']})", name,
+                  f"{record['parameters']:,}", validation, number(record["validation_rmse"]))
+        gain = ("Reference" if record["candidate"] == "zero_return" else
+                f"{rmse_gain(test):+.3f}%" if test else "—")
+        metrics = (number(test.get("ic")), number(test.get("rank_ic")),
+                   number(test.get("rmse")), number(test.get("mae")), gain)
+        rows.append((*common, *metrics))
+    headers = ["Experiment", "Model / source", "Parameters", "Validation Rank IC, mean ± SD ↑",
+               "Validation RMSE ↓", "Test IC ↑", "Test Rank IC ↑", "Test RMSE ↓", "Test MAE ↓",
+               "RMSE gain vs zero ↑"]
+    return markdown_table(headers, rows, range(2, len(headers)))
+
+
+def unified_notes(prefix="../"):
+    return (
+        "† Validation-selected within its experiment. Rows are grouped by experiment and retain "
+        "validation order so the common metrics remain tied to their training and data "
+        "protocols. **— means undefined or not evaluated, never zero.** HPO finalists without "
+        "test evaluation retain their validation metrics. SD is the population variation across "
+        "fold/seed fits, not a confidence interval. Parameters are counted per seed model; "
+        "test predictions average the final-fold seeds listed in the experiment key. "
+        "IC and Rank IC are mean daily cross-sectional "
+        "Pearson and Spearman correlations. RMSE/MAE are in fractional-return units. RMSE gain is "
+        "`100 × (1 − model RMSE / that experiment's zero-return RMSE)`; positive means lower error. "
+        "Citations identify paper-derived mechanisms; [model provenance]"
+        f"({prefix}docs/model-provenance.md) distinguishes local MIRA designs, adaptations and "
+        "official pretrained models."
+    )
+
+
+def reference_comparison_text(study):
+    comparisons = study["result"].get("reference_comparisons", {})
+    if not comparisons:
+        return []
+    text = ["Retrained recipe references use this experiment's confirmation budget. "]
+    for candidate, interval in comparisons.items():
+        text.append(
+            f"Selected minus {hpo_name(study, candidate)}: "
+            f"**{interval['mean_difference']:+.6f}** test Rank IC, exploratory 95% interval "
+            f"**[{interval['lower_95']:+.6f}, {interval['upper_95']:+.6f}]**. "
+        )
+    text.append("These paired intervals are unadjusted for repeated searches and historical reuse.")
+    return ["".join(text)]
+
+
+def load_backtests(hpos):
+    studies = {study["key"]: study for study in hpos}
+    backtests = []
+    for key, base in BACKTESTS:
+        if not (ROOT / base).exists():
+            continue
+        if key not in studies:
+            raise ValueError(f"Backtest has no verified forecast study: {key}")
+        verify_manifest(base)
+        result, protocol = read_json(base / "result.json"), read_json(base / "protocol.json")
+        study = studies[key]
+        if result["status"] != "completed" or result["selected"] != study["result"]["selected"]:
+            raise ValueError(f"Backtest selection or completion changed: {base}")
+        if digest(ROOT / base / "protocol.json") != result["protocol_sha256"]:
+            raise ValueError(f"Backtest protocol hash changed: {base}")
+        if protocol["source_study_identity_sha256"] != study["protocol"]["identity_sha256"]:
+            raise ValueError(f"Backtest references a different study: {base}")
+        if protocol["selection_lock_sha256"] != study["result"]["selection_lock_sha256"]:
+            raise ValueError(f"Backtest references a different selection lock: {base}")
+        for name, record in protocol["input_files"].items():
+            source = ROOT / study["base"] / name
+            if source.stat().st_size != record["bytes"] or digest(source) != record["sha256"]:
+                raise ValueError(f"Backtest forecast input changed: {source}")
+        for candidate, value in result["candidates"].items():
+            if value["forecast_metrics"] != study["result"]["test"].get(candidate):
+                raise ValueError(f"Backtest forecast metrics changed: {key}/{candidate}")
+            if value["account_audit"]["status"] != "passed":
+                raise ValueError(f"Backtest account reconciliation did not pass: {key}/{candidate}")
+        backtests.append({"key": key, "base": base.as_posix(), "result": result,
+                          "protocol": protocol, "study": study})
+    return backtests
+
+
+def backtest_section(backtests, prefix="../", level="##"):
+    if not backtests:
+        return []
+    rows, links = [], []
+    for backtest in backtests:
+        base, study = prefix + backtest["base"], backtest["study"]
+        for candidate, value in backtest["result"]["candidates"].items():
+            portfolio = value["portfolio"]
+            name = hpo_name(study, candidate)
+            if value["validation_selected"]:
+                name = f"**{name}†**"
+            rows.append((f"[{backtest['key']}]({base}/result.json)", name,
+                         f"{portfolio['portfolio_start']}–{portfolio['portfolio_end']}",
+                         f"{100 * portfolio['gross_cumulative_return']:+.3f}%",
+                         f"{100 * portfolio['net_cumulative_return']:+.3f}%",
+                         f"{100 * portfolio['benchmark_cumulative_return']:+.3f}%",
+                         f"{100 * portfolio['net_minus_benchmark_total_return']:+.3f} pp",
+                         f"{100 * portfolio['compounded_net_max_drawdown']:.3f}%",
+                         f"{100 * portfolio['mean_daily_turnover']:.3f}%"))
+        selected = backtest["result"]["selected"]
+        links.append(f"**{backtest['key']}**: [Selected-model interactive Qlib report]"
+                     f"({base}/{selected}/qlib/report.html) · [All portfolios and figures]"
+                     f"({base}/README.md) · [Execution protocol]({base}/protocol.json) · "
+                     f"[Manifest]({base}/manifest.json)")
+    latest = backtests[0]
+    selected = latest["result"]["selected"]
+    value = latest["result"]["candidates"][selected]
+    portfolio = value["portfolio"]
+    outcome = (f"The latest selected forecast has **{100 * portfolio['net_cumulative_return']:+.3f}% "
+               f"net return** over {portfolio['portfolio_days']} portfolio days and "
+               f"**{100 * portfolio['net_minus_benchmark_total_return']:+.3f} percentage points** "
+               "relative to CSI300. ")
+    if portfolio["net_cumulative_return"] < 0:
+        outcome += "**It lost money over this historical interval.** "
+    outcome += "Selection remains the locked validation choice; portfolio returns do not rerank candidates."
+    sections = [f"{level} Historical portfolio backtests and native Qlib charts", outcome,
+        markdown_table(["Experiment", "Forecast", "Portfolio dates", "Gross return", "Net return",
+                        "CSI300 return", "Net − CSI300", "Net max drawdown", "Mean daily turnover"],
+                       rows, range(3, 9)),
+        "† Validation-selected. The table compounds daily returns and includes initial capital in "
+        "drawdown. Shared execution: Qlib Top50/Drop5, 95% target exposure, RMB100 million starting "
+        "account, next-close execution, 5/15 basis-point entry/exit fees, RMB5 minimum fee, "
+        "100-share lots, the 9.5% price-limit proxy and blocked suspensions. Final holdings are "
+        "marked to market. Native account reconciliation passed for each reported portfolio.",
+        "**Qlib's native portfolio figures accumulate daily returns additively.** Their risk "
+        "analysis uses 238 sessions per year in this installation. The table above uses compounded "
+        "returns, so the chart's endpoint follows a different return convention. Score-quintile "
+        "returns are forecast-label diagnostics before costs. See the "
+        f"[backtest guide]({prefix}docs/hpo-qlib-backtest.md) for definitions and reproduction.",
+        *links,
+        f"![Native Qlib portfolio diagnostics for the {latest['key']} validation-selected model]"
+        f"({prefix}{latest['base']}/{selected}/qlib/portfolio.png)",
+        "These short, previously inspected simulations do not establish prospective profitability. "
+        "The execution model has no liquidity or market-impact component; adjusted prices and "
+        "historical membership are not certified point-in-time snapshots. Source-gap holdings "
+        "audits and the complete native chart provenance are retained with each portfolio."]
+    return sections
 
 
 def hpo_details(study):
     result, config = study["result"], study["config"]
     selected = result["test"][result["selected"]]
     interval = result["rank_ic_difference_block_bootstrap"]
-    rows = []
-    for rank in result["validation_ranking"]:
-        candidate = rank["candidate"]
-        candidate_config = study["shortlist"]["candidates"][candidate]
-        rows.append((f"`{candidate}`", ARCHITECTURES[candidate_config["architecture"]],
-                     f"{rank['parameter_count']:,}",
-                     f"{rank['mean_validation_rank_ic']:.6f} ± {rank['std_across_fold_seeds']:.6f}",
-                     number(rank["mean_validation_rmse"]), rank["fits"]))
     budget = (f"{config['n_trials']} trials; {config['max_epochs']}-epoch screening; "
               f"{config['confirmation_epochs']}-epoch confirmation, "
               f"{config['validation_folds']} folds × {len(config['confirmation_seeds'])} seeds. "
               f"{len(study['fits'])} confirmation fits. "
-              f"Trial outcomes: {study['shortlist']['trial_states']['COMPLETE']} complete, "
-              f"{study['shortlist']['trial_states']['PRUNED']} pruned.")
+              f"Trial outcomes: {study['shortlist']['trial_states'].get('COMPLETE', 0)} complete, "
+              f"{study['shortlist']['trial_states'].get('PRUNED', 0)} pruned.")
     cfg = result["best_config"]
+    architecture_notes = {
+        "regime_linear_moe": "3 linear experts; configured depth counts hidden gate layers",
+        "multiscale_residual_mixer": "Configured depth counts unique Mixer blocks",
+        "transformer": "Configured depth counts temporal Transformer encoder layers",
+        "spectral_regime_moe": "Local frequency/wavelet views and regime-conditioned experts; see model provenance",
+        "progressive_patch_mixer": "Local patch interaction and progressive temporal mixing; see model provenance",
+        "spectral_patch_moe": "Local combination of spectral experts and progressive patch mixing; see model provenance",
+    }
     recipe = markdown_table(["Selected recipe", "Value"], [
         ("Candidate / architecture", f"`{result['selected']}` / `{cfg['architecture']}`"),
         ("Width / configured depth / lookback", f"{cfg['d_model']} / {cfg['num_layers']} / {cfg['sequence_length']}"),
-        ("Active architecture", "3 linear experts; configured depth counts hidden gate layers"
-         if cfg["architecture"] == "regime_linear_moe" else "Configured depth counts unique Mixer blocks"),
+        ("Active architecture", architecture_notes.get(cfg["architecture"], cfg["architecture"])),
         ("Optimizer / loss", f"`{cfg['optimizer']}` / `{cfg['loss']}`"),
         ("AdamW or RAdam learning rate", f"{cfg['lr']:.10f}"),
         *(([("Muon learning rate", f"{cfg['muon_lr']:.10f}")]) if cfg["optimizer"] == "muon" else []),
@@ -215,9 +418,11 @@ def hpo_details(study):
          f"({cfg['beta1']}, {cfg['beta2']}) / {cfg['huber_delta']:.8f}"),
         ("Batch size / dropout / weight decay", f"{cfg['batch_size']} / {cfg['dropout']:.4g} / {cfg['weight_decay']:.8g}"),
         ("Schedule / gradient clipping", f"`{cfg['schedule']}` / {cfg['grad_clip']}"),
+        *[(f"Architecture: {key}", f"`{value}`")
+          for key, value in sorted(cfg.get("architecture_kwargs", {}).items())],
     ])
     return "\n\n".join([
-        f"## {study['title']}", budget,
+        f"## {study['key']}: {study['title']}", budget,
         f"Test: **{period(result)}**, {selected['rank_ic_days']} sessions; "
         f"{selected['evaluated_count']:,} observed labels from {selected['prediction_count']:,} forecasts "
         f"({selected['unavailable_label_count']} unavailable labels). "
@@ -225,21 +430,18 @@ def hpo_details(study):
         "One-day targets use the original two-session boundary purge and sample batching. "
         "The Transformer shares confirmation epochs, folds and seeds. Candidate batch sizes "
         "and optimization settings can differ, so this is not an optimizer-step-matched ablation.",
-        "### Validation confirmation",
-        markdown_table(["Candidate", "Architecture", "Parameters", "Rank IC, mean ± SD ↑",
-                        "Mean RMSE ↓", "Fits"], rows, range(2, 6)),
-        "Validation selects the candidate and checkpoint. Only the selected candidate and the "
-        "Transformer control receive historical test evaluation; an absent finalist test metric is not zero. "
-        "SD describes the population variation across individual fold/seed fits, not a confidence interval. "
-        "The shared dates and overlapping training periods mean these fits are not independent market samples.",
-        "### Historical test", hpo_test_table(study, full=True),
-        "The daily Rank IC / SD column is the stored, unannualized daily information ratio. "
-        "It is neither a portfolio Sharpe ratio nor a confidence bound.",
+        "All candidate validation results and available historical test metrics appear in the "
+        "[unified one-day table](#unified-one-day-results). Validation selects the candidate and "
+        "checkpoint. Test-evaluated learned candidates: " + ", ".join(
+            f"`{candidate}`" for candidate in result["test"] if candidate != "zero_return") + ". "
+        "The shared dates and overlapping training periods mean fold/seed fits are not "
+        "independent market samples.",
         f"Selected minus Transformer paired daily Rank IC: **{interval['mean_difference']:+.6f}**, "
         f"exploratory 95% interval **[{interval['lower_95']:+.6f}, {interval['upper_95']:+.6f}]** "
         f"({interval['days']} dates, {interval['block_sessions']}-session circular blocks, "
         f"{interval['draws']:,} draws, seed {interval['seed']}). "
         "This interval does not account for prior historical reuse or repeated searches.",
+        *reference_comparison_text(study),
         "### Selected configuration", recipe,
         sources(study) + f" · [Numerical audit](../{study['base']}/audit.json) "
         f"· [Full recipe](../{study['base']}/best_config.json)",
@@ -295,15 +497,15 @@ def study_index(part4, hpos, prefix="../"):
     rows = []
     for study in hpos:
         cfg, result = study["config"], study["result"]
-        rows.append((f"[{study['title']}]({prefix}{study['base']}/MODEL_CARD.md)",
+        rows.append((f"**{study['key']}** · [{study['title']}]({prefix}{study['base']}/MODEL_CARD.md)",
                      f"{cfg['n_trials']} trials; {len(study['fits'])} confirmation fits",
                      f"{cfg['confirmation_epochs']} epochs · {len(cfg['confirmation_seeds'])} seeds",
                      period(result), hpo_name(study, result["selected"])))
     cfg, result = part4["protocol"]["config"], part4["result"]
-    rows.append((f"[Part 4 matched ablations]({prefix}docs/part4-full-results.md)",
+    rows.append((f"**P4** · [Part 4 matched ablations]({prefix}docs/part4-full-results.md)",
                  f"9 variants; {result['total_fits']} fits", f"{cfg['epochs']} epochs · {len(cfg['seeds'])} seeds",
                  period(result), NAMES[result["selected"]]))
-    return markdown_table(["Study", "Search / confirmation", "Per-fit confirmation budget",
+    return markdown_table(["Experiment key / study", "Search / confirmation", "Per-fit confirmation budget",
                            "Historical test signals", "Validation selection"], rows)
 
 
@@ -332,13 +534,9 @@ def render_part4_details(study, audit):
         "11 November; its final labels are observed by 26 November. "
         f"Validation averages ten individual fold/seed fits. Test averages the {len(cfg['seeds'])} "
         "final-fold seed forecasts in raw-return units.",
-        "### Primary scorecard: one-day prediction",
-        part4_scorecard(study),
-        "† The validation-selected model. Rows retain validation order. SD is the population "
-        "standard deviation across ten fold/seed results, not a confidence interval; seeds on the "
-        "same dates are not independent market samples. RMSE gain is "
-        "`100 × (1 − model RMSE / zero-return RMSE)`; a negative value is worse than zero. "
-        f"The shared one-day zero-return RMSE is **{selected['zero_return_rmse']:.6f}**.",
+        "The nine variants and their shared zero-return baseline appear under **P4** in the "
+        "[unified one-day table](#unified-one-day-results). The figure below displays the same "
+        "validation variation, historical ranking and error metrics for the matched ablation.",
         "![Part 4 validation variation, test ranking and error against zero](assets/results/part4-scorecard.svg)",
         f"**Selection and descriptive leaders differ.** Validation selected **{NAMES[result['selected']]}**. "
         f"The highest observed test Rank IC is **{NAMES[rank_leader]}** "
@@ -346,18 +544,6 @@ def render_part4_details(study, audit):
         f"({result['test'][rmse_leader]['rmse']:.6f}, {rmse_gain(result['test'][rmse_leader]):.3f}% "
         "better than zero). The historical test leaders do not replace the locked validation selection.",
     ]
-    rows = []
-    for rank in ranked:
-        arm, test = rank["arm"], result["test"][rank["arm"]]
-        rows.append((NAMES[arm], number(rank["mean_validation_rmse"]), number(test["ic"]),
-                     number(test["rank_ic"]), number(test["rmse"]), number(test["mae"])))
-    parts += ["### Complete error and correlation metrics",
-              markdown_table(["Variant", "Mean validation RMSE ↓", "Test IC ↑", "Test Rank IC ↑",
-                              "Test RMSE ↓", "Test MAE ↓"], rows, range(1, 6)),
-              "IC is the mean daily cross-sectional Pearson correlation; Rank IC is the mean "
-              "daily cross-sectional Spearman correlation. RMSE and MAE pool observed "
-              "instrument/date pairs in raw fractional-return units. A constant zero-return "
-              "forecast has undefined correlation, so its IC is not reported as zero."]
     rows = []
     baseline = {(fit["fold"], fit["seed"]): float(fit["rank_ic"])
                 for fit in fits if fit["arm"] == "mixer_muon"}
@@ -448,27 +634,30 @@ def render_part4_details(study, audit):
     return "\n\n".join(parts)
 
 
-def render_overview(part4, hpos, audit, comparison):
+def render_overview(part4, hpos, audit, comparison, backtests=()):
     paragraphs = [
         "# MIRA — verified research results",
         "**Multiscale Investment Research Architecture**",
-        "This report separates model selection, descriptive historical results and uncertainty. "
-        "Every numerical table is generated from saved evidence. All studies use the verified "
+        "One table brings together the same one-day forecasting metrics from the completed HPO "
+        "and full Part 4 experiments, including all confirmation candidates and matched ablations. Every numerical "
+        "table is generated from saved evidence. All studies use the verified "
         "26 November 2026 chenditc Qlib snapshot and historical CSI300 membership; their "
         "training budgets, test dates and batching contracts differ.",
-        "## Study boundaries", study_index(part4, hpos),
-        "The HPO studies use 21 September–23 November signals; Part 4 uses "
-        "9 September–11 November to observe the 10-day target. Their scores must not be "
-        "combined into a single architecture leaderboard. Even the two HPO studies, which "
-        "share test dates, use different searches, confirmation epochs and ensemble sizes. "
-        "A cross-study difference is descriptive, not a matched ablation.",
+        "## Experiment key and budgets", study_index(part4, hpos),
+        "The experiment column preserves the data and training contract behind each row. "
+        "Part 4 shortens the test to observe the 10-day target. HPO studies can share test "
+        "dates while differing in searches, confirmation epochs and ensemble sizes. The "
+        "combined table supports inspection across experiments; causal architecture or "
+        "optimizer comparisons require matched rows within an experiment.",
         "All test intervals were previously inspected in related research. These are "
         "exploratory forecasting results; they do not establish prospective generalization "
         "or cost-adjusted portfolio profitability.",
+        "## Unified one-day results", unified_table(part4, hpos), unified_notes(),
     ]
     paragraphs += [hpo_details(study) for study in hpos]
     if comparison:
         paragraphs.append(cross_study_text(comparison))
+    paragraphs += backtest_section(backtests)
     paragraphs += [render_part4_details(part4, audit),
         "## Reproduce the report",
         "```bash\npython scripts/render_results_overview.py\n```",
@@ -477,82 +666,90 @@ def render_overview(part4, hpos, audit, comparison):
         "before rendering. It does not modify evidence or rerun training. "
         "[Machine-readable report data](assets/results/overview-data.json) contains exact "
         "reported results and source-file hashes. Figure error bars are explicitly labeled "
-        "as fold/seed SD or paired bootstrap intervals; the two quantities are different.",
+        "as fold/seed SD or paired bootstrap intervals; the two quantities are different. "
+        "Pass `--refresh-figures` to redraw the unchanged Part 4 figures with the installed "
+        "Matplotlib version; existing figure assets are otherwise preserved.",
         "Full model/data verification remains available through the original "
         "[Part 4 verifier](part4-full-results.md#interpretation-and-evidence) and "
         "[HPO evidence workflow](hyperparameter-search.md). The next research decision "
         "should be based on new chronological validation evidence, with the configuration "
-        "locked before a fresh final evaluation. The [Stage 3 architecture search proposal]"
-        "(architecture-search-stage3.md) specifies the next comparisons; proposed runs are not completed results.",
+        "locked before a fresh final evaluation. The broader [Stage 3 architecture search proposal]"
+        "(architecture-search-stage3.md) records further comparisons; only evidence-backed experiments "
+        "listed above are included in the result table.",
     ]
     return "\n\n".join(paragraphs) + "\n"
 
 
-def render_readme_results(part4, hpos, comparison):
+def render_readme_results(part4, hpos, comparison, backtests=()):
     latest = hpos[0]
     latest_result = latest["result"]
     selected = latest_result["test"][latest_result["selected"]]
-    selected_architecture = ARCHITECTURES[latest_result["best_config"]["architecture"]]
+    architecture = latest_result["best_config"]["architecture"]
+    selected_architecture = ARCHITECTURES.get(architecture, architecture)
     optimizer = latest_result["best_config"]["optimizer"]
-    optimizer_label = "Muon + AdamW" if optimizer == "muon" else optimizer.title()
-    if optimizer == "adamw":
-        optimizer_label = "AdamW"
+    optimizer_label = {"muon": "Muon + AdamW", "adamw": "AdamW", "radam": "RAdam"}.get(
+        optimizer, optimizer)
     paragraphs = ["## Current verified results", "<!-- Generated by scripts/render_results_overview.py. -->",
         f"The completed **{latest['config']['n_trials']}-trial search** selected "
         f"**{selected_architecture} + {optimizer_label}**, with historical test Rank IC "
         f"**{selected['rank_ic']:.6f}**. The separate **90-fit Part 4 study** completed all nine "
         "architecture/training ablations. The [complete results report](docs/results-overview.md) includes "
-        "IC, Rank IC, RMSE, MAE, fold stability, paired intervals, horizon coverage and compute receipts.",
+        "fold stability, paired intervals, horizon coverage and compute receipts. All common "
+        "forecast metrics appear together below, with paper sources and experiment identity.",
         study_index(part4, hpos, prefix=""),
         "All studies use the **26 November 2026** snapshot. Their budgets and data contracts "
         "differ: HPO uses sample batches and a two-session purge; Part 4 uses date batches and "
         "an eleven-session purge. Compare models within their study. These reused historical "
-        "periods provide exploratory evidence, and portfolio profitability remains unproven. "
-        "Validation SD measures variation across fold/seed fits; it is not a confidence interval."]
+        "periods provide exploratory evidence. Historical portfolio results, when available, "
+        "have a separate execution and cost contract.",
+        "### Unified one-day results", unified_table(part4, hpos, prefix=""), unified_notes(prefix=""),
+        "### What the experiments establish"]
     for study in hpos:
         result, cfg = study["result"], study["config"]
         selected, control = result["test"][result["selected"]], result["test"]["incumbent"]
         ranks = {row["candidate"]: row for row in result["validation_ranking"]}
         params = ranks[result["selected"]]["parameter_count"]
         reduction = 100 * (1 - params / ranks["incumbent"]["parameter_count"])
+        error_gain = 100 * (1 - selected["rmse"] / control["rmse"])
+        parameter_relation = "fewer" if reduction >= 0 else "more"
+        error_relation = "lower" if error_gain >= 0 else "higher"
         interval = result["rank_ic_difference_block_bootstrap"]
-        paragraphs += [f"### {study['title']}", hpo_test_table(study),
-            f"Validation averages {cfg['validation_folds']} folds × "
+        paragraphs += [
+            f"**{study['key']} — {study['title']}.** Validation averages {cfg['validation_folds']} folds × "
             f"{len(cfg['confirmation_seeds'])} seeds; test forecasts average "
             f"{len(cfg['confirmation_seeds'])} final-fold seeds on **{period(result)}**. "
-            f"The selected model has **{reduction:.2f}% fewer parameters** and "
-            f"**{100 * (1 - selected['rmse'] / control['rmse']):.2f}% lower test RMSE** than its "
+            f"The selected model has **{abs(reduction):.2f}% {parameter_relation} parameters** and "
+            f"**{abs(error_gain):.2f}% {error_relation} test RMSE** than its "
             f"retrained Transformer control (same confirmation epochs/folds/seeds; batch sizes and "
-            f"optimizer steps can differ). Its paired test Rank IC advantage is "
+            f"optimizer steps can differ). Its paired test Rank IC difference is "
             f"**{interval['mean_difference']:+.6f}**, exploratory 95% interval "
             f"**[{interval['lower_95']:+.6f}, {interval['upper_95']:+.6f}]**. "
             "That interval is unadjusted for previous historical reuse.",
-            f"[Full selection, metrics and configuration](docs/results-overview.md) · "
-            f"[Audited evidence]({study['base']}/MODEL_CARD.md)"]
+            f"[Audited evidence]({study['base']}/MODEL_CARD.md)",
+            *reference_comparison_text(study)]
     if comparison:
         paragraphs += ["**Measured change from the initial search:** " +
                        cross_study_text(comparison, prefix="", compact=True)]
     result = part4["result"]
-    zero = result["test"][result["selected"]]["zero_return_rmse"]
-    paragraphs += ["### Part 4: all nine matched variants", part4_scorecard(part4),
-        f"† **Validation selected matched AdamW.** Rows stay in validation order; SD describes "
-        "variation across the ten fold/seed fits, not a confidence interval. Positive RMSE gain "
-        f"means lower error than zero return (RMSE **{zero:.6f}**). "
+    paragraphs += [
+        "**P4 — matched ablations.** Validation selected matched AdamW. "
         "The ranking-0.3 Mixer has the highest observed one-day test Rank IC, while the "
         "Transformer has the lowest RMSE. **All seven paired ablation intervals include zero**, "
         "so none establishes an independent improvement from Muon, looping, routing, ranking "
         "or joint horizons under this budget.",
         "![Part 4 scorecard with validation variation and zero-return comparison](docs/assets/results/part4-scorecard.svg)",
-        "The 5- and 10-day heads, full IC/MAE tables, paired uncertainty and training-resource "
+        "The 5- and 10-day heads, paired uncertainty and training-resource "
         "records are in the [detailed results report](docs/results-overview.md). "
         "[Part 4 protocol and recipes](docs/part4-neural-research.md) · "
         "[Independent training audit](reports/part4/training_receipt_audit.json)",
         "Earlier CSI300 and SPX/SPY experiments remain in [research history](docs/research-history.md). "
         "The [acceptance guide](docs/remaining-acceptance.md) tracks the separate frozen study, "
         "prospective pilot and corporate-action accounting requirements.",
-        "The [Stage 3 architecture search proposal](docs/architecture-search-stage3.md) sets out "
-        "the next validation-led comparisons and their budgets; it is a proposal, not an executed result.",
-        "<!-- End generated results. -->"]
+        "The broader [Stage 3 architecture search proposal](docs/architecture-search-stage3.md) "
+        "records further comparisons and budgets. The unified table includes only completed "
+        "experiments with verified saved evidence."]
+    paragraphs += backtest_section(backtests, prefix="", level="###")
+    paragraphs.append("<!-- End generated results. -->")
     return "\n\n".join(paragraphs) + "\n\n"
 
 
@@ -653,6 +850,7 @@ def render_figures(study, destination):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--no-readme", action="store_true", help="Do not update README's results section")
+    parser.add_argument("--refresh-figures", action="store_true", help="Redraw existing Part 4 figure assets")
     args = parser.parse_args()
     part4 = load_study(PART4, part4=True)
     audit = read_json(TRAINING_AUDIT)
@@ -660,20 +858,24 @@ def main():
     if audit["status"] != "passed":
         raise ValueError("The independent Part 4 training audit did not pass")
     hpos = []
-    for title, base in HPO_STUDIES:
+    for key, title, base in HPO_STUDIES:
         if not (ROOT / base).exists():
             continue
         study = load_study(base)
         if read_json(base / "audit.json")["status"] != "passed":
             raise ValueError(f"HPO numerical audit did not pass: {base}")
-        study.update(title=title, config=read_json(base / "search_config.json"),
+        study.update(key=key, title=title, config=read_json(base / "search_config.json"),
                      shortlist=read_json(base / "shortlist.json"))
         hpos.append(study)
+    backtests = load_backtests(hpos)
     output = ROOT / "docs/assets/results"
     output.mkdir(parents=True, exist_ok=True)
     (ROOT / "docs/results-overview.md").write_text(
-        render_overview(part4, hpos, audit, comparison), encoding="utf-8")
-    render_figures(part4, output)
+        render_overview(part4, hpos, audit, comparison, backtests), encoding="utf-8")
+    figure_names = [f"{stem}.{suffix}" for stem in ("part4-scorecard", "part4-ablation-intervals")
+                    for suffix in ("svg", "png")]
+    if args.refresh_figures or any(not (output / name).exists() for name in figure_names):
+        render_figures(part4, output)
     provenance = {}
     for study in [part4, *hpos]:
         base = Path(study["base"])
@@ -682,9 +884,19 @@ def main():
     provenance[TRAINING_AUDIT.as_posix()] = digest(ROOT / TRAINING_AUDIT)
     if comparison:
         provenance[CROSS_STUDY.as_posix()] = digest(ROOT / CROSS_STUDY)
-    data = {"schema_version": 1, "kind": "mira.results_overview.v1",
+    records = unified_records(part4, hpos)
+    for record in records:
+        provenance[record["source"]] = digest(ROOT / record["source"])
+    for backtest in backtests:
+        for name in ("result.json", "protocol.json", "manifest.json"):
+            path = Path(backtest["base"]) / name
+            provenance[path.as_posix()] = digest(ROOT / path)
+    data = {"schema_version": 2, "kind": "mira.results_overview.v2",
             "rmse_gain_definition": "100 * (1 - model_rmse / horizon_zero_return_rmse)",
             "source_sha256": provenance,
+            "unified_one_day_results": records,
+            "backtests": [{"key": run["key"], "base": run["base"], "result": run["result"]}
+                          for run in backtests],
             "studies": [{"base": study["base"], "result": study["result"]} for study in [*hpos, part4]],
             "part4_training_audit": audit, "hpo_cross_study_comparison": comparison}
     (output / "overview-data.json").write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
@@ -692,8 +904,9 @@ def main():
         path = ROOT / "README.md"
         readme = path.read_text(encoding="utf-8")
         start, end = readme.index("## Current verified results"), readme.index("## Documentation")
-        path.write_text(readme[:start] + render_readme_results(part4, hpos, comparison) + readme[end:], encoding="utf-8")
-    print(f"Rendered {len(hpos)} HPO studies and all {len(part4['result']['test'])} Part 4 variants.")
+        path.write_text(readme[:start] + render_readme_results(part4, hpos, comparison, backtests) + readme[end:], encoding="utf-8")
+    print(f"Rendered {len(hpos)} HPO studies, all {len(part4['result']['test'])} Part 4 variants "
+          f"and {len(backtests)} native Qlib backtest studies.")
     print("Checked frozen manifests, locked selection, validation aggregates and parameter counts.")
 
 

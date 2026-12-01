@@ -2,46 +2,53 @@
 
 **Multiscale Investment Research Architecture**
 
-This report separates model selection, descriptive historical results and uncertainty. Every numerical table is generated from saved evidence. All studies use the verified 26 November 2026 chenditc Qlib snapshot and historical CSI300 membership; their training budgets, test dates and batching contracts differ.
+One table brings together the same one-day forecasting metrics from the completed HPO and full Part 4 experiments, including all confirmation candidates and matched ablations. Every numerical table is generated from saved evidence. All studies use the verified 26 November 2026 chenditc Qlib snapshot and historical CSI300 membership; their training budgets, test dates and batching contracts differ.
 
-## Study boundaries
+## Experiment key and budgets
 
-| Study | Search / confirmation | Per-fit confirmation budget | Historical test signals | Validation selection |
+| Experiment key / study | Search / confirmation | Per-fit confirmation budget | Historical test signals | Validation selection |
 | --- | --- | --- | --- | --- |
-| [Stage 2: 48-trial search](../reports/hyperparameter_search/stage2_20261130/MODEL_CARD.md) | 48 trials; 40 confirmation fits | 12 epochs · 5 seeds | 2026-09-21–2026-11-23 | Regime Linear MoE (selected) |
-| [Initial 24-trial search](../reports/hyperparameter_search/cpu_20261129/MODEL_CARD.md) | 24 trials; 18 confirmation fits | 6 epochs · 3 seeds | 2026-09-21–2026-11-23 | Multiscale Residual Mixer (selected) |
-| [Part 4 matched ablations](../docs/part4-full-results.md) | 9 variants; 90 fits | 12 epochs · 5 seeds | 2026-09-09–2026-11-11 | Mixer · matched AdamW |
+| **H2** · [Stage 2: 48-trial search](../reports/hyperparameter_search/stage2_20261130/MODEL_CARD.md) | 48 trials; 40 confirmation fits | 12 epochs · 5 seeds | 2026-09-21–2026-11-23 | Regime Linear MoE (selected) |
+| **H1** · [Initial 24-trial search](../reports/hyperparameter_search/cpu_20261129/MODEL_CARD.md) | 24 trials; 18 confirmation fits | 6 epochs · 3 seeds | 2026-09-21–2026-11-23 | Multiscale Residual Mixer (selected) |
+| **P4** · [Part 4 matched ablations](../docs/part4-full-results.md) | 9 variants; 90 fits | 12 epochs · 5 seeds | 2026-09-09–2026-11-11 | Mixer · matched AdamW |
 
-The HPO studies use 21 September–23 November signals; Part 4 uses 9 September–11 November to observe the 10-day target. Their scores must not be combined into a single architecture leaderboard. Even the two HPO studies, which share test dates, use different searches, confirmation epochs and ensemble sizes. A cross-study difference is descriptive, not a matched ablation.
+The experiment column preserves the data and training contract behind each row. Part 4 shortens the test to observe the 10-day target. HPO studies can share test dates while differing in searches, confirmation epochs and ensemble sizes. The combined table supports inspection across experiments; causal architecture or optimizer comparisons require matched rows within an experiment.
 
 All test intervals were previously inspected in related research. These are exploratory forecasting results; they do not establish prospective generalization or cost-adjusted portfolio profitability.
 
-## Stage 2: 48-trial search
+## Unified one-day results
+
+| Experiment | Model / source | Parameters | Validation Rank IC, mean ± SD ↑ | Validation RMSE ↓ | Test IC ↑ | Test Rank IC ↑ | Test RMSE ↓ | Test MAE ↓ | RMSE gain vs zero ↑ |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [H2](../reports/hyperparameter_search/stage2_20261130/result.json) | **Regime Linear MoE (selected)†** [MIRA design](../docs/model-provenance.md#mira-mixer-and-moe-designs) | 10,850 | 0.085759 ± 0.030587 | 0.024689 | 0.045572 | 0.056088 | 0.027062 | 0.018565 | +0.359% |
+| [H2](../reports/hyperparameter_search/stage2_20261130/result.json) | Regime Linear MoE (trial-0041) [MIRA design](../docs/model-provenance.md#mira-mixer-and-moe-designs) | 10,850 | 0.078476 ± 0.030067 | 0.024550 | — | — | — | — | — |
+| [H2](../reports/hyperparameter_search/stage2_20261130/result.json) | Regime Linear MoE (trial-0040) [MIRA design](../docs/model-provenance.md#mira-mixer-and-moe-designs) | 10,850 | 0.078101 ± 0.030024 | 0.024538 | — | — | — | — | — |
+| [H2](../reports/hyperparameter_search/stage2_20261130/result.json) | Transformer (control) [Vaswani et al., 2017](https://arxiv.org/abs/1706.03762) | 30,561 | 0.058010 ± 0.012804 | 0.025161 | -0.031760 | -0.022207 | 0.027390 | 0.018772 | -0.847% |
+| [H2](../reports/hyperparameter_search/stage2_20261130/result.json) | Zero return | 0 | — | — | — | — | 0.027160 | 0.018664 | Reference |
+| [H1](../reports/hyperparameter_search/cpu_20261129/result.json) | **Multiscale Residual Mixer (selected)†** [MIRA design](../docs/model-provenance.md#mira-mixer-and-moe-designs) | 10,137 | 0.095866 ± 0.017537 | 0.024570 | 0.030474 | 0.045013 | 0.027116 | 0.018611 | +0.161% |
+| [H1](../reports/hyperparameter_search/cpu_20261129/result.json) | Regime Linear MoE (trial-0008) [MIRA design](../docs/model-provenance.md#mira-mixer-and-moe-designs) | 2,210 | 0.089262 ± 0.027377 | 0.024677 | — | — | — | — | — |
+| [H1](../reports/hyperparameter_search/cpu_20261129/result.json) | Transformer (control) [Vaswani et al., 2017](https://arxiv.org/abs/1706.03762) | 30,561 | 0.049811 ± 0.014524 | 0.024832 | -0.036388 | -0.026038 | 0.027438 | 0.018809 | -1.024% |
+| [H1](../reports/hyperparameter_search/cpu_20261129/result.json) | Zero return | 0 | — | — | — | — | 0.027160 | 0.018664 | Reference |
+| [P4](../reports/part4/full_20261130/result.json) | **Mixer · matched AdamW†** [MIRA design](../docs/model-provenance.md#mira-mixer-and-moe-designs) | 10,137 | 0.071121 ± 0.043812 | 0.030183 | 0.013707 | 0.020172 | 0.025776 | 0.017554 | -0.319% |
+| [P4](../reports/part4/full_20261130/result.json) | Looped Mixer · 3 passes [MIRA design](../docs/model-provenance.md#mira-mixer-and-moe-designs) | 10,137 | 0.071105 ± 0.043915 | 0.030183 | 0.013850 | 0.020181 | 0.025775 | 0.017553 | -0.316% |
+| [P4](../reports/part4/full_20261130/result.json) | Mixer · Muon + AdamW [MIRA design](../docs/model-provenance.md#mira-mixer-and-moe-designs) | 10,137 | 0.071089 ± 0.043816 | 0.030183 | 0.013716 | 0.020194 | 0.025776 | 0.017554 | -0.319% |
+| [P4](../reports/part4/full_20261130/result.json) | Mixer · ranking 0.1 [MIRA design](../docs/model-provenance.md#mira-mixer-and-moe-designs) | 10,137 | 0.070966 ± 0.040972 | 0.030199 | 0.019185 | 0.026211 | 0.025759 | 0.017538 | -0.253% |
+| [P4](../reports/part4/full_20261130/result.json) | Mixer–MoE hybrid [MIRA design](../docs/model-provenance.md#mira-mixer-and-moe-designs) | 12,808 | 0.070453 ± 0.044817 | 0.030163 | 0.010735 | 0.016024 | 0.025796 | 0.017567 | -0.398% |
+| [P4](../reports/part4/full_20261130/result.json) | Mixer · 1/5/10-day heads [MIRA design](../docs/model-provenance.md#mira-mixer-and-moe-designs) | 11,461 | 0.070019 ± 0.044146 | 0.030166 | 0.012065 | 0.018447 | 0.025789 | 0.017560 | -0.371% |
+| [P4](../reports/part4/full_20261130/result.json) | Mixer · ranking 0.3 [MIRA design](../docs/model-provenance.md#mira-mixer-and-moe-designs) | 10,137 | 0.070017 ± 0.036288 | 0.030292 | 0.028525 | 0.034526 | 0.025735 | 0.017518 | -0.159% |
+| [P4](../reports/part4/full_20261130/result.json) | Combined · loop/MoE/rank/heads [MIRA design](../docs/model-provenance.md#mira-mixer-and-moe-designs) | 16,780 | 0.064590 ± 0.047273 | 0.030172 | 0.019498 | 0.032282 | 0.025743 | 0.017518 | -0.192% |
+| [P4](../reports/part4/full_20261130/result.json) | Transformer [Vaswani et al., 2017](https://arxiv.org/abs/1706.03762) | 30,561 | 0.058718 ± 0.046582 | 0.030173 | 0.022006 | 0.029669 | 0.025623 | 0.017446 | +0.277% |
+| [P4](../reports/part4/full_20261130/evaluation/mixer_adamw_matched_predictions.csv.gz) | Zero return | 0 | — | — | — | — | 0.025694 | 0.017582 | Reference |
+
+† Validation-selected within its experiment. Rows are grouped by experiment and retain validation order so the common metrics remain tied to their training and data protocols. **— means undefined or not evaluated, never zero.** HPO finalists without test evaluation retain their validation metrics. SD is the population variation across fold/seed fits, not a confidence interval. Parameters are counted per seed model; test predictions average the final-fold seeds listed in the experiment key. IC and Rank IC are mean daily cross-sectional Pearson and Spearman correlations. RMSE/MAE are in fractional-return units. RMSE gain is `100 × (1 − model RMSE / that experiment's zero-return RMSE)`; positive means lower error. Citations identify paper-derived mechanisms; [model provenance](../docs/model-provenance.md) distinguishes local MIRA designs, adaptations and official pretrained models.
+
+## H2: Stage 2: 48-trial search
 
 48 trials; 9-epoch screening; 12-epoch confirmation, 2 folds × 5 seeds. 40 confirmation fits. Trial outcomes: 13 complete, 35 pruned.
 
 Test: **2026-09-21–2026-11-23**, 40 sessions; 11,972 observed labels from 11,977 forecasts (5 unavailable labels). Test forecasts average the 5 final-fold seeds. One-day targets use the original two-session boundary purge and sample batching. The Transformer shares confirmation epochs, folds and seeds. Candidate batch sizes and optimization settings can differ, so this is not an optimizer-step-matched ablation.
 
-### Validation confirmation
-
-| Candidate | Architecture | Parameters | Rank IC, mean ± SD ↑ | Mean RMSE ↓ | Fits |
-| --- | --- | ---: | ---: | ---: | ---: |
-| `trial-0029` | Regime Linear MoE | 10,850 | 0.085759 ± 0.030587 | 0.024689 | 10 |
-| `trial-0041` | Regime Linear MoE | 10,850 | 0.078476 ± 0.030067 | 0.024550 | 10 |
-| `trial-0040` | Regime Linear MoE | 10,850 | 0.078101 ± 0.030024 | 0.024538 | 10 |
-| `incumbent` | Transformer | 30,561 | 0.058010 ± 0.012804 | 0.025161 | 10 |
-
-Validation selects the candidate and checkpoint. Only the selected candidate and the Transformer control receive historical test evaluation; an absent finalist test metric is not zero. SD describes the population variation across individual fold/seed fits, not a confidence interval. The shared dates and overlapping training periods mean these fits are not independent market samples.
-
-### Historical test
-
-| Forecast | Test IC ↑ | Test Rank IC ↑ | Daily Rank IC / SD ↑ | RMSE ↓ | MAE ↓ | RMSE gain vs zero ↑ |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Regime Linear MoE (selected) | 0.045572 | 0.056088 | 0.289481 | 0.027062 | 0.018565 | +0.359% |
-| Transformer (control) | -0.031760 | -0.022207 | -0.108035 | 0.027390 | 0.018772 | -0.847% |
-| Zero-return forecast | — | — | — | 0.027160 | 0.018664 | — |
-
-The daily Rank IC / SD column is the stored, unannualized daily information ratio. It is neither a portfolio Sharpe ratio nor a confidence bound.
+All candidate validation results and available historical test metrics appear in the [unified one-day table](#unified-one-day-results). Validation selects the candidate and checkpoint. Test-evaluated learned candidates: `trial-0029`, `incumbent`. The shared dates and overlapping training periods mean fold/seed fits are not independent market samples.
 
 Selected minus Transformer paired daily Rank IC: **+0.078295**, exploratory 95% interval **[+0.014962, +0.135201]** (40 dates, 5-session circular blocks, 2,000 draws, seed 913). This interval does not account for prior historical reuse or repeated searches.
 
@@ -60,31 +67,13 @@ Selected minus Transformer paired daily Rank IC: **+0.078295**, exploratory 95% 
 
 [Result](../reports/hyperparameter_search/stage2_20261130/result.json) · [Protocol](../reports/hyperparameter_search/stage2_20261130/protocol.json) · [Selection lock](../reports/hyperparameter_search/stage2_20261130/selection_lock.json) · [Validation fits](../reports/hyperparameter_search/stage2_20261130/confirmation.csv) · [Manifest](../reports/hyperparameter_search/stage2_20261130/manifest.json) · [Numerical audit](../reports/hyperparameter_search/stage2_20261130/audit.json) · [Full recipe](../reports/hyperparameter_search/stage2_20261130/best_config.json)
 
-## Initial 24-trial search
+## H1: Initial 24-trial search
 
 24 trials; 6-epoch screening; 6-epoch confirmation, 2 folds × 3 seeds. 18 confirmation fits. Trial outcomes: 9 complete, 15 pruned.
 
 Test: **2026-09-21–2026-11-23**, 40 sessions; 11,972 observed labels from 11,977 forecasts (5 unavailable labels). Test forecasts average the 3 final-fold seeds. One-day targets use the original two-session boundary purge and sample batching. The Transformer shares confirmation epochs, folds and seeds. Candidate batch sizes and optimization settings can differ, so this is not an optimizer-step-matched ablation.
 
-### Validation confirmation
-
-| Candidate | Architecture | Parameters | Rank IC, mean ± SD ↑ | Mean RMSE ↓ | Fits |
-| --- | --- | ---: | ---: | ---: | ---: |
-| `trial-0023` | Multiscale Residual Mixer | 10,137 | 0.095866 ± 0.017537 | 0.024570 | 6 |
-| `trial-0008` | Regime Linear MoE | 2,210 | 0.089262 ± 0.027377 | 0.024677 | 6 |
-| `incumbent` | Transformer | 30,561 | 0.049811 ± 0.014524 | 0.024832 | 6 |
-
-Validation selects the candidate and checkpoint. Only the selected candidate and the Transformer control receive historical test evaluation; an absent finalist test metric is not zero. SD describes the population variation across individual fold/seed fits, not a confidence interval. The shared dates and overlapping training periods mean these fits are not independent market samples.
-
-### Historical test
-
-| Forecast | Test IC ↑ | Test Rank IC ↑ | Daily Rank IC / SD ↑ | RMSE ↓ | MAE ↓ | RMSE gain vs zero ↑ |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Multiscale Residual Mixer (selected) | 0.030474 | 0.045013 | 0.229043 | 0.027116 | 0.018611 | +0.161% |
-| Transformer (control) | -0.036388 | -0.026038 | -0.121301 | 0.027438 | 0.018809 | -1.024% |
-| Zero-return forecast | — | — | — | 0.027160 | 0.018664 | — |
-
-The daily Rank IC / SD column is the stored, unannualized daily information ratio. It is neither a portfolio Sharpe ratio nor a confidence bound.
+All candidate validation results and available historical test metrics appear in the [unified one-day table](#unified-one-day-results). Validation selects the candidate and checkpoint. Test-evaluated learned candidates: `trial-0023`, `incumbent`. The shared dates and overlapping training periods mean fold/seed fits are not independent market samples.
 
 Selected minus Transformer paired daily Rank IC: **+0.071051**, exploratory 95% interval **[+0.007534, +0.129768]** (40 dates, 5-session circular blocks, 2,000 draws, seed 913). This interval does not account for prior historical reuse or repeated searches.
 
@@ -112,6 +101,25 @@ The separate comparison uses 5-session circular date blocks, 2,000 draws and see
 
 [Same-endpoint comparison audit](../reports/hyperparameter_search/stage2_comparison_audit.json)
 
+## Historical portfolio backtests and native Qlib charts
+
+The latest selected forecast has **-5.575% net return** over 41 portfolio days and **+8.553 percentage points** relative to CSI300. **It lost money over this historical interval.** Selection remains the locked validation choice; portfolio returns do not rerank candidates.
+
+| Experiment | Forecast | Portfolio dates | Gross return | Net return | CSI300 return | Net − CSI300 | Net max drawdown | Mean daily turnover |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [H2](../reports/backtests/stage2_20261201/result.json) | **Regime Linear MoE (selected)†** | 2026-09-22–2026-11-25 | -4.798% | -5.575% | -14.128% | +8.553 pp | -6.118% | 21.161% |
+| [H2](../reports/backtests/stage2_20261201/result.json) | Transformer (control) | 2026-09-22–2026-11-25 | -21.352% | -21.997% | -14.128% | -7.869 pp | -21.997% | 21.195% |
+
+† Validation-selected. The table compounds daily returns and includes initial capital in drawdown. Shared execution: Qlib Top50/Drop5, 95% target exposure, RMB100 million starting account, next-close execution, 5/15 basis-point entry/exit fees, RMB5 minimum fee, 100-share lots, the 9.5% price-limit proxy and blocked suspensions. Final holdings are marked to market. Native account reconciliation passed for each reported portfolio.
+
+**Qlib's native portfolio figures accumulate daily returns additively.** Their risk analysis uses 238 sessions per year in this installation. The table above uses compounded returns, so the chart's endpoint follows a different return convention. Score-quintile returns are forecast-label diagnostics before costs. See the [backtest guide](../docs/hpo-qlib-backtest.md) for definitions and reproduction.
+
+**H2**: [Selected-model interactive Qlib report](../reports/backtests/stage2_20261201/trial-0029/qlib/report.html) · [All portfolios and figures](../reports/backtests/stage2_20261201/README.md) · [Execution protocol](../reports/backtests/stage2_20261201/protocol.json) · [Manifest](../reports/backtests/stage2_20261201/manifest.json)
+
+![Native Qlib portfolio diagnostics for the H2 validation-selected model](../reports/backtests/stage2_20261201/trial-0029/qlib/portfolio.png)
+
+These short, previously inspected simulations do not establish prospective profitability. The execution model has no liquidity or market-impact component; adjusted prices and historical membership are not certified point-in-time snapshots. Source-gap holdings audits and the complete native chart provenance are retained with each portfolio.
+
 ## Part 4: matched architecture and training ablations
 
 **90 completed fits:** 9 fixed variants × 2 folds × 5 seeds, each trained for 12 epochs / 1,440 optimizer updates. Common inputs: 157 features, width 32, 32-session lookback, 120 training and 20 validation sessions per fold. Each optimization batch is one date's stock cross-section. Equal epochs and update counts do not imply equal FLOPs or runtime.
@@ -123,41 +131,11 @@ The separate comparison uses 5-session circular date blocks, 2,000 draws and see
 
 The common historical test is **2026-09-09–2026-11-11**: 40 sessions, 11,953 observed one-day labels and 20 missing labels. The 10-day target needs an 11-session purge and shortens the final signal date to 11 November; its final labels are observed by 26 November. Validation averages ten individual fold/seed fits. Test averages the 5 final-fold seed forecasts in raw-return units.
 
-### Primary scorecard: one-day prediction
-
-| Variant | Parameters | Validation Rank IC, mean ± SD ↑ | Test Rank IC ↑ | Test RMSE ↓ | RMSE gain vs zero ↑ |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| **Mixer · matched AdamW†** | 10,137 | 0.071121 ± 0.043812 | 0.020172 | 0.025776 | -0.319% |
-| Looped Mixer · 3 passes | 10,137 | 0.071105 ± 0.043915 | 0.020181 | 0.025775 | -0.316% |
-| Mixer · Muon + AdamW | 10,137 | 0.071089 ± 0.043816 | 0.020194 | 0.025776 | -0.319% |
-| Mixer · ranking 0.1 | 10,137 | 0.070966 ± 0.040972 | 0.026211 | 0.025759 | -0.253% |
-| Mixer–MoE hybrid | 12,808 | 0.070453 ± 0.044817 | 0.016024 | 0.025796 | -0.398% |
-| Mixer · 1/5/10-day heads | 11,461 | 0.070019 ± 0.044146 | 0.018447 | 0.025789 | -0.371% |
-| Mixer · ranking 0.3 | 10,137 | 0.070017 ± 0.036288 | 0.034526 | 0.025735 | -0.159% |
-| Combined · loop/MoE/rank/heads | 16,780 | 0.064590 ± 0.047273 | 0.032282 | 0.025743 | -0.192% |
-| Transformer | 30,561 | 0.058718 ± 0.046582 | 0.029669 | 0.025623 | +0.277% |
-
-† The validation-selected model. Rows retain validation order. SD is the population standard deviation across ten fold/seed results, not a confidence interval; seeds on the same dates are not independent market samples. RMSE gain is `100 × (1 − model RMSE / zero-return RMSE)`; a negative value is worse than zero. The shared one-day zero-return RMSE is **0.025694**.
+The nine variants and their shared zero-return baseline appear under **P4** in the [unified one-day table](#unified-one-day-results). The figure below displays the same validation variation, historical ranking and error metrics for the matched ablation.
 
 ![Part 4 validation variation, test ranking and error against zero](assets/results/part4-scorecard.svg)
 
 **Selection and descriptive leaders differ.** Validation selected **Mixer · matched AdamW**. The highest observed test Rank IC is **Mixer · ranking 0.3** (0.034526); the lowest RMSE is **Transformer** (0.025623, 0.277% better than zero). The historical test leaders do not replace the locked validation selection.
-
-### Complete error and correlation metrics
-
-| Variant | Mean validation RMSE ↓ | Test IC ↑ | Test Rank IC ↑ | Test RMSE ↓ | Test MAE ↓ |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Mixer · matched AdamW | 0.030183 | 0.013707 | 0.020172 | 0.025776 | 0.017554 |
-| Looped Mixer · 3 passes | 0.030183 | 0.013850 | 0.020181 | 0.025775 | 0.017553 |
-| Mixer · Muon + AdamW | 0.030183 | 0.013716 | 0.020194 | 0.025776 | 0.017554 |
-| Mixer · ranking 0.1 | 0.030199 | 0.019185 | 0.026211 | 0.025759 | 0.017538 |
-| Mixer–MoE hybrid | 0.030163 | 0.010735 | 0.016024 | 0.025796 | 0.017567 |
-| Mixer · 1/5/10-day heads | 0.030166 | 0.012065 | 0.018447 | 0.025789 | 0.017560 |
-| Mixer · ranking 0.3 | 0.030292 | 0.028525 | 0.034526 | 0.025735 | 0.017518 |
-| Combined · loop/MoE/rank/heads | 0.030172 | 0.019498 | 0.032282 | 0.025743 | 0.017518 |
-| Transformer | 0.030173 | 0.022006 | 0.029669 | 0.025623 | 0.017446 |
-
-IC is the mean daily cross-sectional Pearson correlation; Rank IC is the mean daily cross-sectional Spearman correlation. RMSE and MAE pool observed instrument/date pairs in raw fractional-return units. A constant zero-return forecast has undefined correlation, so its IC is not reported as zero.
 
 ### Validation stability
 
@@ -236,6 +214,6 @@ The audit covers 90 fits, 9 distinct original protocols and 57 frozen training s
 python scripts/render_results_overview.py
 ```
 
-The script verifies SHA-256 and file sizes against each frozen study manifest, checks the selection lock and recomputes validation mean/SD/RMSE from fit records before rendering. It does not modify evidence or rerun training. [Machine-readable report data](assets/results/overview-data.json) contains exact reported results and source-file hashes. Figure error bars are explicitly labeled as fold/seed SD or paired bootstrap intervals; the two quantities are different.
+The script verifies SHA-256 and file sizes against each frozen study manifest, checks the selection lock and recomputes validation mean/SD/RMSE from fit records before rendering. It does not modify evidence or rerun training. [Machine-readable report data](assets/results/overview-data.json) contains exact reported results and source-file hashes. Figure error bars are explicitly labeled as fold/seed SD or paired bootstrap intervals; the two quantities are different. Pass `--refresh-figures` to redraw the unchanged Part 4 figures with the installed Matplotlib version; existing figure assets are otherwise preserved.
 
-Full model/data verification remains available through the original [Part 4 verifier](part4-full-results.md#interpretation-and-evidence) and [HPO evidence workflow](hyperparameter-search.md). The next research decision should be based on new chronological validation evidence, with the configuration locked before a fresh final evaluation. The [Stage 3 architecture search proposal](architecture-search-stage3.md) specifies the next comparisons; proposed runs are not completed results.
+Full model/data verification remains available through the original [Part 4 verifier](part4-full-results.md#interpretation-and-evidence) and [HPO evidence workflow](hyperparameter-search.md). The next research decision should be based on new chronological validation evidence, with the configuration locked before a fresh final evaluation. The broader [Stage 3 architecture search proposal](architecture-search-stage3.md) records further comparisons; only evidence-backed experiments listed above are included in the result table.

@@ -1,0 +1,31 @@
+{
+  "region": "cn",
+  "instruments": "csi300",
+  "segments": {
+    "train": [
+      "2026-02-24",
+      "2026-08-17"
+    ],
+    "valid": [
+      "2026-08-20",
+      "2026-09-16"
+    ],
+    "test": [
+      "2026-09-21",
+      "2026-11-23"
+    ]
+  },
+  "backtest": {
+    "enabled": true,
+    "topk": 50,
+    "n_drop": 5,
+    "risk_degree": 0.95,
+    "account": 100000000,
+    "benchmark": "SH000300",
+    "open_cost": 0.0005,
+    "close_cost": 0.0015,
+    "min_cost": 5.0,
+    "limit_threshold": 0.095,
+    "trade_unit": 100
+  }
+}

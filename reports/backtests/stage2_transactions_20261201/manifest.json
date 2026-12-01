@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "files": {
+    "audit_source.py": {
+      "bytes": 11108,
+      "sha256": "03b0f42ed384260d973aac4971338141038282869513d193ad89256903e24bab"
+    },
+    "incumbent/audit.json": {
+      "bytes": 1270,
+      "sha256": "d5efc727e40aacbbf0ec7151097d237058cecc57c86cf1e603cf02a31fd9cb83"
+    },
+    "incumbent/daily_reconciliation.csv": {
+      "bytes": 7884,
+      "sha256": "3fad1a68f101a74e5eefd16959bd50cb0a258f6b6e0268942760240762128b42"
+    },
+    "incumbent/orders.csv": {
+      "bytes": 72297,
+      "sha256": "46ec46cdde92b9870aadf8bf87d1e3276f2018b7d027fd2034e1c23174ab871a"
+    },
+    "incumbent/replay/metrics.json": {
+      "bytes": 2427,
+      "sha256": "5c74bf86a5abe1a11f8825d740408ca14c9b75150cfedb66b80f3e43e1482c31"
+    },
+    "incumbent/replay/native_risk.csv": {
+      "bytes": 584,
+      "sha256": "9a6b4a9e373b4b606bd7837deeda893db72a4cdb84d1694dd50c9802e0963d54"
+    },
+    "incumbent/replay/portfolio.csv": {
+      "bytes": 7727,
+      "sha256": "ce2f5b5ac9c23e8d00a9cf1fd7dcd1e2c4d5aff642ae071dfa64dae277cc0758"
+    },
+    "incumbent/replay/positions.json.gz": {
+      "bytes": 51619,
+      "sha256": "eca03519fe8bcaa2891d72264b567baff59d094324e380b937ed6d9bbb02ed2b"
+    },
+    "incumbent/replay/replay_manifest.json": {
+      "bytes": 4584,
+      "sha256": "793e928a710fb360f13b888bd88ed1bb3f97913b088a02666fbc32d440c4e51c"
+    },
+    "incumbent/replay/source_gap_holdings.json": {
+      "bytes": 325,
+      "sha256": "3acbb26f493e88eb15f174a438eeb156695843d24ccf5d0e3b1478310686f17e"
+    },
+    "protocol.json": {
+      "bytes": 2372,
+      "sha256": "78bcde2118060f35deac6e3b2fd61c65187bbf11a6a79b496f3b3fd0c38bd83e"
+    },
+    "result.json": {
+      "bytes": 2993,
+      "sha256": "e36c59cf02e70ddf0482cba7b2b4bb72efe45aac46e6185cf27c1921d6f9254c"
+    },
+    "trial-0029/audit.json": {
+      "bytes": 1270,
+      "sha256": "8dfefd836fcede4cb3a6809b6f74aad20e054a992e663dda3c1621512b7d95ac"
+    },
+    "trial-0029/daily_reconciliation.csv": {
+      "bytes": 7759,
+      "sha256": "9cb45143fb4c1ac0840c3c7a43ad211c5d797cbfe9a6a804f60a5925841a42e9"
+    },
+    "trial-0029/orders.csv": {
+      "bytes": 72295,
+      "sha256": "8482942903979e3594d62e532bf67daa77358aa6715b2dd6cdc4a2a0554718ac"
+    },
+    "trial-0029/replay/metrics.json": {
+      "bytes": 2416,
+      "sha256": "ad108ba04835ca195790b2fe257b7f345b12f15580ba73f674033ade02ca4957"
+    },
+    "trial-0029/replay/native_risk.csv": {
+      "bytes": 580,
+      "sha256": "432fcd1a26dd900dda3ea6d4de73680a13c3c1750243fca6169ea15c527a4a12"
+    },
+    "trial-0029/replay/portfolio.csv": {
+      "bytes": 7710,
+      "sha256": "3888e429a533d0f080416b3c0d4f4f23302210f4bf6c9bca914f5847a61b4599"
+    },
+    "trial-0029/replay/positions.json.gz": {
+      "bytes": 50527,
+      "sha256": "82b8c8635ca1902f7e62fe170299b2c5637db0a9e9ae465d93e47438d02ee2d5"
+    },
+    "trial-0029/replay/replay_manifest.json": {
+      "bytes": 4585,
+      "sha256": "a59b6c488df39d5675aba422bfdafe6a85e0b58aca61c0f50cb4a3871b989225"
+    },
+    "trial-0029/replay/source_gap_holdings.json": {
+      "bytes": 325,
+      "sha256": "3acbb26f493e88eb15f174a438eeb156695843d24ccf5d0e3b1478310686f17e"
+    }
+  }
+}

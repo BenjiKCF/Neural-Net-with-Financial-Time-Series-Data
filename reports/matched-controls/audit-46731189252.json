@@ -1,0 +1,155 @@
+{
+  "status": "passed",
+  "source_commit": "d330a52e14ec479ca1cc0e2538f1bd223b5e1b84",
+  "workflow_run": 46731189252,
+  "artifact_id": 15534576436,
+  "archive_sha256": "d6103e2852d755a01dd4108144030a878f840237e6419e134a5d46ec05239a36",
+  "archive_bytes": 12505760,
+  "zip_members": 211,
+  "zip_crc_verified": true,
+  "manifest_entries_verified": {
+    "panel": 190,
+    "matched_controls": 19
+  },
+  "provider": {
+    "sha256": "1b6c53d8fa6a7caa1c59719e0621555f8930713c3deaacd9985dedc812ceb7a8",
+    "file_count": 61788,
+    "bytes": 730118170
+  },
+  "scope": "Saved prediction and receipt audit, not independent re-extraction of provider features or replay of trained inference.",
+  "panel": {
+    "selected": "mira_r",
+    "validation_fits_verified": 42,
+    "finite_numerical_checkpoint_hashes_verified": 42,
+    "test_forecast_sets_verified": 7,
+    "final_result_manifest_restored_without_training": true,
+    "validation_selection_and_best_epochs_verified": true,
+    "common_rosters_verified": true,
+    "daily_metrics_and_paired_intervals_verified": true,
+    "constant_forecast_correlations": null
+  },
+  "one_day": {
+    "label": "Ref($close, -2) / Ref($close, -1) - 1",
+    "reference": "trial-0029",
+    "train": [
+      "2026-02-24",
+      "2026-08-17"
+    ],
+    "validation": {
+      "lightgbm": {
+        "rank_ic": -0.0003400044742059752,
+        "rmse": 0.020777065180537974,
+        "history_rounds": 58,
+        "minimum_validation_l2": 0.0004316864374694,
+        "best_iteration": 28
+      },
+      "ridge": [
+        {
+          "alpha": 0.01,
+          "rank_ic": 0.05190311657990941,
+          "rmse": 0.02092877898223417
+        },
+        {
+          "alpha": 0.1,
+          "rank_ic": 0.052061863429170185,
+          "rmse": 0.020929027735391514
+        },
+        {
+          "alpha": 1,
+          "rank_ic": 0.05234772216500884,
+          "rmse": 0.020929208138456314
+        },
+        {
+          "alpha": 10,
+          "rank_ic": 0.05289386419833851,
+          "rmse": 0.02092600266234783
+        },
+        {
+          "alpha": 100,
+          "rank_ic": 0.05188825317550185,
+          "rmse": 0.020900451889150025
+        }
+      ],
+      "ridge_selected_alpha": 10
+    },
+    "test": [
+      "2026-09-21",
+      "2026-11-23"
+    ],
+    "train_rows": 35971,
+    "validation_rows": 5987,
+    "test_rows": 11977,
+    "test_finite_labels": 11972,
+    "test_days": 40,
+    "factor_count": 157,
+    "reference_ordered_roster_fnv32": 3438697444,
+    "reference_ordered_float32_label_fnv32": 3117548520,
+    "reference_ordered_float32_label_polynomial32": 1905243072,
+    "reference_fingerprint_note": "Both control rosters and labels equal each other exactly in retained CSVs; independent fingerprints of the ordered H2 endpoint roster and normalized float32 label bytes match both controls. The runner also checked the labels row-wise; fingerprints are additional checks, not cryptographic proof of equality.",
+    "lightgbm": {
+      "boosting_type": "gbdt",
+      "n_estimators": 300,
+      "best_iteration": 28,
+      "learning_rate": 0.03,
+      "num_leaves": 31,
+      "min_child_samples": 30,
+      "n_jobs": 2,
+      "random_state": 42,
+      "deterministic": true,
+      "force_col_wise": true,
+      "early_stopping_rounds": 30
+    },
+    "test_metrics": {
+      "mira_h2": {
+        "rmse": 0.027062199751979356,
+        "mae": 0.01856540560973485,
+        "rank_ic": 0.05608807872078429,
+        "ic": 0.045571911783674514
+      },
+      "lightgbm": {
+        "rmse": 0.02729652162330385,
+        "mae": 0.01873296754645173,
+        "rank_ic": -0.04440571618815838,
+        "ic": -0.03577909639251067
+      },
+      "ridge": {
+        "rmse": 0.02753781702096331,
+        "mae": 0.01891746496490236,
+        "rank_ic": -0.005784635924809461,
+        "ic": -0.014212407146157246
+      },
+      "zero_return": {
+        "rmse": 0.027159815685545288,
+        "rank_ic": null
+      }
+    },
+    "paired_h2_minus_control": {
+      "block_sessions": 5,
+      "draws": 2000,
+      "seed": 913,
+      "lightgbm": {
+        "mean_difference": 0.10049379490896086,
+        "lower_95": 0.015066088908553434,
+        "upper_95": 0.17848297377947211
+      },
+      "ridge": {
+        "mean_difference": 0.06187271464561196,
+        "lower_95": 0.01487668552210503,
+        "upper_95": 0.10738788771703803
+      }
+    },
+    "limits": "Matched provider, labels, final-fold dates and test roster, not equal compute or official Qlib Alpha158 baseline. H2 five-seed neural ensemble versus single fits. H2 validation uses two folds and five seeds; tree/ridge use final fold only. Reused historical evidence, no prospective or trading claim."
+  },
+  "input_qualification": {
+    "source_artifact": 15488435604,
+    "source_sha256": "61bca8ed7eade1bc008eb0a0985627763eee0f16ed924bc5d8c8d7bc674d60db",
+    "full_reproduction_qualified": false
+  },
+  "longer_history_hpo": {
+    "status": "log_only_not_independently_verified",
+    "source_run": 46643405097,
+    "in_run_evidence_files_reported": 272,
+    "artifact_upload": "failed EACCES; no recoverable HPO artifact",
+    "replayed": false
+  }
+}

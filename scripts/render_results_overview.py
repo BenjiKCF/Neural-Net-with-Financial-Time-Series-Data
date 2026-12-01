@@ -712,6 +712,9 @@ def render_overview(part4, hpos, audit, comparison, backtests=()):
     recovered_panel = ROOT / "docs/panel-five-day-recovered.md"
     if recovered_panel.is_file():
         paragraphs.append(recovered_panel.read_text(encoding="utf-8").strip())
+    matched_controls = ROOT / "docs/matched-controls-verified.md"
+    if matched_controls.is_file():
+        paragraphs.append(matched_controls.read_text(encoding="utf-8").strip())
     paragraphs += [
         "## Reproduce the report",
         "```bash\npython scripts/render_results_overview.py\n```",

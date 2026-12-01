@@ -177,13 +177,26 @@ Frozen chenditc 2026-11-26, 157 factors, CSI300 decision-date panel moments, nex
 
 **Input coverage:** 92,227 observed-close endpoints across 332 historical members; every required native OHLCV and VWAP field is finite on those endpoints. CSI300/CSI500/CSI800 each have 308/308 finite sessions of native OHLC, volume and amount. This passes field coverage, not economic provenance, index units or the exact 63 descriptors. The full Alpha158+63 reproduction remains unqualified.
 
-**Evidence:** [Original run](https://github.com/BenjiKCF/MIRA/actions/runs/46643405097) · [Retained 11.7 MB artifact](https://github.com/BenjiKCF/MIRA/actions/runs/46643405097/artifacts/15488435604) · [Reusable CPU image archive](https://github.com/BenjiKCF/MIRA/actions/runs/46643405097/artifacts/15487805438). The downloaded result ZIP SHA-256 matches GitHub's digest `26fc8f74bb8ec44fa9cc3a07b8f647d9931a3c61a4c2afaedfc774aed703cd17`. Independent audit checked all 189 ZIP members by CRC, all 42 numerical weight archives against fit receipt hashes and finiteness, exact fold/model/seed roster, best epoch, common validation/test endpoint labels, daily metrics (maximum difference 3.82e-9), ranking lock and paired intervals. It did not replay inference or re-extract features. The image build/upload passed; its 1.51 GB ZIP digest is GitHub-reported, not independently re-downloaded. No physical deployment. The matched one-day LightGBM/ridge stage failed and longer-history HPO was still running at recovery; no metrics are claimed for either here.
+**Evidence:** [Original run](https://github.com/BenjiKCF/MIRA/actions/runs/46643405097) · [Retained 11.7 MB artifact](https://github.com/BenjiKCF/MIRA/actions/runs/46643405097/artifacts/15488435604) · [Reusable CPU image archive](https://github.com/BenjiKCF/MIRA/actions/runs/46643405097/artifacts/15487805438). The downloaded result ZIP SHA-256 matches GitHub's digest `26fc8f74bb8ec44fa9cc3a07b8f647d9931a3c61a4c2afaedfc774aed703cd17`. Independent audit checked all 189 ZIP members by CRC, all 42 numerical weight archives against fit receipt hashes and finiteness, exact fold/model/seed roster, best epoch, common validation/test endpoint labels, daily metrics (maximum difference 3.82e-9), ranking lock and paired intervals. It did not replay inference or re-extract features. The image build/upload passed; its 1.51 GB ZIP digest is GitHub-reported, not independently re-downloaded. No physical deployment. The original matched-control stage failed, but targeted recovery completed the controls and finalized the panel result/manifest without retraining. Longer-history HPO remains log-only because its evidence upload failed.
 
 [Machine-readable independent recovery audit](reports/panel-five-day/recovered-46643405097.json) · [Model and configuration](docs/stockmamba-panel-benchmark.md).
 
 ### Recovery status (2026-12-02)
 
-[Recovery and longer-history evidence status](docs/research-recovery-status.md): the 42-fit five-day study is independently recovered above/below from its retained artifact. The 240-session one-day HPO completed training and its in-run evidence audit, but the upload failed due to directory permissions; its log-only summary is not independently verified or included in the verified metric tables. Targeted recovery restores the panel result/manifest and runs only the missing matched controls, without repeating the 42 fits or HPO.
+[Recovery and longer-history evidence status](docs/research-recovery-status.md): the 42-fit five-day study is independently recovered above/below from its retained artifact. The 240-session one-day HPO completed training and its in-run evidence audit, but the upload failed due to directory permissions; its log-only summary is not independently verified or included in the verified metric tables. Targeted recovery has now restored the panel result/manifest and completed the missing matched controls, without repeating the 42 fits or HPO.
+
+### Matched one-day controls (H2, final fold)
+
+The independently verified [targeted recovery](docs/matched-controls-verified.md) completed the missing LightGBM/ridge forecasts on the same frozen H2 provider, 157 factors, one-day labels and 40 historical test dates (2026-09-21–2026-11-23; 11,972 finite labels). This comparison is separate from the five-day panel.
+
+| Model | Test IC | Test Rank IC | Test RMSE | Test MAE |
+| --- | ---: | ---: | ---: | ---: |
+| H2 Regime Linear MoE (5-seed ensemble) | 0.045572 | 0.056088 | 0.027062 | 0.018565 |
+| LightGBM (single fit) | -0.035779 | -0.044406 | 0.027297 | 0.018733 |
+| Ridge (single fit) | -0.014212 | -0.005785 | 0.027538 | 0.018917 |
+| Zero return | Undefined | Undefined | 0.027160 | — |
+
+H2-minus-control daily Rank IC: +0.100494 [0.015066, 0.178483] vs LightGBM and +0.061873 [0.014877, 0.107388] vs Ridge (exploratory 95% circular date-block intervals). LightGBM: LR 0.03, 31 leaves, min child 30, best iteration 28/300 via validation L2; Ridge: alpha 10 selected by validation Rank IC from five candidates. H2: 10,850 parameters, width 64, depth 3, lookback 32, AdamW 0.0013136548, Huber delta 0.75753048. [Full recipes, verification and limitations](docs/matched-controls-verified.md) · [Evidence archive](https://github.com/BenjiKCF/MIRA/actions/runs/46731189252/artifacts/15534576436). Matched roster, not equal compute; no prospective or profitability claim. The separate 240-session HPO remains log-only and is excluded from verified tables.
 
 ## Current verified results
 

@@ -89,3 +89,36 @@ def test_panel_json_undefined_correlations_are_null(tmp_path):
     assert json.loads(path.read_text()) == {
         "zero_return": {"ic": None, "rank_ic": None, "rmse": 0.058}
     }
+
+
+def test_native_label_name_survives_actual_control_fit_and_score():
+    from sklearn.linear_model import Ridge
+    import lightgbm as lgb
+
+    m = module("run_matched_qlib_controls")
+    rng = np.random.default_rng(42)
+    idx = pd.MultiIndex.from_product(
+        [pd.bdate_range("2026-01-05", periods=8), [f"S{i:03d}" for i in range(40)]],
+        names=["datetime", "instrument"],
+    )
+    features = pd.DataFrame(rng.normal(size=(len(idx), 3)), index=idx,
+                            columns=["x", "y", "z"])
+    labels = pd.DataFrame({"LABEL0": features.x * 0.02 + features.y * 0.01},
+                          index=idx)
+    dataset = SimpleNamespace(segments={"train": slice(None, idx[199]),
+                                       "valid": slice(idx[200], None)},
+                              handler=SimpleNamespace(fetch=lambda segment, **kw:
+                                  {"feature": features, "label": labels}[kw["col_set"]].loc[segment]))
+    x, y = m.supervised_xy(m.frame(dataset, "train", True))
+    vx, vy = m.supervised_xy(m.frame(dataset, "valid", True))
+    assert y.name == vy.name == "label"
+    models = [Ridge(alpha=1), lgb.LGBMRegressor(n_estimators=8, n_jobs=1,
+                                               verbosity=-1, min_child_samples=5)]
+    for model in models:
+        model.fit(x, y)
+        metrics, daily, joined = m._score(pd.Series(model.predict(vx), index=vx.index), vy)
+        assert joined.columns.tolist() == ["score", "label"]
+        assert joined.index.equals(vx.index)
+        assert np.isfinite(metrics["rank_ic"])
+        assert np.isfinite(metrics["rmse"])
+        assert len(daily) == 3

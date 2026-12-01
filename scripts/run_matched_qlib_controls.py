@@ -30,6 +30,14 @@ def frame(dataset, segment, learning):
     return pd.concat({"feature": features.reindex(labels.index), "label": labels}, axis=1)
 
 
+def supervised_xy(frame):
+    """Normalize native Qlib target column name to the HPO scoring contract."""
+    labels = frame["label"]
+    if labels.shape[1] != 1:
+        raise ValueError("Expected exactly one registered target")
+    return frame["feature"], labels.iloc[:, 0].rename("label")
+
+
 def align(score, reference):
     if not score.index.is_unique or not reference.index.is_unique:
         raise ValueError("Duplicate forecast endpoints")
@@ -53,8 +61,8 @@ def main():
     fold = protocol["folds"][-1]
     dataset = prepare_dataset(args.provider, fold, root)
     train, valid = (frame(dataset, s, True) for s in ("train", "valid"))
-    x, y = train["feature"], train["label"].iloc[:, 0]
-    vx, vy = valid["feature"], valid["label"].iloc[:, 0]
+    x, y = supervised_xy(train)
+    vx, vy = supervised_xy(valid)
     if not np.isfinite(x.to_numpy()).all() or not np.isfinite(vx.to_numpy()).all():
         raise ValueError("Nonfinite training factors")
     if not np.isfinite(y).all() or not np.isfinite(vy).all():

@@ -69,22 +69,23 @@ Feature normalization is fitted on training dates and reused for validation and 
 
 ## Configure models and backtesting
 
-Choose a YAML from the [model table](../README.md#model-catalog), then set the provider, output directory, and training parameters. Paths are relative to your working directory; these examples assume the repository root. The eight trainable models share feature definitions, the raw target, split rules, and evaluation exports. Neural models additionally receive historical windows. The official TimesFM adapter reads provider-adjusted close histories; see its [separate setup guide](architectures/timesfm.md#timesfm3_pretrained).
+Choose a YAML from the [model table](../README.md#model-catalog), then set the provider, output directory, and training parameters. Paths are relative to your working directory; these examples assume the repository root. The nine supported trainable models share feature definitions, the raw target, split rules, and evaluation exports. Eight are in the current default selection, including Inkling; historical GLM remains available explicitly. Neural models additionally receive historical windows. The official TimesFM adapter reads provider-adjusted close histories; see its [separate setup guide](architectures/timesfm.md#timesfm3_pretrained).
 
 Set common neural dimensions directly under `model.params`. Architecture-specific options belong under `architecture_kwargs`, for example:
 
 ```yaml
 model:
-  name: glm54_mini
+  name: inkling2_mini
   params:
     d_model: 32
     nhead: 4
-    num_layers: 2
+    num_layers: 1  # Layers per each of four residual blocks.
     aux_loss_weight: 0.01
     architecture_kwargs:
-      loop_steps: 2
-      sparse_k: 8
-      local_window: 4
+      loop_steps: 3
+      gate_rank: 8
+      num_experts: 4
+      top_k: 2
 ```
 
 The shared trainer adds the weighted auxiliary loss for models that expose one, while reporting and early-stopping on forecast MSE. Target scaling is undone before evaluation.

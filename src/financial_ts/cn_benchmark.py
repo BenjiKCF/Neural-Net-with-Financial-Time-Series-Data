@@ -18,7 +18,7 @@ import pandas as pd
 from filelock import FileLock
 
 from financial_ts.benchmark import benchmark_config
-from financial_ts.catalog import TRAINABLE_MODELS
+from financial_ts.catalog import ARCHIVED_TRAINABLE_MODELS
 from financial_ts.workflow import (
     LABEL,
     _provider_fingerprint,
@@ -34,7 +34,7 @@ OFFICIAL_VARIANTS = (
     "timesfm3_loop_128",
     "timesfm3_adapter_128",
 )
-CN_MODELS = (*TRAINABLE_MODELS, *OFFICIAL_VARIANTS)
+CN_MODELS = (*ARCHIVED_TRAINABLE_MODELS, *OFFICIAL_VARIANTS)
 
 
 def cn_segments(calendar: pd.DatetimeIndex) -> dict[str, tuple[str, str]]:
@@ -82,10 +82,10 @@ def prepare_cn_benchmark(
     if observed[-1] != cutoff:
         raise ValueError("Provider observed calendar and source manifest cutoff disagree.")
     segments = cn_segments(observed)
-    models = list(TRAINABLE_MODELS) + (list(OFFICIAL_VARIANTS) if checkpoint else [])
+    models = list(ARCHIVED_TRAINABLE_MODELS) + (list(OFFICIAL_VARIANTS) if checkpoint else [])
     configs = {}
     for name in models:
-        scratch_name = name if name in TRAINABLE_MODELS else "lightgbm"
+        scratch_name = name if name in ARCHIVED_TRAINABLE_MODELS else "lightgbm"
         config = benchmark_config(scratch_name, provider, output / name, seed, epochs, device)
         config.update(
             region="cn",
@@ -107,7 +107,7 @@ def prepare_cn_benchmark(
             "close_cost": 0.0015,
             "min_cost": 5,
         }
-        if name in TRAINABLE_MODELS:
+        if name in ARCHIVED_TRAINABLE_MODELS:
             config["model"]["params"]["num_threads"] = num_threads
             if name != "lightgbm":
                 config["model"]["params"]["batch_size"] = 512
@@ -257,7 +257,9 @@ def summarize_cn_benchmark(output) -> dict:
         )
         rows.append(row)
     candidates = [
-        r for r in rows if r["model"] in TRAINABLE_MODELS and r["validation_rank_ic"] is not None
+        r
+        for r in rows
+        if r["model"] in ARCHIVED_TRAINABLE_MODELS and r["validation_rank_ic"] is not None
     ]
     selected = (
         sorted(candidates, key=lambda r: (-r["validation_rank_ic"], r["model"]))[0]["model"]

@@ -1,5 +1,10 @@
 # GLM-5.4 and Qwen4: compact numeric research adaptations
 
+The current default looping Transformer is [the Inkling 2 Mini adaptation](inkling.md).
+The GLM implementation described here keeps its original architecture name and
+behavior for historical checkpoints, registered studies and explicit comparisons.
+The Qwen model remains a separate active architecture.
+
 These are **from-scratch, trainable time-series adaptations of disclosed architectural mechanisms**. They do not contain flagship model weights, language tokenizers, multimodal encoders, instruction tuning, or the capabilities produced by large-scale pretraining. A compact model inheriting an architectural idea does not inherit the source model's benchmark performance.
 
 Source descriptions were checked on 27 November 2026:

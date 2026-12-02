@@ -330,6 +330,14 @@ def sample_candidate(trial, space):
         )
     if architecture == "glm54_mini":
         kwargs["loop_steps"] = choose("glm_loop_steps", [1, 2, 3])
+    if architecture == "inkling2_mini":
+        kwargs.update(
+            num_experts=choose("inkling_experts", [2, 4, 8]),
+            top_k=choose("inkling_top_k", [1, 2]),
+            loop_steps=choose("inkling_loop_steps", [1, 2, 3]),
+            gate_rank=choose("inkling_gate_rank", [8, 16]),
+        )
+        config["aux_loss_weight"] = trial.suggest_float("aux_loss_weight", 1e-4, 0.05, log=True)
     if architecture == "qwen4_mini":
         kwargs["local_kernel"] = choose("qwen_local_kernel", [3, 5])
     if architecture == "timesfm3_mini":

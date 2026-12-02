@@ -1,6 +1,6 @@
 # Getting started with MIRA
 
-This guide installs **MIRA — Multiscale Investment Research Architecture**, checks all eight trainable models on generated
+This guide installs **MIRA — Multiscale Investment Research Architecture**, checks the eight current default models on generated
 example data, then runs the real-data CSI300 benchmark using the latest verified
 chenditc Qlib release. You need internet access for installation and the market
 dataset download. The initial demo needs **no API keys, market data, or GPU**.
@@ -143,9 +143,11 @@ JSON files open in a text editor; CSV files open in a spreadsheet. Completing
 this check means the software runs. Small errors or positive simulated returns
 on generated data do **not** establish useful real-market predictions.
 
-To try one model, change `--model all` to `deepseek_v41_mini`, `glm54_mini`,
+To try one model, change `--model all` to `deepseek_v41_mini`, `inkling2_mini`,
 `qwen4_mini`, or `timesfm3_mini`, and choose a new output folder. These small models
 train from random initialization; they do not contain the flagship pretrained weights.
+The historical `glm54_mini` is also supported explicitly, making nine supported
+trainable models in total. It keeps its original implementation for saved results.
 
 ## 6. Download the latest chenditc data and rerun the models
 
@@ -167,7 +169,7 @@ broad China-market universe, while this experiment uses **historical CSI300
 membership**. This is a different dataset and task from the old SPX example.
 See the [dataset and protocol guide](chenditc-benchmark.md).
 
-Run the eight trainable models:
+Run the registered eight-model CSI300 campaign (its original GLM entry is retained):
 
 ```bash
 fts benchmark-cn --provider .data/cn --output runs/csi300
@@ -242,7 +244,7 @@ This old index dataset is a research example; `--no-backtest` avoids treating th
 index itself as a directly tradable security.
 
 For a longer comparison, `fts benchmark --provider .data/my-spx --output runs/my-benchmark`
-runs all eight trainable models under three seeds, with up to 12 neural epochs.
+runs the eight current default models under three seeds, with up to 12 neural epochs.
 That is 24 training runs, substantially more work than the one-epoch demo.
 See the [benchmark instructions](../README.md#reproduce-the-three-seed-architecture-comparison)
 and [recorded validation](architecture-validation.md) before interpreting results.

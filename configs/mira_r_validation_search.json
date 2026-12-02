@@ -1,0 +1,241 @@
+{
+  "name": "mira_r_validation_search_v1",
+  "release": "2026-11-26",
+  "test_end_requested": "2026-11-23",
+  "train_sessions": 120,
+  "valid_sessions": 20,
+  "test_sessions": 40,
+  "validation_folds": 2,
+  "warmup_sessions": 64,
+  "sequence_length": 16,
+  "num_threads": 2,
+  "d_feat": 157,
+  "lr": 0.0013,
+  "weight_decay": 0.00001,
+  "grad_clip": 1,
+  "tail_weight": 2,
+  "ic_weight": 0.1,
+  "screen_epochs": 3,
+  "confirmation_epochs": 6,
+  "screen_seed": 42,
+  "confirmation_seeds": [
+    7,
+    42,
+    101,
+    913,
+    2026
+  ],
+  "shortlist_size": 2,
+  "parameter_ceiling": 100000,
+  "controls": {
+    "mira_r_reference": {
+      "recipe": {
+        "architecture": "mira_r",
+        "loss": "rank",
+        "width": 32,
+        "heads": 4,
+        "stock_heads": 2,
+        "state_dim": 8,
+        "experts": 3
+      },
+      "overrides": {
+        "sequence_length": 8
+      }
+    },
+    "moe": {
+      "recipe": {
+        "architecture": "moe",
+        "loss": "mse",
+        "width": 64,
+        "depth": 3
+      },
+      "overrides": {
+        "sequence_length": 8
+      }
+    },
+    "linear": {
+      "recipe": {
+        "architecture": "linear",
+        "loss": "mse"
+      },
+      "overrides": {
+        "sequence_length": 8
+      }
+    }
+  },
+  "challengers": {
+    "single_expert": {
+      "recipe": {
+        "architecture": "mira_r",
+        "loss": "rank",
+        "width": 32,
+        "heads": 4,
+        "stock_heads": 2,
+        "state_dim": 8,
+        "experts": 1
+      },
+      "overrides": {
+        "sequence_length": 8
+      }
+    },
+    "two_experts": {
+      "recipe": {
+        "architecture": "mira_r",
+        "loss": "rank",
+        "width": 32,
+        "heads": 4,
+        "stock_heads": 2,
+        "state_dim": 8,
+        "experts": 2
+      },
+      "overrides": {
+        "sequence_length": 8
+      }
+    },
+    "four_experts": {
+      "recipe": {
+        "architecture": "mira_r",
+        "loss": "rank",
+        "width": 32,
+        "heads": 4,
+        "stock_heads": 2,
+        "state_dim": 8,
+        "experts": 4
+      },
+      "overrides": {
+        "sequence_length": 8
+      }
+    },
+    "gate_cool": {
+      "recipe": {
+        "architecture": "mira_r",
+        "loss": "rank",
+        "width": 32,
+        "heads": 4,
+        "stock_heads": 2,
+        "state_dim": 8,
+        "experts": 3,
+        "temperature": 0.5
+      },
+      "overrides": {
+        "sequence_length": 8
+      }
+    },
+    "gate_warm": {
+      "recipe": {
+        "architecture": "mira_r",
+        "loss": "rank",
+        "width": 32,
+        "heads": 4,
+        "stock_heads": 2,
+        "state_dim": 8,
+        "experts": 3,
+        "temperature": 2
+      },
+      "overrides": {
+        "sequence_length": 8
+      }
+    },
+    "narrow": {
+      "recipe": {
+        "architecture": "mira_r",
+        "loss": "rank",
+        "width": 16,
+        "heads": 4,
+        "stock_heads": 2,
+        "state_dim": 8,
+        "experts": 3
+      },
+      "overrides": {
+        "sequence_length": 8
+      }
+    },
+    "wider": {
+      "recipe": {
+        "architecture": "mira_r",
+        "loss": "rank",
+        "width": 48,
+        "heads": 4,
+        "stock_heads": 2,
+        "state_dim": 8,
+        "experts": 3
+      },
+      "overrides": {
+        "sequence_length": 8
+      }
+    },
+    "larger_state": {
+      "recipe": {
+        "architecture": "mira_r",
+        "loss": "rank",
+        "width": 32,
+        "heads": 4,
+        "stock_heads": 2,
+        "state_dim": 16,
+        "experts": 3
+      },
+      "overrides": {
+        "sequence_length": 8
+      }
+    },
+    "longer_window": {
+      "recipe": {
+        "architecture": "mira_r",
+        "loss": "rank",
+        "width": 32,
+        "heads": 4,
+        "stock_heads": 2,
+        "state_dim": 8,
+        "experts": 3
+      },
+      "overrides": {
+        "sequence_length": 16
+      }
+    },
+    "mse_objective": {
+      "recipe": {
+        "architecture": "mira_r",
+        "loss": "mse",
+        "width": 32,
+        "heads": 4,
+        "stock_heads": 2,
+        "state_dim": 8,
+        "experts": 3
+      },
+      "overrides": {
+        "sequence_length": 8
+      }
+    },
+    "lower_lr": {
+      "recipe": {
+        "architecture": "mira_r",
+        "loss": "rank",
+        "width": 32,
+        "heads": 4,
+        "stock_heads": 2,
+        "state_dim": 8,
+        "experts": 3
+      },
+      "overrides": {
+        "sequence_length": 8,
+        "lr": 0.0004
+      }
+    },
+    "lighter_rank": {
+      "recipe": {
+        "architecture": "mira_r",
+        "loss": "rank",
+        "width": 32,
+        "heads": 4,
+        "stock_heads": 2,
+        "state_dim": 8,
+        "experts": 3
+      },
+      "overrides": {
+        "sequence_length": 8,
+        "tail_weight": 0.5,
+        "ic_weight": 0.05
+      }
+    }
+  }
+}

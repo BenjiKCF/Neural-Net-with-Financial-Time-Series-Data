@@ -308,6 +308,8 @@ Ridge selected alpha 10 by validation Rank IC, not RMSE or test performance. H2 
 
 **Remaining evidence gap:** the separate 240-session HPO trained and completed its in-run audit (272 files), but artifact upload failed on permissions. Its [log-only receipt](../reports/hyperparameter_search/longer_history_20261201-log-only.json) is not independently verified and is excluded from numeric comparisons. No HPO replay or duplicate full benchmark was run. Reusable CPU Docker environment built and archived, not physically deployed. [Recovery chronology](research-recovery-status.md) · [Native input-coverage receipt](../reports/panel-five-day/input-qualification.json).
 
+[All 24 H3 screening trials and family outcomes](2026-hybrid-results.md) · [Independent MIRA-R validation-only optimization](mira-r-validation-search.md)
+
 ## Reproduce the report
 
 ```bash

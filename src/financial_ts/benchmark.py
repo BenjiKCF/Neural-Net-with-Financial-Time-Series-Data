@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from financial_ts.catalog import MODEL_NAMES, NEURAL_MODELS, TRAINABLE_MODELS
+from financial_ts.catalog import DEFAULT_TRAINABLE_MODELS, MODEL_NAMES, NEURAL_MODELS
 from financial_ts.workflow import _json_ready, _provider_fingerprint, _save_json, run_workflow
 
 
@@ -62,7 +62,7 @@ def run_benchmark(
     provider, output, models=None, seeds=(7, 42, 2026), epochs=12, device="cpu", checkpoint=None
 ):
     """Run the declared models/seeds and preserve both runs and aggregate metrics."""
-    models = list(TRAINABLE_MODELS if models is None else models)
+    models = list(DEFAULT_TRAINABLE_MODELS if models is None else models)
     seeds = list(seeds)
     if not models or len(set(models)) != len(models) or any(m not in MODEL_NAMES for m in models):
         raise ValueError("models must be a nonempty list of distinct supported model names.")

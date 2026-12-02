@@ -9,6 +9,7 @@ from pathlib import Path
 
 from financial_ts.catalog import (
     CROSS_SECTIONAL_MODELS,
+    DEFAULT_TRAINABLE_MODELS,
     EXPERIMENTAL_MODEL_NAMES,
     MODEL_NAMES,
     NEURAL_MODELS,
@@ -229,7 +230,7 @@ def _parser() -> argparse.ArgumentParser:
     benchmark.add_argument("--provider", type=Path, required=True)
     benchmark.add_argument("--output", type=Path, default=Path("runs/architecture-benchmark"))
     benchmark.add_argument(
-        "--models", nargs="+", choices=MODEL_NAMES, default=list(TRAINABLE_MODELS)
+        "--models", nargs="+", choices=MODEL_NAMES, default=list(DEFAULT_TRAINABLE_MODELS)
     )
     benchmark.add_argument("--seeds", nargs="+", type=int, default=[7, 42, 2026])
     benchmark.add_argument("--epochs", type=int, default=12)
@@ -759,7 +760,7 @@ def main(argv: list[str] | None = None) -> int:
                 json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
             )
             models = (
-                list(TRAINABLE_MODELS)
+                list(DEFAULT_TRAINABLE_MODELS)
                 if args.model == "all"
                 else ["lightgbm", "transformer"]
                 if args.model == "both"

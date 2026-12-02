@@ -46,7 +46,7 @@ fts models
 fts demo --model transformer --epochs 1 --device cpu --output runs/my-first-demo
 ```
 
-This generates synthetic prices, trains a small Transformer, and exercises prediction and portfolio simulation. Use `--model all` to exercise all eight trainable catalog models. Choose a new output folder for a separate run.
+This generates synthetic prices, trains a small Transformer, and exercises prediction and portfolio simulation. Use `--model all` to exercise the eight current default models, including the Inkling loop. The historical GLM adaptation remains available explicitly as `--model glm54_mini`. Choose a new output folder for a separate run.
 
 | Output | What to inspect |
 | --- | --- |
@@ -64,7 +64,7 @@ fts benchmark-cn --provider .data/cn --output runs/csi300
 fts qlib-report --run-dir runs/csi300/lightgbm --output runs/csi300/plots
 ```
 
-The download verifies the archive and manifest and creates a local Qlib provider. The benchmark trains the eight catalog models on historical CSI300 constituents under a shared protocol. Open `runs/csi300/plots/report.html` for Qlib's interactive diagnostics. These runs take substantially longer than the synthetic example.
+The download verifies the archive and manifest and creates a local Qlib provider. This registered benchmark retains its original eight models, including GLM, on historical CSI300 constituents so archived runs remain reproducible. For new Inkling research on the same snapshot, use the [Inkling preset](#inkling-looping-transformer). Open `runs/csi300/plots/report.html` for Qlib's interactive diagnostics. These runs take substantially longer than the synthetic example.
 
 The release is pinned to reproduce the recorded benchmark. For a newer snapshot, use `--release latest` with a separate provider and output directory. See the [data and benchmark guide](docs/chenditc-benchmark.md) for coverage, execution assumptions, and full reproduction instructions.
 
@@ -82,18 +82,40 @@ Configure the universe, dates, model, and portfolio rules in the YAML file. Use 
 
 ## Model catalog
 
-The eight catalog models include a tree baseline and seven neural architectures. The `*_mini` models are independently implemented, randomly initialized adaptations of architecture ideas for numeric financial inputs. Their names identify the design inspiration; the [model provenance and bibliography](docs/model-provenance.md) identifies the original papers or official technical releases and explains the retained and omitted components. Recent research hybrids use a separate search registry.
+The current default selection includes a tree baseline and seven neural architectures. **Inkling 2 Mini supplies the active looping-Transformer structure.** A ninth supported model, the earlier GLM loop, retains its original identity for replay and explicit comparisons. The `*_mini` models are independently implemented, randomly initialized adaptations of architecture ideas for numeric financial inputs. Their names identify the design inspiration; the [model provenance and bibliography](docs/model-provenance.md) identifies the original papers or official technical releases and explains the retained and omitted components. Recent research hybrids use a separate search registry.
 
 | CLI model | Main idea | Primary source / relationship | Configuration and notes |
 | --- | --- | --- | --- |
 | `lightgbm` | Gradient-boosted-tree baseline | [Ke et al., NeurIPS 2017](https://proceedings.neurips.cc/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html) | [Config](configs/lightgbm.yaml) |
 | `transformer` | Temporal self-attention baseline | [Vaswani et al., NeurIPS 2017](https://arxiv.org/abs/1706.03762), numeric sequence adaptation | [Config](configs/transformer.yaml) |
 | `deepseek_v41_mini` | Compressed retrieval, shared KV reuse, hyper-connections, and experts | [DeepSeek-AI, 2026 technical report/model card](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017), local adaptation | [Config](configs/deepseek_v41_mini.yaml) · [Architecture](docs/architectures/deepseek.md) |
-| `glm54_mini` | Repeated passes through shared Transformer blocks | [Z.ai, GLM-5.4, 2026 technical release](https://z.ai/blog/glm-5.4?lang=en), local adaptation | [Config](configs/glm54_mini.yaml) · [Architecture](docs/architectures/glm_qwen.md#glm-54-adaptation-a-loop-transformer) |
+| `inkling2_mini` | Prelude, two shared middle blocks run three times, gated cross-pass messages and attention residuals, then coda | [Thinking Machines Lab, Inkling 2 Mini, 2026 technical release](https://thinkingmachines.ai/news/inkling-2-mini/), compact financial adaptation | [Config](configs/inkling2_mini.yaml) · [Architecture](docs/architectures/inkling.md) |
 | `qwen4_mini` | Gated-delta mixing, sparse attention, and experts | [Qwen Team, Qwen4-Max, 2026 technical release](https://qwen.ai/blog?id=qwen4-max), local adaptation | [Config](configs/qwen4_mini.yaml) · [Architecture](docs/architectures/glm_qwen.md#qwen4-adaptation) |
 | `timesfm3_mini` | Patching, temporal/variate mixing, and forecast refinement | [Jain and Sen, Google Research, 2026](https://www.research.google/blog/timesfm-3-a-zero-shot-foundation-model-for-multivariate-forecasting/), local adaptation | [Config](configs/timesfm3_mini.yaml) · [Architecture](docs/architectures/timesfm.md#timesfm3_mini) |
 | `multiscale_residual_mixer` | Linear forecast path with multiscale convolution/MLP residuals | MIRA design; [TSMixer](https://arxiv.org/abs/2303.06053) / [TimeMixer](https://proceedings.iclr.cc/paper_files/paper/2024/hash/a7ac8a21e5a27e7ab31a5f42a0117bdb-Abstract-Conference.html) inspiration | [Config](configs/multiscale_residual_mixer.yaml) · [Architecture](docs/architectures/financial.md#multiscale-residual-mixer) |
 | `regime_linear_moe` | Linear experts combined by a historical-feature gate | MIRA design; [Jacobs et al., 1991](https://www.cs.toronto.edu/~hinton/absps/jjnh91.pdf) MoE principle | [Config](configs/regime_linear_moe.yaml) · [Architecture](docs/architectures/financial.md#regime-gated-linear-experts) |
+| `glm54_mini` (historical) | Shared Transformer body, first-pass sparse KV reuse and per-pass gates | [Z.ai, GLM-5.4, 2026 technical release](https://z.ai/blog/glm-5.4?lang=en), earlier local adaptation | [Replay config](configs/glm54_mini.yaml) · [Original architecture](docs/architectures/glm_qwen.md#glm-54-adaptation-a-loop-transformer) |
+
+### Inkling looping Transformer
+
+Every core pass starts from the embedding/prelude residual bank. The previous pass's two core block outputs enter through separate learned Q/K/V/feed-forward readers and keep/gain gates. This preserves Inkling's defining reset-and-message recurrence, attention over block outputs, and shared middle weights. The [architecture guide](docs/architectures/inkling.md) records the exact equations and financial adaptations.
+
+```bash
+fts demo --model inkling2_mini --epochs 1 --device cpu --output runs/inkling-check
+fts train --config configs/inkling2_mini.yaml --provider .data/my-spx \
+  --output runs/inkling-train --device cpu --no-backtest
+```
+
+The compact preset uses width 32, four heads, one layer per each of four residual blocks, four experts with top-2 routing, gate rank 8, and three core passes: **four stored layers and eight layer applications**. It is randomly initialized and does not load the original language model's weights. Published GLM metrics keep their original model label; market performance for Inkling is **not yet established**.
+
+The separate [bounded Inkling search preset](configs/hpo_inkling2_cpu.json) uses the pinned CSI300 snapshot and validation-selected loop depths, with a retrained Transformer control:
+
+```bash
+fts hpo --provider .data/cn --config configs/hpo_inkling2_cpu.json \
+  --output runs/inkling2-hpo
+```
+
+Existing registered searches keep their original presets. The new preset has not been reported as a completed market experiment.
 
 ### Optional pretrained TimesFM
 

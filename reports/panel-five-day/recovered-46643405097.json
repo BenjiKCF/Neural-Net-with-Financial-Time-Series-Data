@@ -1,0 +1,268 @@
+{
+  "status": "independently_recovered_predictions_and_validation_evidence_from_failed_workflow_stage",
+  "source_commit": "eb81f77d31aa56294ca2d9d805c1573a7b981091",
+  "workflow_run": 46643405097,
+  "artifact_id": 15488435604,
+  "archive_sha256": "26fc8f74bb8ec44fa9cc3a07b8f647d9931a3c61a4c2afaedfc774aed703cd17",
+  "zip_members": 189,
+  "zip_crc_verified": true,
+  "original_result_and_manifest_present": false,
+  "provider": {
+    "release": "2026-11-26",
+    "sha256": "1b6c53d8fa6a7caa1c59719e0621555f8930713c3deaacd9985dedc812ceb7a8",
+    "file_count": 61788,
+    "bytes": 730118170
+  },
+  "config": {
+    "name": "mira_five_day_panel_v1",
+    "release": "2026-11-26",
+    "test_end_requested": "2026-11-23",
+    "train_sessions": 120,
+    "valid_sessions": 20,
+    "test_sessions": 40,
+    "validation_folds": 2,
+    "warmup_sessions": 64,
+    "sequence_length": 8,
+    "epochs": 6,
+    "seeds": [
+      7,
+      42,
+      2026
+    ],
+    "num_threads": 2,
+    "d_feat": 157,
+    "lr": 0.0013,
+    "weight_decay": 0.00001,
+    "grad_clip": 1,
+    "tail_weight": 2,
+    "ic_weight": 0.1,
+    "candidates": {
+      "linear": {
+        "architecture": "linear",
+        "loss": "mse"
+      },
+      "mixer": {
+        "architecture": "mixer",
+        "loss": "mse",
+        "width": 32,
+        "depth": 1
+      },
+      "moe": {
+        "architecture": "moe",
+        "loss": "mse",
+        "width": 64,
+        "depth": 3
+      },
+      "static_gate": {
+        "architecture": "static",
+        "loss": "rank",
+        "width": 32,
+        "heads": 4,
+        "stock_heads": 2,
+        "state_dim": 8
+      },
+      "stockmamba_inspired_mse": {
+        "architecture": "scan",
+        "loss": "mse",
+        "width": 32,
+        "heads": 4,
+        "stock_heads": 2,
+        "state_dim": 8
+      },
+      "stockmamba_inspired_rank": {
+        "architecture": "scan",
+        "loss": "rank",
+        "width": 32,
+        "heads": 4,
+        "stock_heads": 2,
+        "state_dim": 8
+      },
+      "mira_r": {
+        "architecture": "mira_r",
+        "loss": "rank",
+        "width": 32,
+        "heads": 4,
+        "stock_heads": 2,
+        "state_dim": 8,
+        "experts": 3
+      }
+    }
+  },
+  "validation": {
+    "selected": "mira_r",
+    "expected_fits": 42,
+    "verified_fits": 42,
+    "weight_receipt_hashes_verified": 42,
+    "validation_rosters": [
+      {
+        "fold": "fold-0",
+        "rows": 6000,
+        "finite_labels": 5992
+      },
+      {
+        "fold": "fold-1",
+        "rows": 6000,
+        "finite_labels": 6000
+      }
+    ],
+    "max_validation_rank_ic_difference": 0,
+    "max_daily_correlation_difference": 3.8119975093175995e-9
+  },
+  "test": {
+    "start": "2026-09-09",
+    "end": "2026-11-11",
+    "days": 40,
+    "forecasts": 11973,
+    "finite_labels": 11948,
+    "missing_labels": 25,
+    "zero_return_rmse": 0.05835489567365764,
+    "zero_return_mae": 0.041379748184225316,
+    "constant_prediction_correlations": null
+  },
+  "paired_bootstrap": {
+    "block_sessions": 5,
+    "draws": 2000,
+    "seed": 913,
+    "control": "moe",
+    "scope": "exploratory unadjusted historical reuse"
+  },
+  "rows": [
+    {
+      "model": "mira_r",
+      "parameters": 61928,
+      "validation_rank_ic": 0.09345054382872063,
+      "validation_sd": 0.0803956381694595,
+      "ic": -0.03810674087892754,
+      "rank_ic": -0.019211920052863037,
+      "rmse": 0.06073253960655001,
+      "mae": 0.04296903022191912,
+      "mean_difference": -0.024700095141708928,
+      "lower_95": -0.043139165640868914,
+      "upper_95": -0.00503080801659929
+    },
+    {
+      "model": "mixer",
+      "parameters": 10137,
+      "validation_rank_ic": 0.09198602481191714,
+      "validation_sd": 0.10348774850869492,
+      "ic": -0.01685724373828115,
+      "rank_ic": 0.0056271847493695295,
+      "rmse": 0.05929476533404921,
+      "mae": 0.04205645453016009,
+      "mean_difference": 0.0001390096605236487,
+      "lower_95": -0.0015895984249802934,
+      "upper_95": 0.0018687879720663085
+    },
+    {
+      "model": "moe",
+      "parameters": 10850,
+      "validation_rank_ic": 0.09144575228854895,
+      "validation_sd": 0.10295037071062893,
+      "ic": -0.01695718599946214,
+      "rank_ic": 0.005488175088845887,
+      "rmse": 0.0592692626384242,
+      "mae": 0.042036615810642414,
+      "mean_difference": 0,
+      "lower_95": 0,
+      "upper_95": 0
+    },
+    {
+      "model": "static_gate",
+      "parameters": 38526,
+      "validation_rank_ic": 0.08607436731116631,
+      "validation_sd": 0.10920038779275386,
+      "ic": -0.13462523365411788,
+      "rank_ic": -0.07774823861451509,
+      "rmse": 0.06233041594676343,
+      "mae": 0.043766346284181065,
+      "mean_difference": -0.08323641370336096,
+      "lower_95": -0.1488371817986549,
+      "upper_95": -0.009785217086105526
+    },
+    {
+      "model": "linear",
+      "parameters": 629,
+      "validation_rank_ic": 0.07779327272117881,
+      "validation_sd": 0.08158170307131862,
+      "ic": -0.02927795437424694,
+      "rank_ic": -0.00441735321783186,
+      "rmse": 0.05955351343140462,
+      "mae": 0.04216137018044069,
+      "mean_difference": -0.009905528306677748,
+      "lower_95": -0.0329153774299351,
+      "upper_95": 0.016642280103671386
+    },
+    {
+      "model": "stockmamba_inspired_rank",
+      "parameters": 61038,
+      "validation_rank_ic": 0.06016126749971454,
+      "validation_sd": 0.049608346603168464,
+      "ic": -0.020988563588983822,
+      "rank_ic": -0.01577388842233506,
+      "rmse": 0.05882732678616313,
+      "mae": 0.04164523248363311,
+      "mean_difference": -0.021262063511180943,
+      "lower_95": -0.12344337141168414,
+      "upper_95": 0.07428434230387748
+    },
+    {
+      "model": "stockmamba_inspired_mse",
+      "parameters": 61038,
+      "validation_rank_ic": 0.0389233825937296,
+      "validation_sd": 0.06710281823363876,
+      "ic": -0.12592915571880806,
+      "rank_ic": -0.0887042454835263,
+      "rmse": 0.059065005134384965,
+      "mae": 0.04171177243811036,
+      "mean_difference": -0.09419242057237218,
+      "lower_95": -0.2034821051885013,
+      "upper_95": 0.009319439550172988
+    }
+  ],
+  "qualification": {
+    "span": [
+      "2025-08-19",
+      "2026-11-26"
+    ],
+    "membership_instruments": 332,
+    "observed_close_endpoints": 92227,
+    "fields": [
+      "open",
+      "high",
+      "low",
+      "close",
+      "volume",
+      "vwap"
+    ],
+    "all_fields_finite_on_all_observed_close_endpoints": true,
+    "indices": [
+      "CSI300",
+      "CSI500",
+      "CSI800"
+    ],
+    "index_fields": [
+      "open",
+      "high",
+      "low",
+      "close",
+      "volume",
+      "amount"
+    ],
+    "all_index_fields_finite_sessions": 308,
+    "full_221_feature_reproduction_qualified": false
+  },
+  "image_artifact": {
+    "id": 15487805438,
+    "size_bytes": 1510973167,
+    "github_reported_zip_sha256": "d83f23f5acb455008f86bc1cb55abb38e7ff223863e81dacbaf956a1472c91b8",
+    "build_and_upload": "passed",
+    "archive_bytes_independently_downloaded": false
+  },
+  "source_file_sha256": {
+    "input-qualification.json": "61bca8ed7eade1bc008eb0a0985627763eee0f16ed924bc5d8c8d7bc674d60db",
+    "panel-five-day/protocol.json": "08eabf33ff6571253d5acd6e674975970844c2c2a44c9b4dbf9e081074370f83",
+    "panel-five-day/selection_lock.json": "1795c4a5d840f4d5b250aedb04f5c551ba10b5311ac954befbd0de2103173a42",
+    "panel-five-day/validation.csv": "f8031d7034e81d5f9817e391d0ca2883fcace12bd1a4720fde896ccd1392278f"
+  },
+  "limits": "Independent recomputation from saved predictions and labels; checked weight receipt hashes and finite arrays but did not replay inference or re-extract the provider. Original stage failed before result/manifest; diagnosis pending completed job logs. Matched one-day controls failed, longer-history HPO still in progress at recovery. No prospective or portfolio claims."
+}

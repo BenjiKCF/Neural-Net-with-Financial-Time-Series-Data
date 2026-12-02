@@ -1,0 +1,17 @@
+services:
+  research:
+    image: mira-research:20261201
+    build:
+      context: .
+      dockerfile: Dockerfile.research
+    platform: linux/amd64
+    volumes:
+      - mira-data:/data
+      - mira-runs:/runs
+    environment:
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+    working_dir: /opt/mira
+volumes:
+  mira-data:
+  mira-runs:

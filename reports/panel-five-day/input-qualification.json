@@ -1,0 +1,166 @@
+{
+  "provider": {
+    "sha256": "1b6c53d8fa6a7caa1c59719e0621555f8930713c3deaacd9985dedc812ceb7a8",
+    "file_count": 61788,
+    "bytes": 730118170
+  },
+  "release": "2026-11-26",
+  "span": [
+    "2025-08-19",
+    "2026-11-26"
+  ],
+  "membership_instruments": 332,
+  "observed_close_endpoints": 92227,
+  "alpha158_feature_count": 158,
+  "alpha158_required_fields": [
+    "close",
+    "high",
+    "low",
+    "open",
+    "volume",
+    "vwap"
+  ],
+  "stock_field_coverage": {
+    "close": {
+      "missing_files": 0,
+      "finite_on_observed_close": 92227,
+      "missing_on_observed_close": 0
+    },
+    "high": {
+      "missing_files": 0,
+      "finite_on_observed_close": 92227,
+      "missing_on_observed_close": 0
+    },
+    "low": {
+      "missing_files": 0,
+      "finite_on_observed_close": 92227,
+      "missing_on_observed_close": 0
+    },
+    "open": {
+      "missing_files": 0,
+      "finite_on_observed_close": 92227,
+      "missing_on_observed_close": 0
+    },
+    "volume": {
+      "missing_files": 0,
+      "finite_on_observed_close": 92227,
+      "missing_on_observed_close": 0
+    },
+    "vwap": {
+      "missing_files": 0,
+      "finite_on_observed_close": 92227,
+      "missing_on_observed_close": 0
+    }
+  },
+  "native_field_coverage_complete": true,
+  "indices": {
+    "CSI300": {
+      "symbol": "sh000300",
+      "fields": {
+        "open": {
+          "file_present": true,
+          "finite_sessions": 308,
+          "required_sessions": 308
+        },
+        "high": {
+          "file_present": true,
+          "finite_sessions": 308,
+          "required_sessions": 308
+        },
+        "low": {
+          "file_present": true,
+          "finite_sessions": 308,
+          "required_sessions": 308
+        },
+        "close": {
+          "file_present": true,
+          "finite_sessions": 308,
+          "required_sessions": 308
+        },
+        "volume": {
+          "file_present": true,
+          "finite_sessions": 308,
+          "required_sessions": 308
+        },
+        "amount": {
+          "file_present": true,
+          "finite_sessions": 308,
+          "required_sessions": 308
+        }
+      }
+    },
+    "CSI500": {
+      "symbol": "sh000905",
+      "fields": {
+        "open": {
+          "file_present": true,
+          "finite_sessions": 308,
+          "required_sessions": 308
+        },
+        "high": {
+          "file_present": true,
+          "finite_sessions": 308,
+          "required_sessions": 308
+        },
+        "low": {
+          "file_present": true,
+          "finite_sessions": 308,
+          "required_sessions": 308
+        },
+        "close": {
+          "file_present": true,
+          "finite_sessions": 308,
+          "required_sessions": 308
+        },
+        "volume": {
+          "file_present": true,
+          "finite_sessions": 308,
+          "required_sessions": 308
+        },
+        "amount": {
+          "file_present": true,
+          "finite_sessions": 308,
+          "required_sessions": 308
+        }
+      }
+    },
+    "CSI800": {
+      "symbol": "sh000906",
+      "fields": {
+        "open": {
+          "file_present": true,
+          "finite_sessions": 308,
+          "required_sessions": 308
+        },
+        "high": {
+          "file_present": true,
+          "finite_sessions": 308,
+          "required_sessions": 308
+        },
+        "low": {
+          "file_present": true,
+          "finite_sessions": 308,
+          "required_sessions": 308
+        },
+        "close": {
+          "file_present": true,
+          "finite_sessions": 308,
+          "required_sessions": 308
+        },
+        "volume": {
+          "file_present": true,
+          "finite_sessions": 308,
+          "required_sessions": 308
+        },
+        "amount": {
+          "file_present": true,
+          "finite_sessions": 308,
+          "required_sessions": 308
+        }
+      }
+    }
+  },
+  "index_close_coverage_complete": true,
+  "full_alpha158_and_index_context_qualified": false,
+  "qualification": "Native finite-field coverage only. VWAP economic provenance, index field units, and exact 63 paper descriptors require separate verification; no fabricated VWAP, synthetic index or external data."
+}

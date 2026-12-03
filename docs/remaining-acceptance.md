@@ -5,6 +5,14 @@ This continuation starts from merged PR #24, revision
 and verification for the four remaining requirements. Completion is measured
 from retained observations and artifacts, separately from software delivery.
 
+The separate [B1 architecture comparison](balanced-family-validation.md) completed
+120 validation fits on December 3, 2026, including two-fold, five-seed confirmation
+of all five model families and three protected recipes. Its
+[complete retained evidence](../reports/balanced_family/20261203/RESULTS.md) closes
+that comparison's execution and evidence-delivery requirements. B1 is a different
+study from the 560-trial campaign below; its results do not close that campaign,
+account settlement, or prospective acceptance.
+
 ## Current work
 
 | Requirement | Delivered in this continuation | Acceptance boundary |

@@ -4,6 +4,14 @@ The [H3 preset](../configs/hpo_research2026.json) ran 24 screening trials on the
 
 The local architectures adapt [M²FMoE (Huang et al., 2026)](https://arxiv.org/abs/2601.08631) and [SEMixer (Zhang et al., 2026)](https://arxiv.org/abs/2602.16220v3); optional expert supervision is inspired by [EliMoE (El Mahtout and Ziel, 2026 preprint)](https://arxiv.org/abs/2605.10330v4). They are not reproductions of the original paper results. [Exact differences](model-provenance.md#2026-research-hybrids).
 
+**Subsequent evidence:** The [120-fit B1 comparison](balanced-family-validation.md)
+completed on December 3 with equal new search budgets for all five families and
+five-seed confirmation for both spectral families. Its common-grid Mixer scored
+0.101946, MoE 0.100095, and best paper-inspired patch variant 0.088204 validation
+Rank IC. The exact protected H3 trial-3 recipe confirmed at 0.073814. B1 uses the
+same previously inspected validation periods and evaluates no test or portfolio.
+The H3 tables below preserve their original screening and confirmation identities.
+
 | Family | Complete / total | Best completed screening Rank IC | Multi-seed confirmation | Historical test |
 | --- | ---: | ---: | --- | --- |
 | Spectral Regime MoE | 1/3 | 0.041552 (trial 1) | Not shortlisted | Not evaluated |
@@ -42,4 +50,4 @@ No new hybrid beat the retrained Mixer (validation 0.096642, test 0.033131) or t
 | 22 | Spectral Patch MoE | PRUNED | 2 | 0.035443 | — | — | adamw / mse |
 | 23 | Spectral Patch MoE | COMPLETE | 6 | 0.094998 | — | — | muon / huber |
 
-Pruned values are the last reported screening scores, at a smaller budget; they are not ranked against completed trials as if trained equally. No spectral finalist has five-seed or test evidence in this study. All trial configurations and intermediate curves, including expert supervision weights, are in the linked JSON. The next comparison should register explicit family controls on the same folds before any new historical test evaluation.
+Pruned values are the last reported screening scores, at a smaller budget; they are not ranked against completed trials as if trained equally. No spectral finalist has five-seed or test evidence within H3. All trial configurations and intermediate curves, including expert supervision weights, are in the linked JSON. The subsequent B1 study supplies registered family controls and validation confirmation without opening another historical test.

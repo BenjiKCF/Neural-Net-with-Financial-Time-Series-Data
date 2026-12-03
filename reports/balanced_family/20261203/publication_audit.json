@@ -1,0 +1,142 @@
+{
+  "all_group_manifests_verified": true,
+  "all_numerical_checkpoints_verified": true,
+  "all_validation_metrics_recomputed": true,
+  "archive_contents_read_back": true,
+  "common_validation_rosters_verified": true,
+  "fit_counts": {
+    "confirmation": 80,
+    "screening": 40,
+    "total": 120
+  },
+  "group_audits": [
+    {
+      "checkpoints_verified": 18,
+      "confirmation_fits": 10,
+      "csv_precision_tolerance": {
+        "absolute": 2e-09,
+        "relative": 2e-07
+      },
+      "group": "multiscale_residual_mixer",
+      "inference_replayed": false,
+      "protocol_sha256": "c4597e0bcd4348f9999fcc233af39443fc708e6ae4131117e904513f5d21ebec",
+      "screening_fits": 8,
+      "status": "passed",
+      "test_evaluated": false
+    },
+    {
+      "checkpoints_verified": 18,
+      "confirmation_fits": 10,
+      "csv_precision_tolerance": {
+        "absolute": 2e-09,
+        "relative": 2e-07
+      },
+      "group": "progressive_patch_mixer",
+      "inference_replayed": false,
+      "protocol_sha256": "c4597e0bcd4348f9999fcc233af39443fc708e6ae4131117e904513f5d21ebec",
+      "screening_fits": 8,
+      "status": "passed",
+      "test_evaluated": false
+    },
+    {
+      "checkpoints_verified": 10,
+      "confirmation_fits": 10,
+      "csv_precision_tolerance": {
+        "absolute": 2e-09,
+        "relative": 2e-07
+      },
+      "group": "reference_initial_mixer",
+      "inference_replayed": false,
+      "protocol_sha256": "c4597e0bcd4348f9999fcc233af39443fc708e6ae4131117e904513f5d21ebec",
+      "screening_fits": 0,
+      "status": "passed",
+      "test_evaluated": false
+    },
+    {
+      "checkpoints_verified": 10,
+      "confirmation_fits": 10,
+      "csv_precision_tolerance": {
+        "absolute": 2e-09,
+        "relative": 2e-07
+      },
+      "group": "reference_spectral_patch_trial3",
+      "inference_replayed": false,
+      "protocol_sha256": "c4597e0bcd4348f9999fcc233af39443fc708e6ae4131117e904513f5d21ebec",
+      "screening_fits": 0,
+      "status": "passed",
+      "test_evaluated": false
+    },
+    {
+      "checkpoints_verified": 10,
+      "confirmation_fits": 10,
+      "csv_precision_tolerance": {
+        "absolute": 2e-09,
+        "relative": 2e-07
+      },
+      "group": "reference_stage2_moe",
+      "inference_replayed": false,
+      "protocol_sha256": "c4597e0bcd4348f9999fcc233af39443fc708e6ae4131117e904513f5d21ebec",
+      "screening_fits": 0,
+      "status": "passed",
+      "test_evaluated": false
+    },
+    {
+      "checkpoints_verified": 18,
+      "confirmation_fits": 10,
+      "csv_precision_tolerance": {
+        "absolute": 2e-09,
+        "relative": 2e-07
+      },
+      "group": "regime_linear_moe",
+      "inference_replayed": false,
+      "protocol_sha256": "c4597e0bcd4348f9999fcc233af39443fc708e6ae4131117e904513f5d21ebec",
+      "screening_fits": 8,
+      "status": "passed",
+      "test_evaluated": false
+    },
+    {
+      "checkpoints_verified": 18,
+      "confirmation_fits": 10,
+      "csv_precision_tolerance": {
+        "absolute": 2e-09,
+        "relative": 2e-07
+      },
+      "group": "spectral_patch_moe",
+      "inference_replayed": false,
+      "protocol_sha256": "c4597e0bcd4348f9999fcc233af39443fc708e6ae4131117e904513f5d21ebec",
+      "screening_fits": 8,
+      "status": "passed",
+      "test_evaluated": false
+    },
+    {
+      "checkpoints_verified": 18,
+      "confirmation_fits": 10,
+      "csv_precision_tolerance": {
+        "absolute": 2e-09,
+        "relative": 2e-07
+      },
+      "group": "spectral_regime_moe",
+      "inference_replayed": false,
+      "protocol_sha256": "c4597e0bcd4348f9999fcc233af39443fc708e6ae4131117e904513f5d21ebec",
+      "screening_fits": 8,
+      "status": "passed",
+      "test_evaluated": false
+    }
+  ],
+  "inference_replayed": false,
+  "protocol_sha256": "c4597e0bcd4348f9999fcc233af39443fc708e6ae4131117e904513f5d21ebec",
+  "publication_runtime": {
+    "packages": {
+      "numpy": "1.26.4",
+      "optuna": "4.9.0",
+      "pandas": "2.3.3",
+      "pyqlib": "0.9.7",
+      "scipy": "1.17.1",
+      "torch": "2.15.0+cpu"
+    },
+    "python": "3.12.16"
+  },
+  "publisher_sha256": "365872e8d8c5c24761f80ec5efdf572a4523de7d08611e3c2c8fb302995b05ff",
+  "status": "passed",
+  "test_evaluated": false
+}

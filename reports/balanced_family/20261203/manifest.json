@@ -1,0 +1,66 @@
+{
+  "RESULTS.md": {
+    "bytes": 6061,
+    "sha256": "5a72a185cd2999ea611158de5a074b767bdce7708e84b134866ea882df41d15d"
+  },
+  "archive_index.json": {
+    "bytes": 309264,
+    "sha256": "cdff6079e89b898c8b1aabc2e1a3315ee7b4b7edb07653977d4f1d9f7b52af7d"
+  },
+  "archives/multiscale_residual_mixer.tar.xz": {
+    "bytes": 1631136,
+    "sha256": "dad0e8e4a2579d78fd4a7d7d931f6d6495e9936d0384ee9614edf42a12ea2840"
+  },
+  "archives/progressive_patch_mixer.tar.xz": {
+    "bytes": 2558412,
+    "sha256": "9be00b0313dc6b365843e50e91d75799aef2b97ce76da278990042b98f7c9010"
+  },
+  "archives/reference_initial_mixer.tar.xz": {
+    "bytes": 1157592,
+    "sha256": "5bb5ba77b2ff262b1ab0f3390879891dbb9cd5dfc60404bafb38b3e9adb36dd0"
+  },
+  "archives/reference_spectral_patch_trial3.tar.xz": {
+    "bytes": 1208788,
+    "sha256": "84a255ac6e95baa5800270cabea42ce540a517806426c847cd5fd22da21b250e"
+  },
+  "archives/reference_stage2_moe.tar.xz": {
+    "bytes": 1190272,
+    "sha256": "35cccb44ed9e0a54c166965996665f4b5c1a3220699dc8dcb767e6cb6222fb38"
+  },
+  "archives/regime_linear_moe.tar.xz": {
+    "bytes": 1158068,
+    "sha256": "e3da37fb9f023e3ae9f00347dc5b15cb89e9db1052c7e125728c278f005a3d57"
+  },
+  "archives/spectral_patch_moe.tar.xz": {
+    "bytes": 3175940,
+    "sha256": "1989ab13ade6efa75bc5236f6d6f39829b039ffa179e68eaa98809974dbfc890"
+  },
+  "archives/spectral_regime_moe.tar.xz": {
+    "bytes": 1814556,
+    "sha256": "015605b754746967ec4690b5efb42e12dfe7e3af880c4529cc7d30ec3a9c0418"
+  },
+  "confirmation.csv": {
+    "bytes": 12132,
+    "sha256": "5cd3be85349de5c256777ddc8fba037285f3a6ac0fd8c225d81ccc2333d5e75a"
+  },
+  "protocol.json": {
+    "bytes": 35570,
+    "sha256": "72d34e30898875dfa88ece57cda41f77060df9fa2358fb83613c291d8943fc51"
+  },
+  "publication_audit.json": {
+    "bytes": 4236,
+    "sha256": "d54a8bb060bbc3cc6a02a1147ff698df6b7821b7cd0e0e18ff56f7b86b78c9bf"
+  },
+  "result.json": {
+    "bytes": 8710,
+    "sha256": "94e7c4d7ae7418b3a0f96bc399d87f5092ca6e5a8ed031cbceca7bdb40ba4b1a"
+  },
+  "screening.csv": {
+    "bytes": 5445,
+    "sha256": "473070bdc8afdb4a83bae5ace565d2d45c5f81a94f5f3c8fc08d5f3b2f5f2678"
+  },
+  "summary_manifest.json": {
+    "bytes": 352,
+    "sha256": "e16b197506e7f6412d75ff8cd488de5ed5791cd8aca3b4161ccaf98b08e871bd"
+  }
+}

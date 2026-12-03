@@ -21,6 +21,14 @@ ROOT = Path(__file__).resolve().parents[1]
 PART4 = Path("reports/part4/full_20261130")
 TRAINING_AUDIT = Path("reports/part4/training_receipt_audit.json")
 CROSS_STUDY = Path("reports/hyperparameter_search/stage2_comparison_audit.json")
+BALANCED_STUDY = Path("reports/balanced_family/20261203")
+BALANCED_FAMILIES = (
+    "multiscale_residual_mixer", "regime_linear_moe", "spectral_regime_moe",
+    "progressive_patch_mixer", "spectral_patch_moe",
+)
+BALANCED_REFERENCES = (
+    "reference_initial_mixer", "reference_stage2_moe", "reference_spectral_patch_trial3",
+)
 HPO_STUDIES = (
     ("H3", "2026 technique search", Path("reports/hyperparameter_search/research2026_20261201")),
     ("H2", "Stage 2: 48-trial search", Path("reports/hyperparameter_search/stage2_20261130")),
@@ -137,6 +145,237 @@ def load_study(base: Path, part4=False):
         raise ValueError(f"Selected model is not validation leader: {base}")
     return {"base": base.as_posix(), "result": result, "protocol": protocol,
             "manifest": manifest, "fits": fits}
+
+
+def load_balanced_study():
+    """Include B1 only from a complete, audited publication with reproducible means."""
+    base = ROOT / BALANCED_STUDY
+    if not (base / "result.json").exists():
+        return None
+    manifest = read_json(BALANCED_STUDY / "manifest.json")
+    required = {"result.json", "protocol.json", "screening.csv", "confirmation.csv",
+                "summary_manifest.json", "archive_index.json", "publication_audit.json"}
+    actual_files = {p.relative_to(base).as_posix() for p in base.rglob("*")
+                    if p.is_file() and p != base / "manifest.json"}
+    if not required.issubset(manifest) or set(manifest) != actual_files:
+        raise ValueError("B1 publication file coverage is incomplete")
+    for name, receipt in manifest.items():
+        path = (base / name).resolve()
+        if not path.is_relative_to(base.resolve()):
+            raise ValueError("B1 publication path escapes its study")
+        if path.stat().st_size != receipt["bytes"] or digest(path) != receipt["sha256"]:
+            raise ValueError(f"B1 publication hash or size differs: {name}")
+    result = read_json(BALANCED_STUDY / "result.json")
+    protocol = read_json(BALANCED_STUDY / "protocol.json")
+    audit = read_json(BALANCED_STUDY / "publication_audit.json")
+    archive_index = read_json(BALANCED_STUDY / "archive_index.json")
+    groups = set(BALANCED_FAMILIES + BALANCED_REFERENCES)
+    fit_counts = {"screening": 40, "confirmation": 80, "total": 120}
+    identity = protocol["identity_sha256"]
+    design = {key: value for key, value in protocol.items() if key != "identity_sha256"}
+    computed_identity = hashlib.sha256(
+        json.dumps(design, sort_keys=True, separators=(",", ":")).encode()
+    ).hexdigest()
+    if computed_identity != identity:
+        raise ValueError("B1 protocol identity does not reproduce")
+    if (result["status"] != "complete_independently_verified_validation_only"
+            or audit["status"] != "passed" or result["test_evaluated"] is not False
+            or protocol["test_evaluated"] is not False or audit["test_evaluated"] is not False
+            or any(item["fit_counts"] != fit_counts for item in (result, audit, archive_index))
+            or any(item["protocol_sha256"] != identity for item in (result, audit, archive_index))):
+        raise ValueError("B1 completion, scope or protocol audit differs")
+    checks = ("all_group_manifests_verified", "all_numerical_checkpoints_verified",
+              "all_validation_metrics_recomputed", "common_validation_rosters_verified",
+              "archive_contents_read_back")
+    if not all(audit[key] is True for key in checks):
+        raise ValueError("B1 publication verification is incomplete")
+    if (set(archive_index["groups"]) != groups
+            or set(result["group_manifests"]) != groups
+            or {row["group"] for row in result["audits"]} != groups
+            or len(result["audits"]) != 8 or audit["group_audits"] != result["audits"]):
+        raise ValueError("B1 group coverage differs")
+    for row in result["audits"]:
+        screened = 8 if row["group"] in BALANCED_FAMILIES else 0
+        if (row["status"] != "passed" or row["protocol_sha256"] != identity
+                or row["screening_fits"] != screened or row["confirmation_fits"] != 10
+                or row["checkpoints_verified"] != screened + 10
+                or row["test_evaluated"] is not False):
+            raise ValueError("B1 group audit differs from the registered fit budget")
+        archive = archive_index["groups"][row["group"]]
+        if (manifest[archive["archive"]] != {"bytes": archive["bytes"], "sha256": archive["sha256"]}
+                or archive["group_manifest_sha256"] != result["group_manifests"][row["group"]]):
+            raise ValueError("B1 archive index differs from its retained group")
+    config = protocol["config"]
+    if (config["release"] != "2026-11-26" or config["screen_epochs"] != 6
+            or config["confirmation_epochs"] != 12 or config["screen_seed"] != 42
+            or config["confirmation_seeds"] != [7, 42, 101, 913, 2026]
+            or config["validation_folds"] != 2):
+        raise ValueError("B1 registered data or confirmation budget differs")
+    folds = {fold["id"] for fold in protocol["folds"]}
+    tables = {}
+    for phase, count in (("screening", 40), ("confirmation", 80)):
+        with (base / f"{phase}.csv").open(encoding="utf-8", newline="") as handle:
+            rows = list(csv.DictReader(handle))
+        identities = {(row["candidate"], row["fold"], int(row["seed"])) for row in rows}
+        if len(rows) != count or len(identities) != count:
+            raise ValueError(f"B1 {phase} fit count or identities differ")
+        for row in rows:
+            if row["candidate"] != f"{row['group']}/{row['recipe']}":
+                raise ValueError("B1 fit candidate differs from its group/recipe")
+            if not all(math.isfinite(float(row[key])) for key in ("rank_ic", "rmse")):
+                raise ValueError("B1 nonfinite validation score")
+        tables[phase] = rows
+
+    def summarize(rows, candidate):
+        fits = [row for row in rows if row["candidate"] == candidate]
+        params = {int(row["parameter_count"]) for row in fits}
+        if len(params) != 1:
+            raise ValueError("B1 parameter counts differ within a candidate")
+        return {"candidate": candidate,
+                "mean_validation_rank_ic": statistics.mean(float(row["rank_ic"]) for row in fits),
+                "std_across_fold_seeds": statistics.pstdev(float(row["rank_ic"]) for row in fits),
+                "mean_validation_rmse": statistics.mean(float(row["rmse"]) for row in fits),
+                "parameter_count": params.pop(), "fits": len(fits)}
+
+    def order(row):
+        return (-row["mean_validation_rank_ic"], row["parameter_count"], row["candidate"])
+
+    selected = {}
+    for group in BALANCED_FAMILIES + BALANCED_REFERENCES:
+        resolved = protocol["resolved_candidates"][group]
+        if group in BALANCED_FAMILIES:
+            screen = [row for row in tables["screening"] if row["group"] == group]
+            expected = {(f"{group}/{recipe}", fold, 42) for recipe in resolved for fold in folds}
+            if {(row["candidate"], row["fold"], int(row["seed"])) for row in screen} != expected:
+                raise ValueError("B1 common-grid screening roster differs")
+            selected[group] = min((summarize(screen, f"{group}/{recipe}") for recipe in resolved),
+                                  key=order)["candidate"]
+        else:
+            if set(resolved) != {group}:
+                raise ValueError("B1 protected recipe identity differs")
+            selected[group] = f"{group}/{group}"
+    expected = {(candidate, fold, seed) for candidate in selected.values() for fold in folds
+                for seed in config["confirmation_seeds"]}
+    if {(row["candidate"], row["fold"], int(row["seed"]))
+            for row in tables["confirmation"]} != expected:
+        raise ValueError("B1 confirmation shortlist or seed/fold roster differs")
+    computed = sorted((summarize(tables["confirmation"], candidate)
+                       for candidate in selected.values()), key=order)
+    if len(result["confirmation"]) != len(computed):
+        raise ValueError("B1 confirmation ranking length differs")
+    for claimed, actual in zip(result["confirmation"], computed, strict=True):
+        for key in ("candidate", "parameter_count", "fits"):
+            if claimed[key] != actual[key]:
+                raise ValueError("B1 confirmation ranking identities differ")
+        for key in ("mean_validation_rank_ic", "std_across_fold_seeds", "mean_validation_rmse"):
+            close(actual[key], claimed[key], f"B1 {key}")
+    matched = [row for row in result["confirmation"]
+               if row["candidate"].split("/")[0] in BALANCED_FAMILIES]
+    if (result["matched_family_confirmation"] != matched
+            or result["selected"] != computed[0]["candidate"]
+            or result["matched_family_selected"] != matched[0]["candidate"]):
+        raise ValueError("B1 common-grid or overall selection does not reproduce")
+    return {"key": "B1", "base": BALANCED_STUDY.as_posix(), "result": result,
+            "protocol": protocol, "manifest": manifest, "fits": tables["confirmation"],
+            "screening": tables["screening"]}
+
+
+def balanced_model_name(candidate):
+    group = candidate.split("/")[0]
+    return {
+        "multiscale_residual_mixer": "MIRA Mixer (ours)",
+        "regime_linear_moe": "MIRA Regime Linear MoE (ours)",
+        "spectral_regime_moe": "Spectral Regime MoE ([M²FMoE-inspired](https://arxiv.org/abs/2601.08631))",
+        "progressive_patch_mixer": "Progressive Patch Mixer ([SEMixer-inspired](https://arxiv.org/abs/2602.16220))",
+        "spectral_patch_moe": "Spectral Patch MoE (M²FMoE + SEMixer-inspired)",
+        "reference_initial_mixer": "MIRA Mixer (protected H1 recipe)",
+        "reference_stage2_moe": "MIRA Regime Linear MoE (protected H2 recipe)",
+        "reference_spectral_patch_trial3": "Spectral Patch MoE (protected H3 #3 recipe)",
+    }[group]
+
+
+def balanced_records(study):
+    if study is None:
+        return []
+    records = []
+    for row in study["result"]["confirmation"]:
+        candidate = row["candidate"]
+        group, recipe = candidate.split("/")
+        records.append({
+            "experiment": "B1", "candidate": candidate, "group": group, "recipe": recipe,
+            "comparison_group": "common_grid" if group in BALANCED_FAMILIES else "protected_reference",
+            "model": balanced_model_name(candidate),
+            "architecture": study["protocol"]["resolved_candidates"][group][recipe]["architecture"],
+            "parameters": row["parameter_count"], "fits": row["fits"],
+            "validation_rank_ic": row["mean_validation_rank_ic"],
+            "validation_rank_ic_sd": row["std_across_fold_seeds"],
+            "validation_rmse": row["mean_validation_rmse"],
+            "selected": candidate == study["result"]["selected"],
+            "matched_family_selected": candidate == study["result"]["matched_family_selected"],
+            "test": None, "source": f"{study['base']}/result.json",
+        })
+    return records
+
+
+def balanced_fold_means(study, candidate):
+    return {fold["id"]: statistics.mean(float(row["rank_ic"]) for row in study["fits"]
+                                        if row["candidate"] == candidate and row["fold"] == fold["id"])
+            for fold in study["protocol"]["folds"]}
+
+
+def balanced_comparison(study, prefix=""):
+    result = study["result"]
+    matched = result["matched_family_confirmation"][0]
+    runner_up = result["matched_family_confirmation"][1]
+    protected = next(row for row in result["confirmation"]
+                     if row["candidate"].split("/")[0] in BALANCED_REFERENCES)
+    difference = matched["mean_validation_rank_ic"] - protected["mean_validation_rank_ic"]
+    margin = matched["mean_validation_rank_ic"] - runner_up["mean_validation_rank_ic"]
+    winner_folds = balanced_fold_means(study, matched["candidate"])
+    runner_up_folds = balanced_fold_means(study, runner_up["candidate"])
+    fold_differences = [winner_folds[fold] - runner_up_folds[fold] for fold in winner_folds]
+    fold_note = ("Their mean ordering reversed between folds. "
+                 if min(fold_differences) < 0 < max(fold_differences) else "")
+    return (
+        "**B1 balanced family comparison (1d; validation only):** "
+        f"The common-grid winner was {balanced_model_name(matched['candidate'])} "
+        f"at {matched['mean_validation_rank_ic']:.6f} Rank IC, "
+        f"{margin:+.6f} above {balanced_model_name(runner_up['candidate'])}. "
+        f"{fold_note}The best protected recipe was "
+        f"{balanced_model_name(protected['candidate'])} at {protected['mean_validation_rank_ic']:.6f}; "
+        f"the difference (common-grid minus protected) was {difference:+.6f}. "
+        "All 120 fits were verified. Equal new search budgets apply to the five common-grid families; "
+        "protected recipes retain their earlier search history. These reused validation folds are "
+        "not fresh market evidence. No B1 test or portfolio result was evaluated. "
+        f"[Design and scope]({prefix}docs/balanced-family-validation.md) · "
+        f"[All recipes and retained evidence]({prefix}{study['base']}/RESULTS.md)."
+    )
+
+
+def balanced_details(study):
+    rows = []
+    for row in balanced_records(study):
+        group = "Common grid" if row["comparison_group"] == "common_grid" else "Protected reference"
+        folds = balanced_fold_means(study, row["candidate"])
+        rows.append((group, row["model"], row["recipe"], f"{row['parameters']:,}",
+                     f"{row['validation_rank_ic']:.6f} ± {row['validation_rank_ic_sd']:.6f}",
+                     *(number(value) for value in folds.values()),
+                     number(row["validation_rmse"]), row["fits"]))
+    return "\n\n".join([
+        "## B1 — balanced family validation",
+        balanced_comparison(study, "../"),
+        markdown_table(["Comparison", "Model / origin", "Selected recipe", "Parameters",
+                        "Validation Rank IC, mean ± SD", "Fold 0 Rank IC", "Fold 1 Rank IC",
+                        "Validation RMSE", "Fits"], rows, range(3, 9)),
+        "Each confirmed candidate completed two folds × five seeds × twelve epochs. "
+        "The common grid screened four recipes per family on both folds at six epochs with seed 42. "
+        "Parameter counts and computation differ between architectures. Fold/seed SD describes "
+        "dispersion on shared dates, not a confidence interval. Family selection compares complete "
+        "recipes; only the selected recipe per family received five-seed confirmation, so these "
+        "results do not isolate a general optimizer or loss advantage. The protected H3 trial-3 recipe "
+        "is newly confirmed in B1; its earlier H3 row retains its screen-only identity. "
+        "Checkpoint hashes and numerical scores were verified; prediction inference was not replayed.",
+    ])
 
 
 def sources(study, prefix="../"):
@@ -396,7 +635,7 @@ def backtest_section(backtests, prefix="../", level="##"):
     portfolio = value["portfolio"]
     leader = max(latest["result"]["candidates"], key=lambda candidate:
                  latest["result"]["candidates"][candidate]["portfolio"]["net_cumulative_return"])
-    outcome = (f"The latest selected forecast has **{100 * portfolio['net_cumulative_return']:+.3f}% "
+    outcome = (f"The {latest['key']} validation-selected forecast has **{100 * portfolio['net_cumulative_return']:+.3f}% "
                f"net return** over {portfolio['portfolio_days']} portfolio days and "
                f"**{100 * portfolio['net_minus_benchmark_total_return']:+.3f} percentage points** "
                "relative to CSI300. ")
@@ -684,7 +923,7 @@ def render_part4_details(study, audit):
     return "\n\n".join(parts)
 
 
-def render_overview(part4, hpos, audit, comparison, backtests=()):
+def render_overview(part4, hpos, audit, comparison, backtests=(), balanced=None):
     paragraphs = [
         "# MIRA — verified research results",
         "**Multiscale Investment Research Architecture**",
@@ -705,6 +944,8 @@ def render_overview(part4, hpos, audit, comparison, backtests=()):
         "## Unified one-day results", unified_table(part4, hpos), unified_notes(),
     ]
     paragraphs += [hpo_details(study) for study in hpos]
+    if balanced is not None:
+        paragraphs.append(balanced_details(balanced))
     if comparison:
         paragraphs.append(cross_study_text(comparison))
     paragraphs += backtest_section(backtests)
@@ -738,7 +979,7 @@ def render_overview(part4, hpos, audit, comparison, backtests=()):
     return "\n\n".join(paragraphs) + "\n"
 
 
-def render_readme_results(part4, hpos, comparison, backtests=()):
+def render_readme_results(part4, hpos, comparison, backtests=(), balanced=None):
     """Compact landing-page scorecard; detailed reports preserve all experiments."""
     studies = {study["key"]: study for study in hpos}
     h3, h2, h1 = (studies[key]["result"] for key in ("H3", "H2", "H1"))
@@ -780,6 +1021,13 @@ def render_readme_results(part4, hpos, comparison, backtests=()):
             origin = "[M²FMoE + SEMixer-inspired](docs/model-provenance.md#2026-research-hybrids)"
         add("H3 · 1d", f"{name} #{best['number']} ({origin})", best["attributes"]["parameter_count"],
             best["value"], None, None, None, None)
+    b1_records = balanced_records(balanced)
+    for comparison_group, label in (("common_grid", "B1 grid · 1d"),
+                                     ("protected_reference", "B1 protected · 1d")):
+        for record in b1_records:
+            if record["comparison_group"] == comparison_group:
+                add(label, record["model"], record["parameters"], None,
+                    record["validation_rank_ic"], None, None, None)
     one = matched["one_day"]
     ridge = next(x for x in one["validation"]["ridge"]
                  if x["alpha"] == one["validation"]["ridge_selected_alpha"])
@@ -816,6 +1064,10 @@ def render_readme_results(part4, hpos, comparison, backtests=()):
     portfolio = next(run["result"] for run in backtests if run["key"] == "H3")
     pp = portfolio["candidates"][portfolio["selected"]]["portfolio"]
     mo = portfolio["candidates"]["reference_stage2_moe"]["portfolio"]
+    spectral_scope = (
+        "The spectral families were unconfirmed within H3; B1 reports their subsequent confirmation. "
+        if balanced is not None else "The spectral families await confirmation. "
+    )
     paragraphs = [
         "## Current verified results",
         "<!-- Generated by scripts/render_results_overview.py. -->",
@@ -829,9 +1081,10 @@ def render_readme_results(part4, hpos, comparison, backtests=()):
         f"patch finalists; the MIRA MoE reference scored {h3_valid['reference_stage2_moe']:.6f}. "
         f"Mixer's lead over the best confirmed patch variant was "
         f"{h3_valid['reference_initial_mixer'] - h3_valid['trial-0015']:+.6f}. "
-        "These are descriptive averages for local adaptations. The spectral families await "
-        "confirmation; this experiment does not establish superiority to the original papers' models.",
+        "These are descriptive averages for local adaptations. " + spectral_scope
+        + "This experiment does not establish superiority to the original papers' models.",
         "H3 ran 24 trials (11 complete, 13 pruned): Spectral Regime MoE 1/3 completed, Progressive Patch Mixer 4/9, Spectral Patch MoE 5/11, Transformer 1/1. Only patch trials 15 and 16 advanced to two-fold, five-seed confirmation. [All 24 trials, paper sources and exact recipes](docs/2026-hybrid-results.md).",
+        *([balanced_comparison(balanced)] if balanced is not None else []),
         "**Our models vs StockMamba-inspired models (5d):** Across the 42 recovered and audited fits, "
         f"MIRA-R won validation ({mira_r['validation_rank_ic']:.6f} versus "
         f"{stock_rank['validation_rank_ic']:.6f} for StockMamba-inspired rank), but its historical "
@@ -843,7 +1096,7 @@ def render_readme_results(part4, hpos, comparison, backtests=()):
         "· [Panel audit](docs/panel-five-day-recovered.md) "
         "· [R-search and all 12 challengers](docs/mira-r-validation-search.md).",
         f"**Native Qlib backtest (one-day, 41 portfolio days):** H3 selected Mixer net return {pp['net_cumulative_return'] * 100:.3f}%; H2 MoE recipe {mo['net_cumulative_return'] * 100:.3f}%; CSI300 {pp['benchmark_cumulative_return'] * 100:.3f}%. Both models lost money. [Mixer report](reports/backtests/research2026_20261201/reference_initial_mixer/qlib/report.html) · [MoE report](reports/backtests/research2026_20261201/reference_stage2_moe/qlib/report.html) · [Costs and execution](docs/hpo-qlib-backtest.md).",
-        "**More evidence:** [All verified metrics and uncertainty](docs/results-overview.md) · [90-fit Part 4 ablations and 1/5/10-day heads](docs/part4-full-results.md) · [Matched controls and paired intervals](docs/matched-controls-verified.md) · [Historical benchmarks](docs/research-history.md) · [Recovery and longer-history evidence gap](docs/research-recovery-status.md). The 240-session HPO is log-only and excluded from verified scores; Inkling market results are not established. Reused historical tests do not establish prospective performance or profitability.",
+        "**More evidence:** [All verified metrics and uncertainty](docs/results-overview.md) · [Balanced family protocol](docs/balanced-family-validation.md) · [90-fit Part 4 ablations and 1/5/10-day heads](docs/part4-full-results.md) · [Matched controls and paired intervals](docs/matched-controls-verified.md) · [Historical benchmarks](docs/research-history.md) · [Recovery and longer-history evidence gap](docs/research-recovery-status.md). The 240-session HPO is log-only and excluded from verified scores; Inkling market results are not established. Reused historical tests do not establish prospective performance or profitability.",
         "<!-- End generated results. -->",
     ]
     return "\n\n".join(paragraphs) + "\n\n"
@@ -964,10 +1217,11 @@ def main():
                      shortlist=read_json(base / "shortlist.json"))
         hpos.append(study)
     backtests = load_backtests(hpos)
+    balanced = load_balanced_study()
     output = ROOT / "docs/assets/results"
     output.mkdir(parents=True, exist_ok=True)
     (ROOT / "docs/results-overview.md").write_text(
-        render_overview(part4, hpos, audit, comparison, backtests), encoding="utf-8")
+        render_overview(part4, hpos, audit, comparison, backtests, balanced), encoding="utf-8")
     figure_names = [f"{stem}.{suffix}" for stem in ("part4-scorecard", "part4-ablation-intervals")
                     for suffix in ("svg", "png")]
     if args.refresh_figures or any(not (output / name).exists() for name in figure_names):
@@ -981,12 +1235,17 @@ def main():
     if comparison:
         provenance[CROSS_STUDY.as_posix()] = digest(ROOT / CROSS_STUDY)
     records = unified_records(part4, hpos)
+    records.extend(balanced_records(balanced))
     for record in records:
         provenance[record["source"]] = digest(ROOT / record["source"])
     for backtest in backtests:
         for name in ("result.json", "protocol.json", "manifest.json"):
             path = Path(backtest["base"]) / name
             provenance[path.as_posix()] = digest(ROOT / path)
+    if balanced is not None:
+        provenance[f"{balanced['base']}/manifest.json"] = digest(ROOT / BALANCED_STUDY / "manifest.json")
+        for name, receipt in balanced["manifest"].items():
+            provenance[f"{balanced['base']}/{name}"] = receipt["sha256"]
     data = {"schema_version": 2, "kind": "mira.results_overview.v2",
             "rmse_gain_definition": "100 * (1 - model_rmse / horizon_zero_return_rmse)",
             "source_sha256": provenance,
@@ -995,15 +1254,23 @@ def main():
                           for run in backtests],
             "studies": [{"base": study["base"], "result": study["result"]} for study in [*hpos, part4]],
             "part4_training_audit": audit, "hpo_cross_study_comparison": comparison}
+    if balanced is not None:
+        data["balanced_family_validation"] = {
+            "experiment": "B1", "base": balanced["base"], "result": balanced["result"],
+            "protocol_sha256": balanced["protocol"]["identity_sha256"],
+        }
+        data["studies"].append({"base": balanced["base"], "result": balanced["result"]})
     (output / "overview-data.json").write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     if not args.no_readme:
         path = ROOT / "README.md"
         readme = path.read_text(encoding="utf-8")
         start, end = readme.index("## Current verified results"), readme.index("## Documentation")
-        path.write_text(readme[:start] + render_readme_results(part4, hpos, comparison, backtests) + readme[end:], encoding="utf-8")
+        path.write_text(readme[:start] + render_readme_results(part4, hpos, comparison, backtests, balanced) + readme[end:], encoding="utf-8")
     print(f"Rendered {len(hpos)} HPO studies, all {len(part4['result']['test'])} Part 4 variants "
           f"and {len(backtests)} native Qlib backtest studies.")
     print("Checked frozen manifests, locked selection, validation aggregates and parameter counts.")
+    if balanced is not None:
+        print("Included B1: 40 screening fits, 80 confirmation fits, 8 validation-only result rows.")
 
 
 if __name__ == "__main__":

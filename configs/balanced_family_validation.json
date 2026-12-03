@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "name": "mira_balanced_family_validation_20261203_v1",
+  "release": "2026-11-26",
+  "test_end": "2026-11-23",
+  "train_sessions": 120,
+  "valid_sessions": 20,
+  "test_sessions": 40,
+  "validation_folds": 2,
+  "warmup_sessions": 64,
+  "screen_epochs": 6,
+  "confirmation_epochs": 12,
+  "screen_seed": 42,
+  "confirmation_seeds": [
+    7,
+    42,
+    101,
+    913,
+    2026
+  ],
+  "num_threads": 2,
+  "device": "cpu",
+  "parameter_ceiling": 100000,
+  "shared_candidate": {
+    "d_feat": 157,
+    "d_model": 32,
+    "nhead": 2,
+    "num_layers": 1,
+    "dropout": 0.0,
+    "sequence_length": 32,
+    "lr": 0.001,
+    "weight_decay": 1e-05,
+    "decay_mode": "selective",
+    "batch_size": 256,
+    "huber_delta": 0.75,
+    "ic_weight": 0.1,
+    "grad_clip": 1.0,
+    "schedule": "constant",
+    "warmup_fraction": 0.0,
+    "min_lr_ratio": 0.05,
+    "beta1": 0.9,
+    "beta2": 0.98,
+    "momentum": 0.95,
+    "aux_loss_weight": 0.01,
+    "muon_lr": 0.005,
+    "muon_adjust_lr_fn": null
+  },
+  "families": {
+    "multiscale_residual_mixer": {
+      "architecture_kwargs": {}
+    },
+    "regime_linear_moe": {
+      "architecture_kwargs": {}
+    },
+    "spectral_regime_moe": {
+      "architecture_kwargs": {
+        "window_size": 32,
+        "num_experts": 3,
+        "routing_temperature": 1.0,
+        "expert_loss_weight": 0.0,
+        "residual_gain_init": 0.5
+      }
+    },
+    "progressive_patch_mixer": {
+      "architecture_kwargs": {
+        "window_size": 32,
+        "patch_len": 4,
+        "interaction_dropout": 0.5,
+        "residual_gain_init": 0.5
+      }
+    },
+    "spectral_patch_moe": {
+      "architecture_kwargs": {
+        "window_size": 32,
+        "patch_len": 4,
+        "interaction_dropout": 0.5,
+        "num_experts": 3,
+        "routing_temperature": 1.0,
+        "expert_loss_weight": 0.0,
+        "residual_gain_init": 0.5
+      }
+    }
+  },
+  "recipes": {
+    "adamw_mse": {
+      "optimizer": "adamw",
+      "loss": "mse"
+    },
+    "adamw_huber": {
+      "optimizer": "adamw",
+      "loss": "huber"
+    },
+    "muon_mse": {
+      "optimizer": "muon",
+      "loss": "mse"
+    },
+    "muon_huber": {
+      "optimizer": "muon",
+      "loss": "huber"
+    }
+  },
+  "references": {
+    "reference_stage2_moe": {
+      "architecture": "regime_linear_moe",
+      "d_feat": 157,
+      "d_model": 64,
+      "nhead": 2,
+      "num_layers": 3,
+      "dropout": 0,
+      "architecture_kwargs": {},
+      "sequence_length": 32,
+      "optimizer": "adamw",
+      "lr": 0.001313654821362057,
+      "weight_decay": 1.1091252872281416e-05,
+      "decay_mode": "selective",
+      "batch_size": 256,
+      "loss": "huber",
+      "huber_delta": 0.7575304824125262,
+      "ic_weight": 0.1,
+      "grad_clip": 0.5,
+      "schedule": "cosine",
+      "warmup_fraction": 0.1,
+      "min_lr_ratio": 0.024108446718138114,
+      "beta1": 0.95,
+      "beta2": 0.95,
+      "momentum": 0.9,
+      "aux_loss_weight": 0.01,
+      "muon_lr": 0.02,
+      "muon_adjust_lr_fn": null
+    },
+    "reference_initial_mixer": {
+      "architecture": "multiscale_residual_mixer",
+      "d_feat": 157,
+      "d_model": 32,
+      "nhead": 2,
+      "num_layers": 1,
+      "dropout": 0.0,
+      "architecture_kwargs": {},
+      "sequence_length": 32,
+      "optimizer": "muon",
+      "lr": 0.000589898886829059,
+      "weight_decay": 0.0,
+      "decay_mode": "selective",
+      "batch_size": 256,
+      "loss": "huber",
+      "huber_delta": 0.25201303004629527,
+      "ic_weight": 0.1,
+      "grad_clip": 2.0,
+      "schedule": "constant",
+      "warmup_fraction": 0.0,
+      "min_lr_ratio": 0.05,
+      "beta1": 0.9,
+      "beta2": 0.98,
+      "momentum": 0.95,
+      "aux_loss_weight": 0.01,
+      "muon_lr": 0.0010372401839298237,
+      "muon_adjust_lr_fn": null
+    },
+    "reference_spectral_patch_trial3": {
+      "architecture": "spectral_patch_moe",
+      "d_feat": 157,
+      "d_model": 16,
+      "nhead": 2,
+      "num_layers": 1,
+      "dropout": 0.1,
+      "architecture_kwargs": {
+        "window_size": 32,
+        "residual_gain_init": 0.88,
+        "patch_len": 4,
+        "interaction_dropout": 0.5,
+        "num_experts": 3,
+        "routing_temperature": 2.0,
+        "expert_loss_weight": 0.1
+      },
+      "sequence_length": 32,
+      "optimizer": "adamw",
+      "lr": 0.0005559524617321014,
+      "weight_decay": 0.00031124814396392604,
+      "decay_mode": "selective",
+      "batch_size": 256,
+      "loss": "mse",
+      "huber_delta": 1.0,
+      "ic_weight": 0.1,
+      "grad_clip": 0.5,
+      "schedule": "constant",
+      "warmup_fraction": 0.0,
+      "min_lr_ratio": 0.05,
+      "beta1": 0.95,
+      "beta2": 0.95,
+      "momentum": 0.9,
+      "aux_loss_weight": 0.01,
+      "muon_lr": 0.02,
+      "muon_adjust_lr_fn": null
+    }
+  },
+  "reference_provenance": {
+    "reference_initial_mixer": "Frozen H1 recipe, retrained as H3 reference; no new tuning.",
+    "reference_stage2_moe": "Frozen H2 selected recipe, retrained as H3 reference; no new tuning.",
+    "reference_spectral_patch_trial3": "Exact completed H3 trial 3 recipe; historical single-seed screen Rank IC 0.09504073870449142; first multi-seed confirmation in this study."
+  },
+  "expected_fits": {
+    "screening": 40,
+    "confirmation": 80,
+    "total": 120
+  },
+  "scope": "Validation-only development on previously inspected historical folds; no historical test evaluation or prospective claim."
+}

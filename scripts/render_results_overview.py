@@ -762,19 +762,23 @@ def render_readme_results(part4, hpos, comparison, backtests=()):
         add(study, name, rank["parameter_count"], screen, rank["mean_validation_rank_ic"],
             metrics.get("ic"), metrics.get("rank_ic"), metrics.get("rmse"))
 
-    hpo_row("H2/H3 · 1d", h2, h2["selected"], "Regime Linear MoE (H2 selected)")
-    hpo_row("H3 · 1d", h3, h3["selected"], "Mixer (H3 selected)")
-    hpo_row("H1 · 1d", h1, h1["selected"], "Mixer (H1 selected)")
+    hpo_row("H2/H3 · 1d", h2, h2["selected"], "MIRA Regime Linear MoE (ours; H2 selected)")
+    hpo_row("H3 · 1d", h3, h3["selected"], "MIRA Mixer (ours; H3 selected)")
+    hpo_row("H1 · 1d", h1, h1["selected"], "MIRA Mixer (ours; H1 selected)")
     hpo_row("H2/H3 · 1d", h3, "incumbent", "Transformer control")
     for n in (15, 16):
         trial = next(t for t in trials if t["number"] == n)
-        hpo_row("H3 · 1d", h3, f"trial-{n:04d}", f"Progressive Patch Mixer #{n}", trial["value"])
+        name = f"Progressive Patch Mixer #{n} ([SEMixer-inspired](https://arxiv.org/abs/2602.16220))"
+        hpo_row("H3 · 1d", h3, f"trial-{n:04d}", name, trial["value"])
     for architecture, name in (("spectral_regime_moe", "Spectral Regime MoE"),
                                ("spectral_patch_moe", "Spectral Patch MoE")):
         best = max((t for t in trials if t["state"] == "COMPLETE"
                     and t["attributes"]["config"]["architecture"] == architecture),
                    key=lambda t: (t["value"], -t["number"]))
-        add("H3 · 1d", f"{name} #{best['number']}", best["attributes"]["parameter_count"],
+        origin = "[M²FMoE-inspired](https://arxiv.org/abs/2601.08631)"
+        if architecture == "spectral_patch_moe":
+            origin = "[M²FMoE + SEMixer-inspired](docs/model-provenance.md#2026-research-hybrids)"
+        add("H3 · 1d", f"{name} #{best['number']} ({origin})", best["attributes"]["parameter_count"],
             best["value"], None, None, None, None)
     one = matched["one_day"]
     ridge = next(x for x in one["validation"]["ridge"]
@@ -784,15 +788,31 @@ def render_readme_results(part4, hpos, comparison, backtests=()):
         metrics = one["test_metrics"][key]
         add("H2 control · 1d", label, 0 if key == "zero_return" else None, None, val,
             metrics.get("ic"), metrics.get("rank_ic"), metrics.get("rmse"))
-    names = {"mira_r":"MIRA-R (selected)","mixer":"Multiscale Residual Mixer","moe":"Regime Linear MoE","static_gate":"Static market gate","linear":"Multiscale linear","stockmamba_inspired_rank":"StockMamba-inspired rank","stockmamba_inspired_mse":"StockMamba-inspired MSE"}
+    stockmamba = "[StockMamba-inspired](https://doi.org/10.3390/math14111859)"
+    names = {
+        "mira_r": "MIRA-R (ours; selected)",
+        "mixer": "MIRA Multiscale Residual Mixer (ours)",
+        "moe": "MIRA Regime Linear MoE (ours)",
+        "static_gate": "Static market gate (local control)",
+        "linear": "Multiscale linear (local control)",
+        "stockmamba_inspired_rank": f"{stockmamba} · rank",
+        "stockmamba_inspired_mse": f"{stockmamba} · MSE",
+    }
     for row in panel["rows"]:
         add("Panel · 5d", names[row["model"]], row["parameters"], None,
             row["validation_rank_ic"], row["ic"], row["rank_ic"], row["rmse"])
     add("Panel · 5d", "Zero return", 0, None, None, None, None, panel["test"]["zero_return_rmse"])
     winner = next(row for row in opt["confirmation"] if row["model"] == opt["selected"])
-    add("R-search · 5d", "MIRA-R (validation-selected)", winner["parameters"], None,
+    add("R-search · 5d", "MIRA-R (ours; validation-selected)", winner["parameters"], None,
         winner["rank_ic"], None, None, None)
-    table = markdown_table(["Study / horizon","Model","Params","Screen Rank IC","Validation Rank IC","Test IC","Test Rank IC","Test RMSE"], rows, range(2, 8))
+    table = markdown_table(["Study / horizon", "Model / origin", "Params", "Screen Rank IC",
+                            "Validation Rank IC", "Test IC", "Test Rank IC", "Test RMSE"],
+                           rows, range(2, 8))
+    h3_valid = {row["candidate"]: row["mean_validation_rank_ic"]
+                for row in h3["validation_ranking"]}
+    panel_models = {row["model"]: row for row in panel["rows"]}
+    mira_r = panel_models["mira_r"]
+    stock_rank = panel_models["stockmamba_inspired_rank"]
     portfolio = next(run["result"] for run in backtests if run["key"] == "H3")
     pp = portfolio["candidates"][portfolio["selected"]]["portfolio"]
     mo = portfolio["candidates"]["reference_stage2_moe"]["portfolio"]
@@ -803,8 +823,25 @@ def render_readme_results(part4, hpos, comparison, backtests=()):
         "<a id=\"unified-one-day-results\"></a>",
         table,
         "**Screen** = single-seed, latest-fold completed H3 trial. **Validation** = mean across registered confirmation fits unless marked H2 control (one final fold). **—** means not evaluated, undefined or not applicable, never zero. H2 and H3 reproduced the same MoE/Transformer metrics on the same dates; these are shown once. H3's new hybrid finalists did not win validation, so their test scores were never evaluated.",
+        "**Our models vs 2026 paper-inspired models (1d):** In H3's two-fold, five-seed confirmation, "
+        f"MIRA Mixer scored {h3_valid['reference_initial_mixer']:.6f} validation Rank IC versus "
+        f"{h3_valid['trial-0015']:.6f} and {h3_valid['trial-0016']:.6f} for the SEMixer-inspired "
+        f"patch finalists; the MIRA MoE reference scored {h3_valid['reference_stage2_moe']:.6f}. "
+        f"Mixer's lead over the best confirmed patch variant was "
+        f"{h3_valid['reference_initial_mixer'] - h3_valid['trial-0015']:+.6f}. "
+        "These are descriptive averages for local adaptations. The spectral families await "
+        "confirmation; this experiment does not establish superiority to the original papers' models.",
         "H3 ran 24 trials (11 complete, 13 pruned): Spectral Regime MoE 1/3 completed, Progressive Patch Mixer 4/9, Spectral Patch MoE 5/11, Transformer 1/1. Only patch trials 15 and 16 advanced to two-fold, five-seed confirmation. [All 24 trials, paper sources and exact recipes](docs/2026-hybrid-results.md).",
-        "**Five-day panel:** 42 fits recovered and audited, not a clean original run. MIRA-R won validation but had negative historical test Rank IC; none of the seven learned arms beat zero-return RMSE. The separate 74-fit R-search retained the original MIRA-R recipe on validation only. [Panel evidence](docs/panel-five-day-recovered.md) · [R-search and all 12 challengers](docs/mira-r-validation-search.md).",
+        "**Our models vs StockMamba-inspired models (5d):** Across the 42 recovered and audited fits, "
+        f"MIRA-R won validation ({mira_r['validation_rank_ic']:.6f} versus "
+        f"{stock_rank['validation_rank_ic']:.6f} for StockMamba-inspired rank), but its historical "
+        f"test Rank IC was lower ({mira_r['rank_ic']:.6f} versus {stock_rank['rank_ic']:.6f}). "
+        f"MIRA Mixer and MoE had test Rank IC of {panel_models['mixer']['rank_ic']:.6f} and "
+        f"{panel_models['moe']['rank_ic']:.6f}; none of the seven learned arms beat zero-return RMSE. "
+        "This was a recovered run. The separate 74-fit R-search retained the original MIRA-R recipe "
+        "on validation only. [Matched panel and external paper scope](docs/stockmamba-panel-benchmark.md) "
+        "· [Panel audit](docs/panel-five-day-recovered.md) "
+        "· [R-search and all 12 challengers](docs/mira-r-validation-search.md).",
         f"**Native Qlib backtest (one-day, 41 portfolio days):** H3 selected Mixer net return {pp['net_cumulative_return'] * 100:.3f}%; H2 MoE recipe {mo['net_cumulative_return'] * 100:.3f}%; CSI300 {pp['benchmark_cumulative_return'] * 100:.3f}%. Both models lost money. [Mixer report](reports/backtests/research2026_20261201/reference_initial_mixer/qlib/report.html) · [MoE report](reports/backtests/research2026_20261201/reference_stage2_moe/qlib/report.html) · [Costs and execution](docs/hpo-qlib-backtest.md).",
         "**More evidence:** [All verified metrics and uncertainty](docs/results-overview.md) · [90-fit Part 4 ablations and 1/5/10-day heads](docs/part4-full-results.md) · [Matched controls and paired intervals](docs/matched-controls-verified.md) · [Historical benchmarks](docs/research-history.md) · [Recovery and longer-history evidence gap](docs/research-recovery-status.md). The 240-session HPO is log-only and excluded from verified scores; Inkling market results are not established. Reused historical tests do not establish prospective performance or profitability.",
         "<!-- End generated results. -->",

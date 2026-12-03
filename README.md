@@ -99,34 +99,36 @@ All results use the frozen 26 November 2026 chenditc snapshot and historical CSI
 
 <a id="unified-one-day-results"></a>
 
-| Study / horizon | Model | Params | Screen Rank IC | Validation Rank IC | Test IC | Test Rank IC | Test RMSE |
+| Study / horizon | Model / origin | Params | Screen Rank IC | Validation Rank IC | Test IC | Test Rank IC | Test RMSE |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| H2/H3 · 1d | Regime Linear MoE (H2 selected) | 10,850 | — | 0.085759 | 0.045572 | 0.056088 | 0.027062 |
-| H3 · 1d | Mixer (H3 selected) | 10,137 | — | 0.096642 | 0.019233 | 0.033131 | 0.027153 |
-| H1 · 1d | Mixer (H1 selected) | 10,137 | — | 0.095866 | 0.030474 | 0.045013 | 0.027116 |
+| H2/H3 · 1d | MIRA Regime Linear MoE (ours; H2 selected) | 10,850 | — | 0.085759 | 0.045572 | 0.056088 | 0.027062 |
+| H3 · 1d | MIRA Mixer (ours; H3 selected) | 10,137 | — | 0.096642 | 0.019233 | 0.033131 | 0.027153 |
+| H1 · 1d | MIRA Mixer (ours; H1 selected) | 10,137 | — | 0.095866 | 0.030474 | 0.045013 | 0.027116 |
 | H2/H3 · 1d | Transformer control | 30,561 | — | 0.058010 | -0.031760 | -0.022207 | 0.027390 |
-| H3 · 1d | Progressive Patch Mixer #15 | 7,961 | 0.110486 | 0.084741 | — | — | — |
-| H3 · 1d | Progressive Patch Mixer #16 | 11,903 | 0.111391 | 0.079361 | — | — | — |
-| H3 · 1d | Spectral Regime MoE #1 | 5,308 | 0.041552 | — | — | — | — |
-| H3 · 1d | Spectral Patch MoE #3 | 10,606 | 0.095041 | — | — | — | — |
+| H3 · 1d | Progressive Patch Mixer #15 ([SEMixer-inspired](https://arxiv.org/abs/2602.16220)) | 7,961 | 0.110486 | 0.084741 | — | — | — |
+| H3 · 1d | Progressive Patch Mixer #16 ([SEMixer-inspired](https://arxiv.org/abs/2602.16220)) | 11,903 | 0.111391 | 0.079361 | — | — | — |
+| H3 · 1d | Spectral Regime MoE #1 ([M²FMoE-inspired](https://arxiv.org/abs/2601.08631)) | 5,308 | 0.041552 | — | — | — | — |
+| H3 · 1d | Spectral Patch MoE #3 ([M²FMoE + SEMixer-inspired](docs/model-provenance.md#2026-research-hybrids)) | 10,606 | 0.095041 | — | — | — | — |
 | H2 control · 1d | LightGBM | — | — | -0.000340 | -0.035779 | -0.044406 | 0.027297 |
 | H2 control · 1d | Ridge | — | — | 0.052894 | -0.014212 | -0.005785 | 0.027538 |
 | H2 control · 1d | Zero return | 0 | — | — | — | — | 0.027160 |
-| Panel · 5d | MIRA-R (selected) | 61,928 | — | 0.093451 | -0.038107 | -0.019212 | 0.060733 |
-| Panel · 5d | Multiscale Residual Mixer | 10,137 | — | 0.091986 | -0.016857 | 0.005627 | 0.059295 |
-| Panel · 5d | Regime Linear MoE | 10,850 | — | 0.091446 | -0.016957 | 0.005488 | 0.059269 |
-| Panel · 5d | Static market gate | 38,526 | — | 0.086074 | -0.134625 | -0.077748 | 0.062330 |
-| Panel · 5d | Multiscale linear | 629 | — | 0.077793 | -0.029278 | -0.004417 | 0.059554 |
-| Panel · 5d | StockMamba-inspired rank | 61,038 | — | 0.060161 | -0.020989 | -0.015774 | 0.058827 |
-| Panel · 5d | StockMamba-inspired MSE | 61,038 | — | 0.038923 | -0.125929 | -0.088704 | 0.059065 |
+| Panel · 5d | MIRA-R (ours; selected) | 61,928 | — | 0.093451 | -0.038107 | -0.019212 | 0.060733 |
+| Panel · 5d | MIRA Multiscale Residual Mixer (ours) | 10,137 | — | 0.091986 | -0.016857 | 0.005627 | 0.059295 |
+| Panel · 5d | MIRA Regime Linear MoE (ours) | 10,850 | — | 0.091446 | -0.016957 | 0.005488 | 0.059269 |
+| Panel · 5d | Static market gate (local control) | 38,526 | — | 0.086074 | -0.134625 | -0.077748 | 0.062330 |
+| Panel · 5d | Multiscale linear (local control) | 629 | — | 0.077793 | -0.029278 | -0.004417 | 0.059554 |
+| Panel · 5d | [StockMamba-inspired](https://doi.org/10.3390/math14111859) · rank | 61,038 | — | 0.060161 | -0.020989 | -0.015774 | 0.058827 |
+| Panel · 5d | [StockMamba-inspired](https://doi.org/10.3390/math14111859) · MSE | 61,038 | — | 0.038923 | -0.125929 | -0.088704 | 0.059065 |
 | Panel · 5d | Zero return | 0 | — | — | — | — | 0.058355 |
-| R-search · 5d | MIRA-R (validation-selected) | 61,928 | — | 0.108933 | — | — | — |
+| R-search · 5d | MIRA-R (ours; validation-selected) | 61,928 | — | 0.108933 | — | — | — |
 
 **Screen** = single-seed, latest-fold completed H3 trial. **Validation** = mean across registered confirmation fits unless marked H2 control (one final fold). **—** means not evaluated, undefined or not applicable, never zero. H2 and H3 reproduced the same MoE/Transformer metrics on the same dates; these are shown once. H3's new hybrid finalists did not win validation, so their test scores were never evaluated.
 
+**Our models vs 2026 paper-inspired models (1d):** In H3's two-fold, five-seed confirmation, MIRA Mixer scored 0.096642 validation Rank IC versus 0.084741 and 0.079361 for the SEMixer-inspired patch finalists; the MIRA MoE reference scored 0.085759. Mixer's lead over the best confirmed patch variant was +0.011902. These are descriptive averages for local adaptations. The spectral families await confirmation; this experiment does not establish superiority to the original papers' models.
+
 H3 ran 24 trials (11 complete, 13 pruned): Spectral Regime MoE 1/3 completed, Progressive Patch Mixer 4/9, Spectral Patch MoE 5/11, Transformer 1/1. Only patch trials 15 and 16 advanced to two-fold, five-seed confirmation. [All 24 trials, paper sources and exact recipes](docs/2026-hybrid-results.md).
 
-**Five-day panel:** 42 fits recovered and audited, not a clean original run. MIRA-R won validation but had negative historical test Rank IC; none of the seven learned arms beat zero-return RMSE. The separate 74-fit R-search retained the original MIRA-R recipe on validation only. [Panel evidence](docs/panel-five-day-recovered.md) · [R-search and all 12 challengers](docs/mira-r-validation-search.md).
+**Our models vs StockMamba-inspired models (5d):** Across the 42 recovered and audited fits, MIRA-R won validation (0.093451 versus 0.060161 for StockMamba-inspired rank), but its historical test Rank IC was lower (-0.019212 versus -0.015774). MIRA Mixer and MoE had test Rank IC of 0.005627 and 0.005488; none of the seven learned arms beat zero-return RMSE. This was a recovered run. The separate 74-fit R-search retained the original MIRA-R recipe on validation only. [Matched panel and external paper scope](docs/stockmamba-panel-benchmark.md) · [Panel audit](docs/panel-five-day-recovered.md) · [R-search and all 12 challengers](docs/mira-r-validation-search.md).
 
 **Native Qlib backtest (one-day, 41 portfolio days):** H3 selected Mixer net return -10.646%; H2 MoE recipe -5.575%; CSI300 -14.128%. Both models lost money. [Mixer report](reports/backtests/research2026_20261201/reference_initial_mixer/qlib/report.html) · [MoE report](reports/backtests/research2026_20261201/reference_stage2_moe/qlib/report.html) · [Costs and execution](docs/hpo-qlib-backtest.md).
 

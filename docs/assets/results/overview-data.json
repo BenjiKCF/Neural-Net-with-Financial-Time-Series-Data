@@ -422,6 +422,257 @@
       }
     }
   ],
+  "balanced_family_validation": {
+    "base": "reports/balanced_family/20261203",
+    "experiment": "B1",
+    "protocol_sha256": "c4597e0bcd4348f9999fcc233af39443fc708e6ae4131117e904513f5d21ebec",
+    "result": {
+      "audits": [
+        {
+          "checkpoints_verified": 18,
+          "confirmation_fits": 10,
+          "csv_precision_tolerance": {
+            "absolute": 2e-09,
+            "relative": 2e-07
+          },
+          "group": "multiscale_residual_mixer",
+          "inference_replayed": false,
+          "protocol_sha256": "c4597e0bcd4348f9999fcc233af39443fc708e6ae4131117e904513f5d21ebec",
+          "screening_fits": 8,
+          "status": "passed",
+          "test_evaluated": false
+        },
+        {
+          "checkpoints_verified": 18,
+          "confirmation_fits": 10,
+          "csv_precision_tolerance": {
+            "absolute": 2e-09,
+            "relative": 2e-07
+          },
+          "group": "progressive_patch_mixer",
+          "inference_replayed": false,
+          "protocol_sha256": "c4597e0bcd4348f9999fcc233af39443fc708e6ae4131117e904513f5d21ebec",
+          "screening_fits": 8,
+          "status": "passed",
+          "test_evaluated": false
+        },
+        {
+          "checkpoints_verified": 10,
+          "confirmation_fits": 10,
+          "csv_precision_tolerance": {
+            "absolute": 2e-09,
+            "relative": 2e-07
+          },
+          "group": "reference_initial_mixer",
+          "inference_replayed": false,
+          "protocol_sha256": "c4597e0bcd4348f9999fcc233af39443fc708e6ae4131117e904513f5d21ebec",
+          "screening_fits": 0,
+          "status": "passed",
+          "test_evaluated": false
+        },
+        {
+          "checkpoints_verified": 10,
+          "confirmation_fits": 10,
+          "csv_precision_tolerance": {
+            "absolute": 2e-09,
+            "relative": 2e-07
+          },
+          "group": "reference_spectral_patch_trial3",
+          "inference_replayed": false,
+          "protocol_sha256": "c4597e0bcd4348f9999fcc233af39443fc708e6ae4131117e904513f5d21ebec",
+          "screening_fits": 0,
+          "status": "passed",
+          "test_evaluated": false
+        },
+        {
+          "checkpoints_verified": 10,
+          "confirmation_fits": 10,
+          "csv_precision_tolerance": {
+            "absolute": 2e-09,
+            "relative": 2e-07
+          },
+          "group": "reference_stage2_moe",
+          "inference_replayed": false,
+          "protocol_sha256": "c4597e0bcd4348f9999fcc233af39443fc708e6ae4131117e904513f5d21ebec",
+          "screening_fits": 0,
+          "status": "passed",
+          "test_evaluated": false
+        },
+        {
+          "checkpoints_verified": 18,
+          "confirmation_fits": 10,
+          "csv_precision_tolerance": {
+            "absolute": 2e-09,
+            "relative": 2e-07
+          },
+          "group": "regime_linear_moe",
+          "inference_replayed": false,
+          "protocol_sha256": "c4597e0bcd4348f9999fcc233af39443fc708e6ae4131117e904513f5d21ebec",
+          "screening_fits": 8,
+          "status": "passed",
+          "test_evaluated": false
+        },
+        {
+          "checkpoints_verified": 18,
+          "confirmation_fits": 10,
+          "csv_precision_tolerance": {
+            "absolute": 2e-09,
+            "relative": 2e-07
+          },
+          "group": "spectral_patch_moe",
+          "inference_replayed": false,
+          "protocol_sha256": "c4597e0bcd4348f9999fcc233af39443fc708e6ae4131117e904513f5d21ebec",
+          "screening_fits": 8,
+          "status": "passed",
+          "test_evaluated": false
+        },
+        {
+          "checkpoints_verified": 18,
+          "confirmation_fits": 10,
+          "csv_precision_tolerance": {
+            "absolute": 2e-09,
+            "relative": 2e-07
+          },
+          "group": "spectral_regime_moe",
+          "inference_replayed": false,
+          "protocol_sha256": "c4597e0bcd4348f9999fcc233af39443fc708e6ae4131117e904513f5d21ebec",
+          "screening_fits": 8,
+          "status": "passed",
+          "test_evaluated": false
+        }
+      ],
+      "confirmation": [
+        {
+          "candidate": "multiscale_residual_mixer/adamw_huber",
+          "fits": 10,
+          "mean_validation_rank_ic": 0.10194550367880931,
+          "mean_validation_rmse": 0.02462366584201775,
+          "parameter_count": 10137,
+          "std_across_fold_seeds": 0.014648501610622264
+        },
+        {
+          "candidate": "regime_linear_moe/adamw_huber",
+          "fits": 10,
+          "mean_validation_rank_ic": 0.10009540141005151,
+          "mean_validation_rmse": 0.0246334274249674,
+          "parameter_count": 2210,
+          "std_across_fold_seeds": 0.013636521834693976
+        },
+        {
+          "candidate": "reference_initial_mixer/reference_initial_mixer",
+          "fits": 10,
+          "mean_validation_rank_ic": 0.09664248808542623,
+          "mean_validation_rmse": 0.02455487705046044,
+          "parameter_count": 10137,
+          "std_across_fold_seeds": 0.015673645859268226
+        },
+        {
+          "candidate": "progressive_patch_mixer/muon_mse",
+          "fits": 10,
+          "mean_validation_rank_ic": 0.0882036567912036,
+          "mean_validation_rmse": 0.024895228274549867,
+          "parameter_count": 24473,
+          "std_across_fold_seeds": 0.014816717285831494
+        },
+        {
+          "candidate": "reference_stage2_moe/reference_stage2_moe",
+          "fits": 10,
+          "mean_validation_rank_ic": 0.08575925259453049,
+          "mean_validation_rmse": 0.02468928846403473,
+          "parameter_count": 10850,
+          "std_across_fold_seeds": 0.030586990606858166
+        },
+        {
+          "candidate": "reference_spectral_patch_trial3/reference_spectral_patch_trial3",
+          "fits": 10,
+          "mean_validation_rank_ic": 0.07381385997525158,
+          "mean_validation_rmse": 0.02477171825967292,
+          "parameter_count": 10606,
+          "std_across_fold_seeds": 0.025153029861059634
+        },
+        {
+          "candidate": "spectral_patch_moe/muon_mse",
+          "fits": 10,
+          "mean_validation_rank_ic": 0.07298381498954928,
+          "mean_validation_rmse": 0.02565035127535275,
+          "parameter_count": 34366,
+          "std_across_fold_seeds": 0.018653536168138
+        },
+        {
+          "candidate": "spectral_regime_moe/muon_huber",
+          "fits": 10,
+          "mean_validation_rank_ic": 0.06821321443320505,
+          "mean_validation_rmse": 0.025055067978396038,
+          "parameter_count": 12508,
+          "std_across_fold_seeds": 0.026514162400500498
+        }
+      ],
+      "fit_counts": {
+        "confirmation": 80,
+        "screening": 40,
+        "total": 120
+      },
+      "group_manifests": {
+        "multiscale_residual_mixer": "193038cbfbcd7e4a056011b1d3204a318909d4742bc4a79b0970b71caef9d8e7",
+        "progressive_patch_mixer": "ec58820a0389efeea2f36f1f4c0f21299698038c2834d957c1d4aebc7b586ee5",
+        "reference_initial_mixer": "1cd467a0777fd597949776c3807ac41a8b6371d928275391bbe12a44af20d4ac",
+        "reference_spectral_patch_trial3": "66701b0c5589c9404867f954f552cf38a51bfb8f5ca6fc7d85adc13139e9b8e5",
+        "reference_stage2_moe": "8a62bdb9376ca86f9a4b974bbe3f0ee696cf6a39d7ec1e9ad37f09d407153546",
+        "regime_linear_moe": "8d2085a9b0a15918da42375ea40d35821dee03faa479a31816d5e5fb6401716b",
+        "spectral_patch_moe": "76a3c76a8be7fc82f3975a1cab666767208d6accd125e0a40b840d7b61a86aaa",
+        "spectral_regime_moe": "ec9e36fa33f46e257f45b412ebd8b329474976969ad72dfec0335da01f1db377"
+      },
+      "interpretation": "Equal new search budget applies to the five common-recipe families. Protected historical recipes are separate anchors. Fold-seed standard deviations are descriptive, not confidence intervals. All folds were inspected in prior development.",
+      "matched_family_confirmation": [
+        {
+          "candidate": "multiscale_residual_mixer/adamw_huber",
+          "fits": 10,
+          "mean_validation_rank_ic": 0.10194550367880931,
+          "mean_validation_rmse": 0.02462366584201775,
+          "parameter_count": 10137,
+          "std_across_fold_seeds": 0.014648501610622264
+        },
+        {
+          "candidate": "regime_linear_moe/adamw_huber",
+          "fits": 10,
+          "mean_validation_rank_ic": 0.10009540141005151,
+          "mean_validation_rmse": 0.0246334274249674,
+          "parameter_count": 2210,
+          "std_across_fold_seeds": 0.013636521834693976
+        },
+        {
+          "candidate": "progressive_patch_mixer/muon_mse",
+          "fits": 10,
+          "mean_validation_rank_ic": 0.0882036567912036,
+          "mean_validation_rmse": 0.024895228274549867,
+          "parameter_count": 24473,
+          "std_across_fold_seeds": 0.014816717285831494
+        },
+        {
+          "candidate": "spectral_patch_moe/muon_mse",
+          "fits": 10,
+          "mean_validation_rank_ic": 0.07298381498954928,
+          "mean_validation_rmse": 0.02565035127535275,
+          "parameter_count": 34366,
+          "std_across_fold_seeds": 0.018653536168138
+        },
+        {
+          "candidate": "spectral_regime_moe/muon_huber",
+          "fits": 10,
+          "mean_validation_rank_ic": 0.06821321443320505,
+          "mean_validation_rmse": 0.025055067978396038,
+          "parameter_count": 12508,
+          "std_across_fold_seeds": 0.026514162400500498
+        }
+      ],
+      "matched_family_selected": "multiscale_residual_mixer/adamw_huber",
+      "protocol_sha256": "c4597e0bcd4348f9999fcc233af39443fc708e6ae4131117e904513f5d21ebec",
+      "scope": "Validation-only development on previously inspected historical folds; no historical test evaluation or prospective claim.",
+      "selected": "multiscale_residual_mixer/adamw_huber",
+      "status": "complete_independently_verified_validation_only",
+      "test_evaluated": false
+    }
+  },
   "hpo_cross_study_comparison": {
     "alignment": {
       "days": 40,
@@ -1044,6 +1295,23 @@
     "reports/backtests/stage2_20261201/manifest.json": "8957201793fc54cf847ef7fc23488bdb17f46fb0579ecf6dcc9cf7d9bd8fdbb3",
     "reports/backtests/stage2_20261201/protocol.json": "ff5e320897f3d2724c17dc2727ae99b9f7f440b02deeae7d658cf1bb74e2896b",
     "reports/backtests/stage2_20261201/result.json": "57b65a86aa94e45635e98d5caa4133a6a4cad292b36b2daf38efdf7fce2ab095",
+    "reports/balanced_family/20261203/RESULTS.md": "5a72a185cd2999ea611158de5a074b767bdce7708e84b134866ea882df41d15d",
+    "reports/balanced_family/20261203/archive_index.json": "cdff6079e89b898c8b1aabc2e1a3315ee7b4b7edb07653977d4f1d9f7b52af7d",
+    "reports/balanced_family/20261203/archives/multiscale_residual_mixer.tar.xz": "dad0e8e4a2579d78fd4a7d7d931f6d6495e9936d0384ee9614edf42a12ea2840",
+    "reports/balanced_family/20261203/archives/progressive_patch_mixer.tar.xz": "9be00b0313dc6b365843e50e91d75799aef2b97ce76da278990042b98f7c9010",
+    "reports/balanced_family/20261203/archives/reference_initial_mixer.tar.xz": "5bb5ba77b2ff262b1ab0f3390879891dbb9cd5dfc60404bafb38b3e9adb36dd0",
+    "reports/balanced_family/20261203/archives/reference_spectral_patch_trial3.tar.xz": "84a255ac6e95baa5800270cabea42ce540a517806426c847cd5fd22da21b250e",
+    "reports/balanced_family/20261203/archives/reference_stage2_moe.tar.xz": "35cccb44ed9e0a54c166965996665f4b5c1a3220699dc8dcb767e6cb6222fb38",
+    "reports/balanced_family/20261203/archives/regime_linear_moe.tar.xz": "e3da37fb9f023e3ae9f00347dc5b15cb89e9db1052c7e125728c278f005a3d57",
+    "reports/balanced_family/20261203/archives/spectral_patch_moe.tar.xz": "1989ab13ade6efa75bc5236f6d6f39829b039ffa179e68eaa98809974dbfc890",
+    "reports/balanced_family/20261203/archives/spectral_regime_moe.tar.xz": "015605b754746967ec4690b5efb42e12dfe7e3af880c4529cc7d30ec3a9c0418",
+    "reports/balanced_family/20261203/confirmation.csv": "5cd3be85349de5c256777ddc8fba037285f3a6ac0fd8c225d81ccc2333d5e75a",
+    "reports/balanced_family/20261203/manifest.json": "dcb78266874a7af3fffb2df211242728f4608a4cfe5d3fcbc71f4ec1b18e8df7",
+    "reports/balanced_family/20261203/protocol.json": "72d34e30898875dfa88ece57cda41f77060df9fa2358fb83613c291d8943fc51",
+    "reports/balanced_family/20261203/publication_audit.json": "d54a8bb060bbc3cc6a02a1147ff698df6b7821b7cd0e0e18ff56f7b86b78c9bf",
+    "reports/balanced_family/20261203/result.json": "94e7c4d7ae7418b3a0f96bc399d87f5092ca6e5a8ed031cbceca7bdb40ba4b1a",
+    "reports/balanced_family/20261203/screening.csv": "473070bdc8afdb4a83bae5ace565d2d45c5f81a94f5f3c8fc08d5f3b2f5f2678",
+    "reports/balanced_family/20261203/summary_manifest.json": "e16b197506e7f6412d75ff8cd488de5ed5791cd8aca3b4161ccaf98b08e871bd",
     "reports/hyperparameter_search/cpu_20261129/manifest.json": "c31c3d366e80a573d9791b74fa1f47af5a13b73fda04cf3316a1454f2e64976a",
     "reports/hyperparameter_search/cpu_20261129/protocol.json": "f92f279c5b92bf6bec5b6121ea8000e20478a8d6b004b07f78541c1dff4ba7db",
     "reports/hyperparameter_search/cpu_20261129/result.json": "35b1cacadadb6a69f96e063ff24020f3a88be39fe1dbf68d2ca6a287a9db08bf",
@@ -2144,6 +2412,255 @@
           }
         ]
       }
+    },
+    {
+      "base": "reports/balanced_family/20261203",
+      "result": {
+        "audits": [
+          {
+            "checkpoints_verified": 18,
+            "confirmation_fits": 10,
+            "csv_precision_tolerance": {
+              "absolute": 2e-09,
+              "relative": 2e-07
+            },
+            "group": "multiscale_residual_mixer",
+            "inference_replayed": false,
+            "protocol_sha256": "c4597e0bcd4348f9999fcc233af39443fc708e6ae4131117e904513f5d21ebec",
+            "screening_fits": 8,
+            "status": "passed",
+            "test_evaluated": false
+          },
+          {
+            "checkpoints_verified": 18,
+            "confirmation_fits": 10,
+            "csv_precision_tolerance": {
+              "absolute": 2e-09,
+              "relative": 2e-07
+            },
+            "group": "progressive_patch_mixer",
+            "inference_replayed": false,
+            "protocol_sha256": "c4597e0bcd4348f9999fcc233af39443fc708e6ae4131117e904513f5d21ebec",
+            "screening_fits": 8,
+            "status": "passed",
+            "test_evaluated": false
+          },
+          {
+            "checkpoints_verified": 10,
+            "confirmation_fits": 10,
+            "csv_precision_tolerance": {
+              "absolute": 2e-09,
+              "relative": 2e-07
+            },
+            "group": "reference_initial_mixer",
+            "inference_replayed": false,
+            "protocol_sha256": "c4597e0bcd4348f9999fcc233af39443fc708e6ae4131117e904513f5d21ebec",
+            "screening_fits": 0,
+            "status": "passed",
+            "test_evaluated": false
+          },
+          {
+            "checkpoints_verified": 10,
+            "confirmation_fits": 10,
+            "csv_precision_tolerance": {
+              "absolute": 2e-09,
+              "relative": 2e-07
+            },
+            "group": "reference_spectral_patch_trial3",
+            "inference_replayed": false,
+            "protocol_sha256": "c4597e0bcd4348f9999fcc233af39443fc708e6ae4131117e904513f5d21ebec",
+            "screening_fits": 0,
+            "status": "passed",
+            "test_evaluated": false
+          },
+          {
+            "checkpoints_verified": 10,
+            "confirmation_fits": 10,
+            "csv_precision_tolerance": {
+              "absolute": 2e-09,
+              "relative": 2e-07
+            },
+            "group": "reference_stage2_moe",
+            "inference_replayed": false,
+            "protocol_sha256": "c4597e0bcd4348f9999fcc233af39443fc708e6ae4131117e904513f5d21ebec",
+            "screening_fits": 0,
+            "status": "passed",
+            "test_evaluated": false
+          },
+          {
+            "checkpoints_verified": 18,
+            "confirmation_fits": 10,
+            "csv_precision_tolerance": {
+              "absolute": 2e-09,
+              "relative": 2e-07
+            },
+            "group": "regime_linear_moe",
+            "inference_replayed": false,
+            "protocol_sha256": "c4597e0bcd4348f9999fcc233af39443fc708e6ae4131117e904513f5d21ebec",
+            "screening_fits": 8,
+            "status": "passed",
+            "test_evaluated": false
+          },
+          {
+            "checkpoints_verified": 18,
+            "confirmation_fits": 10,
+            "csv_precision_tolerance": {
+              "absolute": 2e-09,
+              "relative": 2e-07
+            },
+            "group": "spectral_patch_moe",
+            "inference_replayed": false,
+            "protocol_sha256": "c4597e0bcd4348f9999fcc233af39443fc708e6ae4131117e904513f5d21ebec",
+            "screening_fits": 8,
+            "status": "passed",
+            "test_evaluated": false
+          },
+          {
+            "checkpoints_verified": 18,
+            "confirmation_fits": 10,
+            "csv_precision_tolerance": {
+              "absolute": 2e-09,
+              "relative": 2e-07
+            },
+            "group": "spectral_regime_moe",
+            "inference_replayed": false,
+            "protocol_sha256": "c4597e0bcd4348f9999fcc233af39443fc708e6ae4131117e904513f5d21ebec",
+            "screening_fits": 8,
+            "status": "passed",
+            "test_evaluated": false
+          }
+        ],
+        "confirmation": [
+          {
+            "candidate": "multiscale_residual_mixer/adamw_huber",
+            "fits": 10,
+            "mean_validation_rank_ic": 0.10194550367880931,
+            "mean_validation_rmse": 0.02462366584201775,
+            "parameter_count": 10137,
+            "std_across_fold_seeds": 0.014648501610622264
+          },
+          {
+            "candidate": "regime_linear_moe/adamw_huber",
+            "fits": 10,
+            "mean_validation_rank_ic": 0.10009540141005151,
+            "mean_validation_rmse": 0.0246334274249674,
+            "parameter_count": 2210,
+            "std_across_fold_seeds": 0.013636521834693976
+          },
+          {
+            "candidate": "reference_initial_mixer/reference_initial_mixer",
+            "fits": 10,
+            "mean_validation_rank_ic": 0.09664248808542623,
+            "mean_validation_rmse": 0.02455487705046044,
+            "parameter_count": 10137,
+            "std_across_fold_seeds": 0.015673645859268226
+          },
+          {
+            "candidate": "progressive_patch_mixer/muon_mse",
+            "fits": 10,
+            "mean_validation_rank_ic": 0.0882036567912036,
+            "mean_validation_rmse": 0.024895228274549867,
+            "parameter_count": 24473,
+            "std_across_fold_seeds": 0.014816717285831494
+          },
+          {
+            "candidate": "reference_stage2_moe/reference_stage2_moe",
+            "fits": 10,
+            "mean_validation_rank_ic": 0.08575925259453049,
+            "mean_validation_rmse": 0.02468928846403473,
+            "parameter_count": 10850,
+            "std_across_fold_seeds": 0.030586990606858166
+          },
+          {
+            "candidate": "reference_spectral_patch_trial3/reference_spectral_patch_trial3",
+            "fits": 10,
+            "mean_validation_rank_ic": 0.07381385997525158,
+            "mean_validation_rmse": 0.02477171825967292,
+            "parameter_count": 10606,
+            "std_across_fold_seeds": 0.025153029861059634
+          },
+          {
+            "candidate": "spectral_patch_moe/muon_mse",
+            "fits": 10,
+            "mean_validation_rank_ic": 0.07298381498954928,
+            "mean_validation_rmse": 0.02565035127535275,
+            "parameter_count": 34366,
+            "std_across_fold_seeds": 0.018653536168138
+          },
+          {
+            "candidate": "spectral_regime_moe/muon_huber",
+            "fits": 10,
+            "mean_validation_rank_ic": 0.06821321443320505,
+            "mean_validation_rmse": 0.025055067978396038,
+            "parameter_count": 12508,
+            "std_across_fold_seeds": 0.026514162400500498
+          }
+        ],
+        "fit_counts": {
+          "confirmation": 80,
+          "screening": 40,
+          "total": 120
+        },
+        "group_manifests": {
+          "multiscale_residual_mixer": "193038cbfbcd7e4a056011b1d3204a318909d4742bc4a79b0970b71caef9d8e7",
+          "progressive_patch_mixer": "ec58820a0389efeea2f36f1f4c0f21299698038c2834d957c1d4aebc7b586ee5",
+          "reference_initial_mixer": "1cd467a0777fd597949776c3807ac41a8b6371d928275391bbe12a44af20d4ac",
+          "reference_spectral_patch_trial3": "66701b0c5589c9404867f954f552cf38a51bfb8f5ca6fc7d85adc13139e9b8e5",
+          "reference_stage2_moe": "8a62bdb9376ca86f9a4b974bbe3f0ee696cf6a39d7ec1e9ad37f09d407153546",
+          "regime_linear_moe": "8d2085a9b0a15918da42375ea40d35821dee03faa479a31816d5e5fb6401716b",
+          "spectral_patch_moe": "76a3c76a8be7fc82f3975a1cab666767208d6accd125e0a40b840d7b61a86aaa",
+          "spectral_regime_moe": "ec9e36fa33f46e257f45b412ebd8b329474976969ad72dfec0335da01f1db377"
+        },
+        "interpretation": "Equal new search budget applies to the five common-recipe families. Protected historical recipes are separate anchors. Fold-seed standard deviations are descriptive, not confidence intervals. All folds were inspected in prior development.",
+        "matched_family_confirmation": [
+          {
+            "candidate": "multiscale_residual_mixer/adamw_huber",
+            "fits": 10,
+            "mean_validation_rank_ic": 0.10194550367880931,
+            "mean_validation_rmse": 0.02462366584201775,
+            "parameter_count": 10137,
+            "std_across_fold_seeds": 0.014648501610622264
+          },
+          {
+            "candidate": "regime_linear_moe/adamw_huber",
+            "fits": 10,
+            "mean_validation_rank_ic": 0.10009540141005151,
+            "mean_validation_rmse": 0.0246334274249674,
+            "parameter_count": 2210,
+            "std_across_fold_seeds": 0.013636521834693976
+          },
+          {
+            "candidate": "progressive_patch_mixer/muon_mse",
+            "fits": 10,
+            "mean_validation_rank_ic": 0.0882036567912036,
+            "mean_validation_rmse": 0.024895228274549867,
+            "parameter_count": 24473,
+            "std_across_fold_seeds": 0.014816717285831494
+          },
+          {
+            "candidate": "spectral_patch_moe/muon_mse",
+            "fits": 10,
+            "mean_validation_rank_ic": 0.07298381498954928,
+            "mean_validation_rmse": 0.02565035127535275,
+            "parameter_count": 34366,
+            "std_across_fold_seeds": 0.018653536168138
+          },
+          {
+            "candidate": "spectral_regime_moe/muon_huber",
+            "fits": 10,
+            "mean_validation_rank_ic": 0.06821321443320505,
+            "mean_validation_rmse": 0.025055067978396038,
+            "parameter_count": 12508,
+            "std_across_fold_seeds": 0.026514162400500498
+          }
+        ],
+        "matched_family_selected": "multiscale_residual_mixer/adamw_huber",
+        "protocol_sha256": "c4597e0bcd4348f9999fcc233af39443fc708e6ae4131117e904513f5d21ebec",
+        "scope": "Validation-only development on previously inspected historical folds; no historical test evaluation or prospective claim.",
+        "selected": "multiscale_residual_mixer/adamw_huber",
+        "status": "complete_independently_verified_validation_only",
+        "test_evaluated": false
+      }
     }
   ],
   "unified_one_day_results": [
@@ -2922,6 +3439,150 @@
       "validation_rank_ic": null,
       "validation_rank_ic_sd": null,
       "validation_rmse": null
+    },
+    {
+      "architecture": "multiscale_residual_mixer",
+      "candidate": "multiscale_residual_mixer/adamw_huber",
+      "comparison_group": "common_grid",
+      "experiment": "B1",
+      "fits": 10,
+      "group": "multiscale_residual_mixer",
+      "matched_family_selected": true,
+      "model": "MIRA Mixer (ours)",
+      "parameters": 10137,
+      "recipe": "adamw_huber",
+      "selected": true,
+      "source": "reports/balanced_family/20261203/result.json",
+      "test": null,
+      "validation_rank_ic": 0.10194550367880931,
+      "validation_rank_ic_sd": 0.014648501610622264,
+      "validation_rmse": 0.02462366584201775
+    },
+    {
+      "architecture": "regime_linear_moe",
+      "candidate": "regime_linear_moe/adamw_huber",
+      "comparison_group": "common_grid",
+      "experiment": "B1",
+      "fits": 10,
+      "group": "regime_linear_moe",
+      "matched_family_selected": false,
+      "model": "MIRA Regime Linear MoE (ours)",
+      "parameters": 2210,
+      "recipe": "adamw_huber",
+      "selected": false,
+      "source": "reports/balanced_family/20261203/result.json",
+      "test": null,
+      "validation_rank_ic": 0.10009540141005151,
+      "validation_rank_ic_sd": 0.013636521834693976,
+      "validation_rmse": 0.0246334274249674
+    },
+    {
+      "architecture": "multiscale_residual_mixer",
+      "candidate": "reference_initial_mixer/reference_initial_mixer",
+      "comparison_group": "protected_reference",
+      "experiment": "B1",
+      "fits": 10,
+      "group": "reference_initial_mixer",
+      "matched_family_selected": false,
+      "model": "MIRA Mixer (protected H1 recipe)",
+      "parameters": 10137,
+      "recipe": "reference_initial_mixer",
+      "selected": false,
+      "source": "reports/balanced_family/20261203/result.json",
+      "test": null,
+      "validation_rank_ic": 0.09664248808542623,
+      "validation_rank_ic_sd": 0.015673645859268226,
+      "validation_rmse": 0.02455487705046044
+    },
+    {
+      "architecture": "progressive_patch_mixer",
+      "candidate": "progressive_patch_mixer/muon_mse",
+      "comparison_group": "common_grid",
+      "experiment": "B1",
+      "fits": 10,
+      "group": "progressive_patch_mixer",
+      "matched_family_selected": false,
+      "model": "Progressive Patch Mixer ([SEMixer-inspired](https://arxiv.org/abs/2602.16220))",
+      "parameters": 24473,
+      "recipe": "muon_mse",
+      "selected": false,
+      "source": "reports/balanced_family/20261203/result.json",
+      "test": null,
+      "validation_rank_ic": 0.0882036567912036,
+      "validation_rank_ic_sd": 0.014816717285831494,
+      "validation_rmse": 0.024895228274549867
+    },
+    {
+      "architecture": "regime_linear_moe",
+      "candidate": "reference_stage2_moe/reference_stage2_moe",
+      "comparison_group": "protected_reference",
+      "experiment": "B1",
+      "fits": 10,
+      "group": "reference_stage2_moe",
+      "matched_family_selected": false,
+      "model": "MIRA Regime Linear MoE (protected H2 recipe)",
+      "parameters": 10850,
+      "recipe": "reference_stage2_moe",
+      "selected": false,
+      "source": "reports/balanced_family/20261203/result.json",
+      "test": null,
+      "validation_rank_ic": 0.08575925259453049,
+      "validation_rank_ic_sd": 0.030586990606858166,
+      "validation_rmse": 0.02468928846403473
+    },
+    {
+      "architecture": "spectral_patch_moe",
+      "candidate": "reference_spectral_patch_trial3/reference_spectral_patch_trial3",
+      "comparison_group": "protected_reference",
+      "experiment": "B1",
+      "fits": 10,
+      "group": "reference_spectral_patch_trial3",
+      "matched_family_selected": false,
+      "model": "Spectral Patch MoE (protected H3 #3 recipe)",
+      "parameters": 10606,
+      "recipe": "reference_spectral_patch_trial3",
+      "selected": false,
+      "source": "reports/balanced_family/20261203/result.json",
+      "test": null,
+      "validation_rank_ic": 0.07381385997525158,
+      "validation_rank_ic_sd": 0.025153029861059634,
+      "validation_rmse": 0.02477171825967292
+    },
+    {
+      "architecture": "spectral_patch_moe",
+      "candidate": "spectral_patch_moe/muon_mse",
+      "comparison_group": "common_grid",
+      "experiment": "B1",
+      "fits": 10,
+      "group": "spectral_patch_moe",
+      "matched_family_selected": false,
+      "model": "Spectral Patch MoE (M\u00b2FMoE + SEMixer-inspired)",
+      "parameters": 34366,
+      "recipe": "muon_mse",
+      "selected": false,
+      "source": "reports/balanced_family/20261203/result.json",
+      "test": null,
+      "validation_rank_ic": 0.07298381498954928,
+      "validation_rank_ic_sd": 0.018653536168138,
+      "validation_rmse": 0.02565035127535275
+    },
+    {
+      "architecture": "spectral_regime_moe",
+      "candidate": "spectral_regime_moe/muon_huber",
+      "comparison_group": "common_grid",
+      "experiment": "B1",
+      "fits": 10,
+      "group": "spectral_regime_moe",
+      "matched_family_selected": false,
+      "model": "Spectral Regime MoE ([M\u00b2FMoE-inspired](https://arxiv.org/abs/2601.08631))",
+      "parameters": 12508,
+      "recipe": "muon_huber",
+      "selected": false,
+      "source": "reports/balanced_family/20261203/result.json",
+      "test": null,
+      "validation_rank_ic": 0.06821321443320505,
+      "validation_rank_ic_sd": 0.026514162400500498,
+      "validation_rmse": 0.025055067978396038
     }
   ]
 }

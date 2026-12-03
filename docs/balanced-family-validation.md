@@ -1,13 +1,54 @@
 # Balanced comparison of MIRA and 2026 paper-inspired families
 
-This new experiment gives all five model families the same **new search budget** and
-guarantees five-seed confirmation of the previously unconfirmed Spectral Patch MoE
+This completed experiment gives all five model families the same **new search budget** and
+includes five-seed confirmation of the previously unconfirmed Spectral Patch MoE
 from H3 trial 3. It uses the existing November 26, 2026 data snapshot. The configuration
 is registered in [balanced_family_validation.json](../configs/balanced_family_validation.json).
 
 The experiment is validation-only. The validation periods were inspected in earlier
 development; this study is neither a new held-out test nor prospective evidence.
-Results are reported only after all eight groups pass independent evidence verification.
+All eight groups passed independent evidence verification on December 3, 2026:
+**40 screening fits, 80 confirmation fits, and 120 retained numerical checkpoints**.
+
+## Completed result and interpretation
+
+The [complete result tables and retained evidence](../reports/balanced_family/20261203/RESULTS.md)
+select **MIRA Mixer with AdamW/Huber**, at **0.101946 mean validation Rank IC**.
+MIRA Regime MoE follows at **0.100095**, using 2,210 parameters against Mixer's 10,137.
+The best paper-inspired family is Progressive Patch Mixer at **0.088204**;
+Spectral Patch MoE and Spectral Regime MoE score **0.072984** and **0.068213**.
+The separately protected H3 Spectral Patch trial-3 recipe confirms at **0.073814**.
+
+The differences below are recomputed from the ten paired fold/seed rows in
+[confirmation.csv](../reports/balanced_family/20261203/confirmation.csv).
+
+| Comparison, new Mixer minus comparator | Mean Rank IC difference | Fold 0 | Fold 1 | Positive fit pairs |
+| --- | ---: | ---: | ---: | ---: |
+| Common-grid MIRA MoE | +0.001850 | -0.002050 | +0.005750 | 7/10 |
+| Common-grid Progressive Patch Mixer | +0.013742 | +0.007837 | +0.019646 | 7/10 |
+| Protected H1 Mixer | +0.005303 | +0.011759 | -0.001153 | 6/10 |
+
+The lead over the patch recipe has the same direction on both folds. The two MIRA
+families are close, and their ordering reverses by fold. The new Mixer also has
+slightly worse mean RMSE than the protected Mixer (0.024624 versus 0.024555).
+These descriptive results support retaining both MIRA recipes for subsequent
+validation; they do not establish a statistically reliable improvement on new data.
+The protected H1 Mixer and H2 MoE reproduce all twenty earlier H3 forecast files
+byte for byte after decompression, providing a runtime consistency check.
+
+AdamW/Huber narrowly beats Muon/Huber in Mixer's two-fold, one-seed screen
+(0.094740 versus 0.094408). Only the selected recipe receives five-seed confirmation.
+The common-grid recipes also differ from the protected recipe in several training
+settings. Consequently, this result does not isolate an optimizer, loss or architecture
+effect. Equal new fit budgets do not imply equal capacity or computation.
+
+The [research run](https://github.com/BenjiKCF/MIRA/actions/runs/47039195417) used source
+`f38f0914ac4380b9c55434026cb3926b46e4f525` and study identity
+`c4597e0bcd4348f9999fcc233af39443fc708e6ae4131117e904513f5d21ebec`.
+The [archive index](../reports/balanced_family/20261203/archive_index.json) preserves
+all eight complete group archives, 1,338 evidence and environment files, and their
+checksums. The [publication audit](../reports/balanced_family/20261203/publication_audit.json)
+records the checks and their limits.
 
 ## Why this comparison is needed
 
@@ -132,3 +173,13 @@ The aggregate output is `runs/balanced/summary/result.json`, with separate commo
 and protected-reference rankings and a manifest for the eight group artifacts.
 Fold/seed standard deviations describe dispersion; the ten fits share market periods
 and are not ten independent market samples or confidence intervals.
+
+The durable publication can be checked without downloading the market-data provider:
+
+```bash
+python scripts/publish_balanced_family_evidence.py --verify reports/balanced_family/20261203
+```
+
+This checks every archived member, the source and group manifests, and all generated
+tables. The numerical-checkpoint and forecast-score audits ran before packaging;
+the publication does not claim that prediction inference was replayed.

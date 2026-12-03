@@ -109,6 +109,14 @@ All results use the frozen 26 November 2026 chenditc snapshot and historical CSI
 | H3 · 1d | Progressive Patch Mixer #16 ([SEMixer-inspired](https://arxiv.org/abs/2602.16220)) | 11,903 | 0.111391 | 0.079361 | — | — | — |
 | H3 · 1d | Spectral Regime MoE #1 ([M²FMoE-inspired](https://arxiv.org/abs/2601.08631)) | 5,308 | 0.041552 | — | — | — | — |
 | H3 · 1d | Spectral Patch MoE #3 ([M²FMoE + SEMixer-inspired](docs/model-provenance.md#2026-research-hybrids)) | 10,606 | 0.095041 | — | — | — | — |
+| B1 grid · 1d | MIRA Mixer (ours) | 10,137 | — | 0.101946 | — | — | — |
+| B1 grid · 1d | MIRA Regime Linear MoE (ours) | 2,210 | — | 0.100095 | — | — | — |
+| B1 grid · 1d | Progressive Patch Mixer ([SEMixer-inspired](https://arxiv.org/abs/2602.16220)) | 24,473 | — | 0.088204 | — | — | — |
+| B1 grid · 1d | Spectral Patch MoE (M²FMoE + SEMixer-inspired) | 34,366 | — | 0.072984 | — | — | — |
+| B1 grid · 1d | Spectral Regime MoE ([M²FMoE-inspired](https://arxiv.org/abs/2601.08631)) | 12,508 | — | 0.068213 | — | — | — |
+| B1 protected · 1d | MIRA Mixer (protected H1 recipe) | 10,137 | — | 0.096642 | — | — | — |
+| B1 protected · 1d | MIRA Regime Linear MoE (protected H2 recipe) | 10,850 | — | 0.085759 | — | — | — |
+| B1 protected · 1d | Spectral Patch MoE (protected H3 #3 recipe) | 10,606 | — | 0.073814 | — | — | — |
 | H2 control · 1d | LightGBM | — | — | -0.000340 | -0.035779 | -0.044406 | 0.027297 |
 | H2 control · 1d | Ridge | — | — | 0.052894 | -0.014212 | -0.005785 | 0.027538 |
 | H2 control · 1d | Zero return | 0 | — | — | — | — | 0.027160 |
@@ -124,15 +132,17 @@ All results use the frozen 26 November 2026 chenditc snapshot and historical CSI
 
 **Screen** = single-seed, latest-fold completed H3 trial. **Validation** = mean across registered confirmation fits unless marked H2 control (one final fold). **—** means not evaluated, undefined or not applicable, never zero. H2 and H3 reproduced the same MoE/Transformer metrics on the same dates; these are shown once. H3's new hybrid finalists did not win validation, so their test scores were never evaluated.
 
-**Our models vs 2026 paper-inspired models (1d):** In H3's two-fold, five-seed confirmation, MIRA Mixer scored 0.096642 validation Rank IC versus 0.084741 and 0.079361 for the SEMixer-inspired patch finalists; the MIRA MoE reference scored 0.085759. Mixer's lead over the best confirmed patch variant was +0.011902. These are descriptive averages for local adaptations. The spectral families await confirmation; this experiment does not establish superiority to the original papers' models.
+**Our models vs 2026 paper-inspired models (1d):** In H3's two-fold, five-seed confirmation, MIRA Mixer scored 0.096642 validation Rank IC versus 0.084741 and 0.079361 for the SEMixer-inspired patch finalists; the MIRA MoE reference scored 0.085759. Mixer's lead over the best confirmed patch variant was +0.011902. These are descriptive averages for local adaptations. The spectral families were unconfirmed within H3; B1 reports their subsequent confirmation. This experiment does not establish superiority to the original papers' models.
 
 H3 ran 24 trials (11 complete, 13 pruned): Spectral Regime MoE 1/3 completed, Progressive Patch Mixer 4/9, Spectral Patch MoE 5/11, Transformer 1/1. Only patch trials 15 and 16 advanced to two-fold, five-seed confirmation. [All 24 trials, paper sources and exact recipes](docs/2026-hybrid-results.md).
+
+**B1 balanced family comparison (1d; validation only):** The common-grid winner was MIRA Mixer (ours) at 0.101946 Rank IC, +0.001850 above MIRA Regime Linear MoE (ours). Their mean ordering reversed between folds. The best protected recipe was MIRA Mixer (protected H1 recipe) at 0.096642; the difference (common-grid minus protected) was +0.005303. All 120 fits were verified. Equal new search budgets apply to the five common-grid families; protected recipes retain their earlier search history. These reused validation folds are not fresh market evidence. No B1 test or portfolio result was evaluated. [Design and scope](docs/balanced-family-validation.md) · [All recipes and retained evidence](reports/balanced_family/20261203/RESULTS.md).
 
 **Our models vs StockMamba-inspired models (5d):** Across the 42 recovered and audited fits, MIRA-R won validation (0.093451 versus 0.060161 for StockMamba-inspired rank), but its historical test Rank IC was lower (-0.019212 versus -0.015774). MIRA Mixer and MoE had test Rank IC of 0.005627 and 0.005488; none of the seven learned arms beat zero-return RMSE. This was a recovered run. The separate 74-fit R-search retained the original MIRA-R recipe on validation only. [Matched panel and external paper scope](docs/stockmamba-panel-benchmark.md) · [Panel audit](docs/panel-five-day-recovered.md) · [R-search and all 12 challengers](docs/mira-r-validation-search.md).
 
 **Native Qlib backtest (one-day, 41 portfolio days):** H3 selected Mixer net return -10.646%; H2 MoE recipe -5.575%; CSI300 -14.128%. Both models lost money. [Mixer report](reports/backtests/research2026_20261201/reference_initial_mixer/qlib/report.html) · [MoE report](reports/backtests/research2026_20261201/reference_stage2_moe/qlib/report.html) · [Costs and execution](docs/hpo-qlib-backtest.md).
 
-**More evidence:** [All verified metrics and uncertainty](docs/results-overview.md) · [90-fit Part 4 ablations and 1/5/10-day heads](docs/part4-full-results.md) · [Matched controls and paired intervals](docs/matched-controls-verified.md) · [Historical benchmarks](docs/research-history.md) · [Recovery and longer-history evidence gap](docs/research-recovery-status.md). The 240-session HPO is log-only and excluded from verified scores; Inkling market results are not established. Reused historical tests do not establish prospective performance or profitability.
+**More evidence:** [All verified metrics and uncertainty](docs/results-overview.md) · [Balanced family protocol](docs/balanced-family-validation.md) · [90-fit Part 4 ablations and 1/5/10-day heads](docs/part4-full-results.md) · [Matched controls and paired intervals](docs/matched-controls-verified.md) · [Historical benchmarks](docs/research-history.md) · [Recovery and longer-history evidence gap](docs/research-recovery-status.md). The 240-session HPO is log-only and excluded from verified scores; Inkling market results are not established. Reused historical tests do not establish prospective performance or profitability.
 
 <!-- End generated results. -->
 

@@ -132,6 +132,23 @@ Selected minus Transformer paired daily Rank IC: **+0.071051**, exploratory 95% 
 
 [Result](../reports/hyperparameter_search/cpu_20261129/result.json) · [Protocol](../reports/hyperparameter_search/cpu_20261129/protocol.json) · [Selection lock](../reports/hyperparameter_search/cpu_20261129/selection_lock.json) · [Validation fits](../reports/hyperparameter_search/cpu_20261129/confirmation.csv) · [Manifest](../reports/hyperparameter_search/cpu_20261129/manifest.json) · [Numerical audit](../reports/hyperparameter_search/cpu_20261129/audit.json) · [Full recipe](../reports/hyperparameter_search/cpu_20261129/best_config.json)
 
+## B1 — balanced family validation
+
+**B1 balanced family comparison (1d; validation only):** The common-grid winner was MIRA Mixer (ours) at 0.101946 Rank IC, +0.001850 above MIRA Regime Linear MoE (ours). Their mean ordering reversed between folds. The best protected recipe was MIRA Mixer (protected H1 recipe) at 0.096642; the difference (common-grid minus protected) was +0.005303. All 120 fits were verified. Equal new search budgets apply to the five common-grid families; protected recipes retain their earlier search history. These reused validation folds are not fresh market evidence. No B1 test or portfolio result was evaluated. [Design and scope](../docs/balanced-family-validation.md) · [All recipes and retained evidence](../reports/balanced_family/20261203/RESULTS.md).
+
+| Comparison | Model / origin | Selected recipe | Parameters | Validation Rank IC, mean ± SD | Fold 0 Rank IC | Fold 1 Rank IC | Validation RMSE | Fits |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Common grid | MIRA Mixer (ours) | adamw_huber | 10,137 | 0.101946 ± 0.014649 | 0.095418 | 0.108473 | 0.024624 | 10 |
+| Common grid | MIRA Regime Linear MoE (ours) | adamw_huber | 2,210 | 0.100095 ± 0.013637 | 0.097468 | 0.102723 | 0.024633 | 10 |
+| Protected reference | MIRA Mixer (protected H1 recipe) | reference_initial_mixer | 10,137 | 0.096642 ± 0.015674 | 0.083659 | 0.109626 | 0.024555 | 10 |
+| Common grid | Progressive Patch Mixer ([SEMixer-inspired](https://arxiv.org/abs/2602.16220)) | muon_mse | 24,473 | 0.088204 ± 0.014817 | 0.087580 | 0.088827 | 0.024895 | 10 |
+| Protected reference | MIRA Regime Linear MoE (protected H2 recipe) | reference_stage2_moe | 10,850 | 0.085759 ± 0.030587 | 0.070096 | 0.101423 | 0.024689 | 10 |
+| Protected reference | Spectral Patch MoE (protected H3 #3 recipe) | reference_spectral_patch_trial3 | 10,606 | 0.073814 ± 0.025153 | 0.063758 | 0.083869 | 0.024772 | 10 |
+| Common grid | Spectral Patch MoE (M²FMoE + SEMixer-inspired) | muon_mse | 34,366 | 0.072984 ± 0.018654 | 0.071805 | 0.074163 | 0.025650 | 10 |
+| Common grid | Spectral Regime MoE ([M²FMoE-inspired](https://arxiv.org/abs/2601.08631)) | muon_huber | 12,508 | 0.068213 ± 0.026514 | 0.043731 | 0.092696 | 0.025055 | 10 |
+
+Each confirmed candidate completed two folds × five seeds × twelve epochs. The common grid screened four recipes per family on both folds at six epochs with seed 42. Parameter counts and computation differ between architectures. Fold/seed SD describes dispersion on shared dates, not a confidence interval. Family selection compares complete recipes; only the selected recipe per family received five-seed confirmation, so these results do not isolate a general optimizer or loss advantage. The protected H3 trial-3 recipe is newly confirmed in B1; its earlier H3 row retains its screen-only identity. Checkpoint hashes and numerical scores were verified; prediction inference was not replayed.
+
 ## Descriptive progress between the two HPO studies
 
 On the same 11,977 forecast endpoints and 11,972 observed labels, Stage 2's selected MoE has **+0.011075 higher test Rank IC** and **0.199% lower RMSE** than the initial search's selected Mixer. The post-hoc paired 95% Rank IC interval **[-0.003017, +0.022951] includes zero**. Confirmation changed from six epochs/three seeds to twelve epochs/five seeds; the difference does not isolate an architecture or optimizer gain.
@@ -142,7 +159,7 @@ The separate comparison uses 5-session circular date blocks, 2,000 draws and see
 
 ## Historical portfolio backtests and native Qlib charts
 
-The latest selected forecast has **-10.646% net return** over 41 portfolio days and **+3.482 percentage points** relative to CSI300. **It lost money over this historical interval.** The highest observed net return in H3 belongs to **Regime Linear MoE (H2 recipe)** at **-5.575%**. Selection remains the locked validation choice; portfolio returns do not rerank candidates.
+The H3 validation-selected forecast has **-10.646% net return** over 41 portfolio days and **+3.482 percentage points** relative to CSI300. **It lost money over this historical interval.** The highest observed net return in H3 belongs to **Regime Linear MoE (H2 recipe)** at **-5.575%**. Selection remains the locked validation choice; portfolio returns do not rerank candidates.
 
 | Experiment | Forecast | Portfolio dates | Gross return | Net return | CSI300 return | Net − CSI300 | Net max drawdown | Mean daily turnover |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |

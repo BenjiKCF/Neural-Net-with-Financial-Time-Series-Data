@@ -155,3 +155,14 @@ def test_candidate_resolution_does_not_mutate_registered_config(study, config):
     original = copy.deepcopy(config)
     study.candidates(config)
     assert config == original
+
+
+def test_generated_folds_match_json_registration_and_still_reject_date_drift(study, config):
+    calendar = pd.bdate_range("2024-01-01", "2026-11-26")
+    generated = study.make_validation_folds(calendar, config)
+    registered = json.loads(json.dumps(generated))
+    assert study.frozen_folds(calendar, config, registered) == registered
+    changed = copy.deepcopy(registered)
+    changed[0]["segments"]["valid"][0] = "2026-01-01"
+    with pytest.raises(ValueError, match="Chronological folds differ"):
+        study.frozen_folds(calendar, config, changed)

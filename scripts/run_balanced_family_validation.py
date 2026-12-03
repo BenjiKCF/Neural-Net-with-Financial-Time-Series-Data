@@ -159,6 +159,16 @@ def checked_path(root, name):
     return path
 
 
+def frozen_folds(calendar, config, expected):
+    # Segment bounds produced by resolve_segments are tuples; the immutable
+    # reference protocol stores the same bounds as JSON arrays. Compare their
+    # canonical stored representation without weakening any date boundary.
+    folds = json.loads(json.dumps(make_validation_folds(calendar, config)))
+    if folds != expected:
+        raise ValueError("Chronological folds differ from the frozen H3 folds")
+    return folds
+
+
 def register(provider, root, config, config_path, group):
     resolved = candidates(config)
     if group not in resolved:
@@ -170,9 +180,7 @@ def register(provider, root, config, config_path, group):
             or metadata.get("release_tag") != config["release"]
             or metadata.get("source") != "chenditc/investment_data"):
         raise ValueError("Provider differs from the verified frozen H3 data")
-    folds = make_validation_folds(_read_calendar(provider), config)
-    if folds != frozen["folds"]:
-        raise ValueError("Chronological folds differ from the frozen H3 folds")
+    folds = frozen_folds(_read_calendar(provider), config, frozen["folds"])
     original = read(REPO / "configs/hpo_research2026.json")["reference_candidates"]
     trial = next(t for t in read(REPO / H3 / "trials.json")["trials"] if t["number"] == 3)
     expected_refs = {**original, "reference_spectral_patch_trial3": trial["attributes"]["config"]}

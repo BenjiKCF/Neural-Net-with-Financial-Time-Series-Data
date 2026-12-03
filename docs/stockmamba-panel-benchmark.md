@@ -19,12 +19,22 @@ The runner writes protocol, full per-fit weights/receipts, validation-only selec
 
 ## External vs current local evidence
 
-| Result | IC | Rank IC | Parameters | Scope |
-| --- | ---: | ---: | ---: | --- |
-| StockMamba (author reported) | 0.065 | 0.069 | 1.63M (reported) | Alpha158 + 63 context, five-day, 2020–2022 |
-| MIRA H2 Regime Linear MoE | 0.045572 | 0.056088 | 10,850 | 157 factors, one-day, 2026 |
-| MIRA H1 Mixer | 0.030474 | 0.045013 | 10,137 | 157 factors, one-day, 2026 |
-| Local five-day comparison | — | — | — | Execution pending; no fabricated results |
+The paper reports IC **0.065**, Rank IC **0.069** and **1.63M parameters** for its five-day CSI300 experiment, with 158 stock factors plus 63 index features and a Q3 2020–Q4 2022 test period. These are external reference values, not a matched comparison with MIRA's smaller models and 2026 data. [Published protocol and results](https://doi.org/10.3390/math14111859).
+
+The table below compares all seven local arms on the same five-day target, 157-factor panels and frozen provider. Validation averages two chronological folds × three seeds; the historical test covers **9 September–11 November 2026**, with 40 dates and 11,948 observed labels. Values come from the [recovered audit](../reports/panel-five-day/recovered-46643405097.json), which verified all 42 validation fits and retained all seven forecast sets. The original workflow stage failed before finalizing its result/manifest; the numerical evidence was subsequently recovered and audited.
+
+| Local model / origin | Params | Validation Rank IC | Test IC | Test Rank IC | Test RMSE |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| MIRA-R (ours; validation-selected) | 61,928 | 0.093451 | -0.038107 | -0.019212 | 0.060733 |
+| MIRA Multiscale Residual Mixer (ours) | 10,137 | 0.091986 | -0.016857 | 0.005627 | 0.059295 |
+| MIRA Regime Linear MoE (ours) | 10,850 | 0.091446 | -0.016957 | 0.005488 | 0.059269 |
+| Static market gate (local control) | 38,526 | 0.086074 | -0.134625 | -0.077748 | 0.062330 |
+| Multiscale linear (local control) | 629 | 0.077793 | -0.029278 | -0.004417 | 0.059554 |
+| StockMamba-inspired rank | 61,038 | 0.060161 | -0.020989 | -0.015774 | 0.058827 |
+| StockMamba-inspired MSE | 61,038 | 0.038923 | -0.125929 | -0.088704 | 0.059065 |
+| Zero return | 0 | — | — | — | 0.058355 |
+
+MIRA-R led validation by **+0.033289 Rank IC** over the StockMamba-inspired rank arm, but its historical test Rank IC was lower by **-0.003438**. Mixer and MoE had higher historical test Rank IC than the two StockMamba-inspired arms; this does not change the validation selection. Every learned arm had worse test RMSE than zero return. These comparisons describe local compact implementations, not a reproduction of the paper's published results or evidence of prospective performance. The separate [five-seed MIRA-R search](mira-r-validation-search.md) has a different confirmation budget and is reported separately.
 
 Next: qualify full Alpha158/VWAP and source index histories; reproduce upstream MASTER, TRA and DoubleEnsemble where input/licensing permits; use matched folds and targets, then search expert count, context width, lookback, rank weight, temperature and training history. Retain economic evaluation separately with a costed Qlib portfolio policy and explicit overlapping-horizon position rules.
 

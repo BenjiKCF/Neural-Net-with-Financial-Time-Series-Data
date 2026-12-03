@@ -92,8 +92,8 @@ def test_panel_json_undefined_correlations_are_null(tmp_path):
 
 
 def test_native_label_name_survives_actual_control_fit_and_score():
-    from sklearn.linear_model import Ridge
     import lightgbm as lgb
+    from sklearn.linear_model import Ridge
 
     m = module("run_matched_qlib_controls")
     rng = np.random.default_rng(42)

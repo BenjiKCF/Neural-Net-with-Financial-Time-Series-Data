@@ -1,0 +1,15 @@
+{
+  "identity": {
+    "protocol_sha256": "c0218248d2b48d37c87c94fb6300f3200adacbe5466b961d3476ebb241c82de7",
+    "fold": "2023",
+    "model": "moe",
+    "seed": 2026
+  },
+  "files": {
+    "checkpoint/metadata.json": "e7fcfe63babc9e962b7dded03c7572a1be32732eb08ce807708dfb7de2ca82ca",
+    "checkpoint/weights.npz": "fc399d2aa8d3c0c01b54f502488dac9a0a559d113c2aafc46ccf4ebc8273bfb5",
+    "fit.json": "6ef0e7654285664524f3b4c2f9af5f481143df7148b04bcec55afab4e47bf203",
+    "validation_daily.csv": "edf2e3cded3959c9c9e154fceb2ed25223680a2158896ba063e29a2d990e143a",
+    "validation_predictions.csv": "d7d123c61b7831f7bc22449bb981fc96d89d3fdc05ac29a94e6143c69cf10fd5"
+  }
+}

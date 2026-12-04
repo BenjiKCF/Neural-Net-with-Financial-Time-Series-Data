@@ -1,0 +1,16 @@
+{
+  "prediction_count": 17963,
+  "evaluated_count": 17921,
+  "unavailable_label_count": 42,
+  "rmse": 0.024010039126241483,
+  "mae": 0.01586204111656265,
+  "zero_return_rmse": 0.023432698100805283,
+  "directional_accuracy": 0.4915462306790916,
+  "pooled_pearson_correlation": 0.02154013254337007,
+  "ic": 0.036755323638427324,
+  "rank_ic": 0.03844121954563678,
+  "ic_ir": 0.18599024971736977,
+  "rank_ic_ir": 0.19647793955087803,
+  "ic_days": 60,
+  "rank_ic_days": 60
+}

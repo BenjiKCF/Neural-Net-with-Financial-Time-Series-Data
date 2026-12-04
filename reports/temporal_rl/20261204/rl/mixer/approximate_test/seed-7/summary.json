@@ -1,0 +1,14 @@
+{
+  "episode": "mixer-2025",
+  "days": 60,
+  "net_cumulative_return": -0.04447919222077168,
+  "benchmark_cumulative_return": -0.032952507774355544,
+  "net_excess_return": -0.011526684446416136,
+  "sharpe_zero_cash": -1.0553661306854276,
+  "max_drawdown": -0.07684451088131905,
+  "mean_turnover": 0.9259149300805747,
+  "mean_exposure": 0.9500000000000003,
+  "missing_reward_candidates": 0,
+  "held_missing_reward": 0,
+  "simulation": "fractional shares; costed next-close; no minimum fees, price limits, suspensions, lot constraints, market impact or terminal liquidation"
+}

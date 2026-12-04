@@ -1,0 +1,20 @@
+{
+  "days": 61,
+  "start": "2021-01-05",
+  "end": "2021-04-07",
+  "net_return": -0.0642085868456469,
+  "benchmark_return": -0.031128941721091596,
+  "net_excess_return": -0.0330796451245553,
+  "maximum_drawdown": -0.18429455238916204,
+  "information_ratio": -1.562222563122299,
+  "mean_daily_turnover": 0.2058518135732605,
+  "total_cost_ratio": 0.012064967003594093,
+  "net_final_account": 93579141.3154353,
+  "maximum_account_reconciliation_error": 2.9802322387695312e-08,
+  "strategy": "official_topk_dropout",
+  "mean_exposure": 0.989704955641331,
+  "mean_holdings": 49.90163934426229,
+  "forecast_rows": 18000,
+  "prediction_pre_shifted": false,
+  "execution": "Official Qlib SimulatorExecutor/exchange, daily close; CN lots, commissions and price limits; no market impact or extra slippage"
+}

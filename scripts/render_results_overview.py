@@ -22,6 +22,7 @@ PART4 = Path("reports/part4/full_20261130")
 TRAINING_AUDIT = Path("reports/part4/training_receipt_audit.json")
 CROSS_STUDY = Path("reports/hyperparameter_search/stage2_comparison_audit.json")
 BALANCED_STUDY = Path("reports/balanced_family/20261203")
+TEMPORAL_RL_STUDY = Path("reports/temporal_rl/20261204")
 BALANCED_FAMILIES = (
     "multiscale_residual_mixer", "regime_linear_moe", "spectral_regime_moe",
     "progressive_patch_mixer", "spectral_patch_moe",
@@ -111,6 +112,181 @@ def verify_manifest(base: Path):
 def close(actual, expected, label):
     if not math.isclose(actual, expected, rel_tol=1e-8, abs_tol=5e-10):
         raise ValueError(f"Inconsistent {label}: {actual!r} != {expected!r}")
+
+
+def load_temporal_rl_study():
+    """Read only a complete, hash-verified temporal/RL publication.
+
+    The publisher's separate --verify-only gate recomputes its full scientific
+    evidence. This renderer verifies publication coverage, completion and the
+    summary roster before displaying any of its numbers.
+    """
+    base = ROOT / TEMPORAL_RL_STUDY
+    if not base.exists():
+        return None
+    if base.is_symlink() or not base.is_dir():
+        raise ValueError("Temporal/RL publication must be a real directory")
+    required = {
+        "comparison.json", "comparison.png", "RESULTS.md", "publication_audit.json",
+        "forecast_comparison.csv", "portfolio_2025.csv", "policy_seeds.csv",
+        "episode_quality.csv", "official_aligned_portfolios.csv",
+        "temporal/protocol.json", "temporal/result.json", "rl/protocol.json",
+        "rl/mixer/result.json", "rl/moe/result.json", "official/canonical/result.json",
+        "official/canonical/protocol.json", "official/matched_aligned/result.json",
+        "official/canonical_figures/report.html",
+        "publication_source/publish_temporal_rl_results.py",
+    }
+    manifest_path = base / "manifest.json"
+    if not manifest_path.is_file() or manifest_path.is_symlink():
+        raise ValueError("Temporal/RL publication is incomplete: missing manifest")
+    manifest = read_json(TEMPORAL_RL_STUDY / "manifest.json")
+    files = manifest.get("files", {})
+    actual = {path.relative_to(base).as_posix() for path in base.rglob("*")
+              if path.is_file() and path != manifest_path}
+    if (manifest.get("schema_version") != 1 or not required.issubset(files)
+            or set(files) != actual or manifest.get("file_count") != len(files)):
+        raise ValueError("Temporal/RL publication file coverage is incomplete")
+    total = 0
+    for name, receipt in files.items():
+        path = base / name
+        if path.is_symlink() or not path.resolve().is_relative_to(base.resolve()):
+            raise ValueError("Temporal/RL publication path escapes its study")
+        size = path.stat().st_size
+        if size != receipt["bytes"] or digest(path) != receipt["sha256"]:
+            raise ValueError(f"Temporal/RL publication hash or size differs: {name}")
+        total += size
+    if total != manifest.get("total_bytes"):
+        raise ValueError("Temporal/RL publication byte count differs")
+    result = read_json(TEMPORAL_RL_STUDY / "comparison.json")
+    audit = read_json(TEMPORAL_RL_STUDY / "publication_audit.json")
+    counts = {"forecaster_fits": 40, "policy_fits": 10, "official_model_fits": 5}
+    if (result.get("schema_version") != 1
+            or result.get("status") != "complete_verified_publication"
+            or audit.get("status") != "verified_before_copy"
+            or audit.get("source_copies_byte_identical") is not True
+            or audit.get("native_qlib_figures") != 13
+            or any(record.get(key) != count for record in (result, audit)
+                   for key, count in counts.items())):
+        raise ValueError("Temporal/RL publication completion or fit counts differ")
+    copied = audit.get("copied_source_files", {})
+    if not copied or any(name not in files or files[name]["sha256"] != value
+                         for name, value in copied.items()):
+        raise ValueError("Temporal/RL copied-source audit differs from the manifest")
+    publisher = "publication_source/publish_temporal_rl_results.py"
+    if audit.get("publisher_sha256") != files[publisher]["sha256"]:
+        raise ValueError("Temporal/RL publisher source hash differs")
+    temporal = read_json(TEMPORAL_RL_STUDY / "temporal/protocol.json")
+    allocation = read_json(TEMPORAL_RL_STUDY / "rl/protocol.json")
+    if (result["temporal_protocol_sha256"] != temporal["identity_sha256"]
+            or result["allocation_protocol_sha256"] != allocation["identity_sha256"]
+            or allocation["forecast_protocol_sha256"] != temporal["identity_sha256"]
+            or result["provider"] != temporal["provider"]
+            or result["provider"] != allocation["provider"]):
+        raise ValueError("Temporal/RL summary protocol or provider binding differs")
+    years, models, seeds = ("2019", "2021", "2023", "2025"), ("mixer", "moe"), (7, 42, 101, 913, 2026)
+    forecasts = result["forecast_rows"]
+    expected = {(year, model) for year in years for model in (*models, "official_lightgbm")}
+    if len(forecasts) != 12 or {(row["year"], row["model"]) for row in forecasts} != expected:
+        raise ValueError("Temporal/RL forecast window/model roster differs")
+    for row in forecasts:
+        official = row["model"] == "official_lightgbm"
+        if (row["forecaster_fits"] != (1 if official else 5)
+                or row["features"] != (158 if official else 157)
+                or not all(math.isfinite(row[key]) for key in ("ic", "rank_ic"))):
+            raise ValueError("Temporal/RL forecast comparison contract differs")
+    policies = result["policy_seed_rows"]
+    if (len(policies) != 10
+            or {(row["model"], row["seed"]) for row in policies}
+            != {(model, seed) for model in models for seed in seeds}):
+        raise ValueError("Temporal/RL policy seed roster differs")
+    portfolios = result["portfolio_2025_rows"]
+    expected = {("official_lightgbm", "official_topk_dropout")} | {
+        (model, strategy) for model in models
+        for strategy in ("official_topk_dropout", "initial_rank_prior", "rl_selected")}
+    if (len(portfolios) != 7
+            or {(row["model"], row["strategy"]) for row in portfolios} != expected):
+        raise ValueError("Temporal/RL portfolio comparison roster differs")
+    for model in models:
+        policy_rows = [row for row in policies if row["model"] == model]
+        rows = {row["strategy"]: row for row in portfolios if row["model"] == model}
+        summary = result["allocation_model_summary"][model]
+        mean = statistics.mean(row["net_return"] for row in policy_rows)
+        if (summary["prior_selected"] != sum(row["selected_epoch"] == 0 for row in policy_rows)
+                or summary["seeds_beating_topk"] != sum(
+                    row["net_return"] > rows["official_topk_dropout"]["net_return"]
+                    for row in policy_rows)
+                or rows["rl_selected"]["policies"] != 5):
+            raise ValueError("Temporal/RL policy summary counts differ")
+        close(mean, rows["rl_selected"]["net_return"], "Temporal/RL policy mean return")
+        close(mean - rows["official_topk_dropout"]["net_return"],
+              summary["rl_minus_topk_mean_net_return"], "Temporal/RL versus TopkDropout")
+    canonical = read_json(TEMPORAL_RL_STUDY / "official/canonical/result.json")
+    if (canonical.get("status") != "COMPLETED"
+            or canonical.get("scope") != "canonical_official_dates"
+            or canonical != result["canonical"]["result"]
+            or result["canonical"]["figure_count"] != 13):
+        raise ValueError("Temporal/RL canonical official result differs")
+    return {"base": TEMPORAL_RL_STUDY.as_posix(), "result": result,
+            "manifest": manifest, "audit": audit}
+
+
+def temporal_rl_highlights(study, prefix=""):
+    """Keep current evidence prominent without duplicating its detailed tables."""
+    if study is None:
+        return []
+    data, base = study["result"], prefix + study["base"]
+    means = {model: statistics.mean(row["rank_ic"] for row in data["forecast_rows"]
+                                     if row["model"] == model)
+             for model in ("mixer", "moe", "official_lightgbm")}
+    portfolios = {(row["model"], row["strategy"]): row for row in data["portfolio_2025_rows"]}
+    returns = {model: {strategy: portfolios[model, strategy]["net_return"]
+                       for strategy in ("official_topk_dropout", "rl_selected")}
+               for model in ("mixer", "moe")}
+    official = portfolios["official_lightgbm", "official_topk_dropout"]
+    prior = data["allocation_model_summary"]
+    canonical = data["canonical"]
+    cr = canonical["result"]
+    return [
+        "**Latest temporal and RL comparison:** Completed and verified **40 forecaster fits, "
+        "five official LightGBM controls and ten portfolio-policy fits**. Across the four "
+        "60-session test windows in 2019/2021/2023/2025, mean test Rank IC was "
+        f"**{means['mixer']:.6f} for Mixer**, **{means['moe']:.6f} for compact MoE**, "
+        f"and **{means['official_lightgbm']:.6f} for matched official LightGBM**. "
+        "MIRA averages five seed forecasts before scoring; each official control is one fit. "
+        "These are retrospective tests of the frozen B1 recipes, with 157 MIRA factors "
+        "versus official Alpha158's 158; they do not replace the registered B1 selection.",
+        f"**Same-period portfolios ({data['portfolio_2025_start']}–{data['portfolio_2025_end']}; "
+        f"{data['portfolio_2025_days']} trading days):** Mixer with TopkDropout returned "
+        f"{100 * returns['mixer']['official_topk_dropout']:+.3f}% after costs; its RL procedure "
+        f"averaged {100 * returns['mixer']['rl_selected']:+.3f}%. MoE with TopkDropout returned "
+        f"{100 * returns['moe']['official_topk_dropout']:+.3f}%; its RL procedure averaged "
+        f"{100 * returns['moe']['rl_selected']:+.3f}%. Official LightGBM/TopkDropout returned "
+        f"{100 * official['net_return']:+.3f}%, versus CSI300 "
+        f"{100 * official['benchmark_return']:+.3f}%. RL averages all five policy runs on "
+        "the same market path. Validation retained the untrained epoch-zero allocator for "
+        f"{prior['mixer']['prior_selected']}/5 Mixer seeds and {prior['moe']['prior_selected']}/5 MoE seeds; "
+        "those cases are not learned improvements. No automatic strategy replacement follows.",
+        "**Direct canonical Qlib baseline, separate dates:** The original "
+        f"{canonical['prediction_start']}–{canonical['prediction_end']} LightGBM/Alpha158/TopkDropout "
+        f"run achieved Rank IC {cr['official_metrics']['Rank IC']:.6f}, "
+        f"{100 * cr['cumulative_portfolio_net_return']:+.3f}% compounded net return and "
+        f"{100 * cr['cumulative_benchmark_return']:+.3f}% for CSI300 over "
+        f"{cr['backtest_days']} days. It uses the pinned official recipe on our frozen provider "
+        "and belongs to a different training/test period from the comparison above. "
+        f"[Full per-window and portfolio tables]({base}/RESULTS.md) · "
+        f"[Comparison chart]({base}/comparison.png) · "
+        f"[Native Qlib charts]({base}/official/canonical_figures/report.html) · "
+        f"[Protocol and provenance]({prefix}docs/official-qlib-baseline.md).",
+    ]
+
+
+def temporal_rl_source_hashes(study):
+    if study is None:
+        return {}
+    base = study["base"]
+    return {f"{base}/manifest.json": digest(ROOT / base / "manifest.json"),
+            **{f"{base}/{name}": receipt["sha256"]
+               for name, receipt in study["manifest"]["files"].items()}}
 
 
 def load_study(base: Path, part4=False):
@@ -923,7 +1099,7 @@ def render_part4_details(study, audit):
     return "\n\n".join(parts)
 
 
-def render_overview(part4, hpos, audit, comparison, backtests=(), balanced=None):
+def render_overview(part4, hpos, audit, comparison, backtests=(), balanced=None, temporal_rl=None):
     paragraphs = [
         "# MIRA — verified research results",
         "**Multiscale Investment Research Architecture**",
@@ -932,6 +1108,8 @@ def render_overview(part4, hpos, audit, comparison, backtests=(), balanced=None)
         "table is generated from saved evidence. All studies use the verified "
         "26 November 2026 chenditc Qlib snapshot and historical CSI300 membership; their "
         "training budgets, test dates and batching contracts differ.",
+        *(["## Latest temporal generalization and RL selection",
+           *temporal_rl_highlights(temporal_rl, "../")] if temporal_rl is not None else []),
         "## Experiment key and budgets", study_index(part4, hpos),
         "The experiment column preserves the data and training contract behind each row. "
         "Part 4 uses an earlier test interval to observe the 10-day target. HPO studies can share test "
@@ -979,7 +1157,7 @@ def render_overview(part4, hpos, audit, comparison, backtests=(), balanced=None)
     return "\n\n".join(paragraphs) + "\n"
 
 
-def render_readme_results(part4, hpos, comparison, backtests=(), balanced=None):
+def render_readme_results(part4, hpos, comparison, backtests=(), balanced=None, temporal_rl=None):
     """Compact landing-page scorecard; detailed reports preserve all experiments."""
     studies = {study["key"]: study for study in hpos}
     h3, h2, h1 = (studies[key]["result"] for key in ("H3", "H2", "H1"))
@@ -1071,7 +1249,12 @@ def render_readme_results(part4, hpos, comparison, backtests=(), balanced=None):
     paragraphs = [
         "## Current verified results",
         "<!-- Generated by scripts/render_results_overview.py. -->",
+        "All results use the frozen 26 November 2026 chenditc snapshot and historical CSI300 "
+        "membership. MIRA retains 157 factors; the direct official Qlib controls use 158. "
+        "One-day and five-day targets differ; rows are not a global ranking."
+        if temporal_rl is not None else
         "All results use the frozen 26 November 2026 chenditc snapshot and historical CSI300 membership (157 factors). One-day and five-day targets differ; rows are not a global ranking.",
+        *temporal_rl_highlights(temporal_rl),
         "<a id=\"unified-one-day-results\"></a>",
         table,
         "**Screen** = single-seed, latest-fold completed H3 trial. **Validation** = mean across registered confirmation fits unless marked H2 control (one final fold). **—** means not evaluated, undefined or not applicable, never zero. H2 and H3 reproduced the same MoE/Transformer metrics on the same dates; these are shown once. H3's new hybrid finalists did not win validation, so their test scores were never evaluated.",
@@ -1218,10 +1401,12 @@ def main():
         hpos.append(study)
     backtests = load_backtests(hpos)
     balanced = load_balanced_study()
+    temporal_rl = load_temporal_rl_study()
     output = ROOT / "docs/assets/results"
     output.mkdir(parents=True, exist_ok=True)
     (ROOT / "docs/results-overview.md").write_text(
-        render_overview(part4, hpos, audit, comparison, backtests, balanced), encoding="utf-8")
+        render_overview(part4, hpos, audit, comparison, backtests, balanced, temporal_rl),
+        encoding="utf-8")
     figure_names = [f"{stem}.{suffix}" for stem in ("part4-scorecard", "part4-ablation-intervals")
                     for suffix in ("svg", "png")]
     if args.refresh_figures or any(not (output / name).exists() for name in figure_names):
@@ -1246,6 +1431,7 @@ def main():
         provenance[f"{balanced['base']}/manifest.json"] = digest(ROOT / BALANCED_STUDY / "manifest.json")
         for name, receipt in balanced["manifest"].items():
             provenance[f"{balanced['base']}/{name}"] = receipt["sha256"]
+    provenance.update(temporal_rl_source_hashes(temporal_rl))
     data = {"schema_version": 2, "kind": "mira.results_overview.v2",
             "rmse_gain_definition": "100 * (1 - model_rmse / horizon_zero_return_rmse)",
             "source_sha256": provenance,
@@ -1260,17 +1446,26 @@ def main():
             "protocol_sha256": balanced["protocol"]["identity_sha256"],
         }
         data["studies"].append({"base": balanced["base"], "result": balanced["result"]})
+    if temporal_rl is not None:
+        data["temporal_rl_comparison"] = {
+            "base": temporal_rl["base"], "result": temporal_rl["result"],
+            "publication_audit": temporal_rl["audit"],
+        }
     (output / "overview-data.json").write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     if not args.no_readme:
         path = ROOT / "README.md"
         readme = path.read_text(encoding="utf-8")
         start, end = readme.index("## Current verified results"), readme.index("## Documentation")
-        path.write_text(readme[:start] + render_readme_results(part4, hpos, comparison, backtests, balanced) + readme[end:], encoding="utf-8")
+        path.write_text(readme[:start] + render_readme_results(
+            part4, hpos, comparison, backtests, balanced, temporal_rl) + readme[end:],
+            encoding="utf-8")
     print(f"Rendered {len(hpos)} HPO studies, all {len(part4['result']['test'])} Part 4 variants "
           f"and {len(backtests)} native Qlib backtest studies.")
     print("Checked frozen manifests, locked selection, validation aggregates and parameter counts.")
     if balanced is not None:
         print("Included B1: 40 screening fits, 80 confirmation fits, 8 validation-only result rows.")
+    if temporal_rl is not None:
+        print("Included temporal/RL publication: 40 forecaster fits, 5 official controls and 10 policy fits.")
 
 
 if __name__ == "__main__":

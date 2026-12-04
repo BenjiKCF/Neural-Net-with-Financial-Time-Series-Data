@@ -1,0 +1,14 @@
+{
+  "episode": "moe-2025",
+  "days": 60,
+  "net_cumulative_return": -0.054869137617692854,
+  "benchmark_cumulative_return": -0.032952507774355544,
+  "net_excess_return": -0.02191662984333731,
+  "sharpe_zero_cash": -1.2431299406732834,
+  "max_drawdown": -0.0945184842860467,
+  "mean_turnover": 0.8403383989488507,
+  "mean_exposure": 0.9500000000000003,
+  "missing_reward_candidates": 0,
+  "held_missing_reward": 0,
+  "simulation": "fractional shares; costed next-close; no minimum fees, price limits, suspensions, lot constraints, market impact or terminal liquidation"
+}

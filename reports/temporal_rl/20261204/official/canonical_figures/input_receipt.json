@@ -1,0 +1,15 @@
+{
+  "status": "COMPLETED",
+  "source_run": "canonical_20261204",
+  "source_run_manifest_sha256": "8b89f914c49e6967ff43f4b52d831381332989ac1a819f87d2b88de5405d4da4",
+  "source_files_verified": 24,
+  "original_run_unchanged": true,
+  "source_prediction_sha256": "86f52a5889a32f6ae49d684628bef0e474ea030e124b87cc03008ec520e8fd39",
+  "source_raw_label_sha256": "16853eae75c8c6a0b4359ea0fb04d1bcb4a093e4c77bd456aaef2d279de8e858",
+  "source_portfolio_sha256": "88af636b6ecd73d6dde5702109da8393f5f700d805a0790b4922c4f4042b4521",
+  "figure_manifest_sha256": "21d624267646b905dbf194e07120fef63136f4edf6998776fb535974b8e4c96a",
+  "chart_count": 13,
+  "omissions": [],
+  "score_units": "Official normalized-label forecasts; IC uses raw inference labels",
+  "return_convention": "Native Qlib plots sum daily returns; the curves and drawdowns are additive, not compounded NAV. Native daily risk analysis annualizes with 238 sessions."
+}

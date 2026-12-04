@@ -1,0 +1,87 @@
+qlib_init:
+  provider_uri: /workspace/scratch/4c97e20aba95/MIRA/.data/cn
+  region: cn
+  kernels: 1
+  joblib_backend: threading
+  expression_cache: null
+  dataset_cache: null
+  exp_manager:
+    class: MLflowExpManager
+    module_path: qlib.workflow.expm
+    kwargs:
+      uri: file:///workspace/scratch/4c97e20aba95/MIRA/runs/official_qlib/matched_2019/mlruns
+      default_exp_name: official_qlib_lightgbm_alpha158
+market: csi300
+benchmark: SH000300
+data_handler_config: &id001
+  start_time: '2018-06-01'
+  end_time: '2019-04-02'
+  fit_start_time: '2018-06-01'
+  fit_end_time: '2018-11-26'
+  instruments: csi300
+port_analysis_config: &id002
+  strategy:
+    class: TopkDropoutStrategy
+    module_path: qlib.contrib.strategy
+    kwargs:
+      signal: <PRED>
+      topk: 50
+      n_drop: 5
+  backtest:
+    start_time: '2019-01-02'
+    end_time: '2019-04-02'
+    account: 100000000
+    benchmark: SH000300
+    exchange_kwargs:
+      limit_threshold: 0.095
+      deal_price: close
+      open_cost: 0.0005
+      close_cost: 0.0015
+      min_cost: 5
+task:
+  model:
+    class: LGBModel
+    module_path: qlib.contrib.model.gbdt
+    kwargs:
+      loss: mse
+      colsample_bytree: 0.8879
+      learning_rate: 0.2
+      subsample: 0.8789
+      lambda_l1: 205.6999
+      lambda_l2: 580.9768
+      max_depth: 8
+      num_leaves: 210
+      num_threads: 1
+  dataset:
+    class: DatasetH
+    module_path: qlib.data.dataset
+    kwargs:
+      handler:
+        class: Alpha158
+        module_path: qlib.contrib.data.handler
+        kwargs: *id001
+      segments:
+        train:
+        - '2018-06-01'
+        - '2018-11-26'
+        valid:
+        - '2018-11-29'
+        - '2018-12-26'
+        test:
+        - '2019-01-02'
+        - '2019-04-02'
+  record:
+  - class: SignalRecord
+    module_path: qlib.workflow.record_temp
+    kwargs:
+      model: <MODEL>
+      dataset: <DATASET>
+  - class: SigAnaRecord
+    module_path: qlib.workflow.record_temp
+    kwargs:
+      ana_long_short: false
+      ann_scaler: 252
+  - class: PortAnaRecord
+    module_path: qlib.workflow.record_temp
+    kwargs:
+      config: *id002

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "algorithm": "self_critical_REINFORCE",
+  "features": [
+    "score",
+    "score_rank",
+    "momentum_5",
+    "momentum_20",
+    "volatility_20",
+    "log_volume"
+  ],
+  "config": {
+    "hidden_size": 16,
+    "max_positions": 50,
+    "max_weight": 0.02,
+    "max_gross": 0.95,
+    "epochs": 30,
+    "learning_rate": 0.001,
+    "gamma": 0.99,
+    "entropy_coefficient": 0.001,
+    "buy_cost": 0.0005,
+    "sell_cost": 0.0015,
+    "missing_return": "error"
+  },
+  "center": [
+    -0.001752631336748627,
+    0.5016666666666667,
+    0.011896314804752667,
+    0.04105252627200551,
+    0.024958115140297613,
+    13.783169366333219
+  ],
+  "scale": [
+    0.004957207830429832,
+    0.2886735308396102,
+    0.06689241544926014,
+    0.14601811599419415,
+    0.01108773496762206,
+    1.5275808776541486
+  ],
+  "seed": 7,
+  "metadata": {},
+  "weights_sha256": "29e7e72cf7b723fa9f2e01bfc1bc946a1f17763b001238e84bad78cb5fa6fe43"
+}

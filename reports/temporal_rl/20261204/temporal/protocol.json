@@ -1,0 +1,1517 @@
+{
+  "schema_version": 1,
+  "config": {
+    "schema_version": 1,
+    "name": "mira_frozen_temporal_generalization_20261204_v1",
+    "release": "2026-11-26",
+    "years": [
+      2019,
+      2021,
+      2023,
+      2025
+    ],
+    "test_start_rule": "first observed session on or after January 1",
+    "train_sessions": 120,
+    "valid_sessions": 20,
+    "test_sessions": 60,
+    "warmup_sessions": 64,
+    "label_horizon": 2,
+    "epochs": 12,
+    "seeds": [
+      7,
+      42,
+      101,
+      913,
+      2026
+    ],
+    "num_threads": 2,
+    "device": "cpu",
+    "models": {
+      "mixer": {
+        "architecture": "multiscale_residual_mixer",
+        "expected_parameters": 10137,
+        "recipe": {
+          "d_feat": 157,
+          "d_model": 32,
+          "nhead": 2,
+          "num_layers": 1,
+          "dropout": 0.0,
+          "sequence_length": 32,
+          "lr": 0.001,
+          "weight_decay": 1e-05,
+          "decay_mode": "selective",
+          "batch_size": 256,
+          "huber_delta": 0.75,
+          "ic_weight": 0.1,
+          "grad_clip": 1.0,
+          "schedule": "constant",
+          "warmup_fraction": 0.0,
+          "min_lr_ratio": 0.05,
+          "beta1": 0.9,
+          "beta2": 0.98,
+          "momentum": 0.95,
+          "aux_loss_weight": 0.01,
+          "muon_lr": 0.005,
+          "muon_adjust_lr_fn": null,
+          "architecture_kwargs": {},
+          "optimizer": "adamw",
+          "loss": "huber",
+          "architecture": "multiscale_residual_mixer"
+        }
+      },
+      "moe": {
+        "architecture": "regime_linear_moe",
+        "expected_parameters": 2210,
+        "recipe": {
+          "d_feat": 157,
+          "d_model": 32,
+          "nhead": 2,
+          "num_layers": 1,
+          "dropout": 0.0,
+          "sequence_length": 32,
+          "lr": 0.001,
+          "weight_decay": 1e-05,
+          "decay_mode": "selective",
+          "batch_size": 256,
+          "huber_delta": 0.75,
+          "ic_weight": 0.1,
+          "grad_clip": 1.0,
+          "schedule": "constant",
+          "warmup_fraction": 0.0,
+          "min_lr_ratio": 0.05,
+          "beta1": 0.9,
+          "beta2": 0.98,
+          "momentum": 0.95,
+          "aux_loss_weight": 0.01,
+          "muon_lr": 0.005,
+          "muon_adjust_lr_fn": null,
+          "architecture_kwargs": {},
+          "optimizer": "adamw",
+          "loss": "huber",
+          "architecture": "regime_linear_moe"
+        }
+      }
+    },
+    "source_study": {
+      "path": "reports/balanced_family/20261203",
+      "protocol_sha256": "c4597e0bcd4348f9999fcc233af39443fc708e6ae4131117e904513f5d21ebec",
+      "selection": "common-grid adamw_huber recipes; fixed before the new temporal evaluation"
+    },
+    "policy_roles": {
+      "2019": "train",
+      "2021": "train",
+      "2023": "validation",
+      "2025": "test"
+    },
+    "expected_fits": 40,
+    "interpretation": "Retrospective transfer across historical windows. Architecture and recipe selection occurred in 2026, so these are not prospective untouched tests."
+  },
+  "resolved_candidates": {
+    "mixer": {
+      "architecture": "multiscale_residual_mixer",
+      "d_feat": 157,
+      "d_model": 32,
+      "nhead": 2,
+      "num_layers": 1,
+      "dropout": 0.0,
+      "architecture_kwargs": {},
+      "sequence_length": 32,
+      "optimizer": "adamw",
+      "lr": 0.001,
+      "weight_decay": 1e-05,
+      "decay_mode": "selective",
+      "batch_size": 256,
+      "loss": "huber",
+      "huber_delta": 0.75,
+      "ic_weight": 0.1,
+      "grad_clip": 1.0,
+      "schedule": "constant",
+      "warmup_fraction": 0.0,
+      "min_lr_ratio": 0.05,
+      "beta1": 0.9,
+      "beta2": 0.98,
+      "momentum": 0.95,
+      "aux_loss_weight": 0.01,
+      "muon_lr": 0.005,
+      "muon_adjust_lr_fn": null
+    },
+    "moe": {
+      "architecture": "regime_linear_moe",
+      "d_feat": 157,
+      "d_model": 32,
+      "nhead": 2,
+      "num_layers": 1,
+      "dropout": 0.0,
+      "architecture_kwargs": {},
+      "sequence_length": 32,
+      "optimizer": "adamw",
+      "lr": 0.001,
+      "weight_decay": 1e-05,
+      "decay_mode": "selective",
+      "batch_size": 256,
+      "loss": "huber",
+      "huber_delta": 0.75,
+      "ic_weight": 0.1,
+      "grad_clip": 1.0,
+      "schedule": "constant",
+      "warmup_fraction": 0.0,
+      "min_lr_ratio": 0.05,
+      "beta1": 0.9,
+      "beta2": 0.98,
+      "momentum": 0.95,
+      "aux_loss_weight": 0.01,
+      "muon_lr": 0.005,
+      "muon_adjust_lr_fn": null
+    }
+  },
+  "folds": [
+    {
+      "id": "2019",
+      "segments": {
+        "train": [
+          "2018-06-01",
+          "2018-11-26"
+        ],
+        "valid": [
+          "2018-11-29",
+          "2018-12-26"
+        ],
+        "test": [
+          "2019-01-02",
+          "2019-04-02"
+        ]
+      },
+      "data_start": "2018-02-27",
+      "tuning_data_end": "2018-12-28",
+      "evaluation_data_end": "2019-04-04",
+      "train_label_available_through": "2018-11-28",
+      "selection_label_available_through": "2018-12-28",
+      "policy_role": "train",
+      "test_signal_clock": [
+        {
+          "datetime": "2019-01-02",
+          "execution_datetime": "2019-01-03",
+          "label_available_datetime": "2019-01-04"
+        },
+        {
+          "datetime": "2019-01-03",
+          "execution_datetime": "2019-01-04",
+          "label_available_datetime": "2019-01-07"
+        },
+        {
+          "datetime": "2019-01-04",
+          "execution_datetime": "2019-01-07",
+          "label_available_datetime": "2019-01-08"
+        },
+        {
+          "datetime": "2019-01-07",
+          "execution_datetime": "2019-01-08",
+          "label_available_datetime": "2019-01-09"
+        },
+        {
+          "datetime": "2019-01-08",
+          "execution_datetime": "2019-01-09",
+          "label_available_datetime": "2019-01-10"
+        },
+        {
+          "datetime": "2019-01-09",
+          "execution_datetime": "2019-01-10",
+          "label_available_datetime": "2019-01-11"
+        },
+        {
+          "datetime": "2019-01-10",
+          "execution_datetime": "2019-01-11",
+          "label_available_datetime": "2019-01-14"
+        },
+        {
+          "datetime": "2019-01-11",
+          "execution_datetime": "2019-01-14",
+          "label_available_datetime": "2019-01-15"
+        },
+        {
+          "datetime": "2019-01-14",
+          "execution_datetime": "2019-01-15",
+          "label_available_datetime": "2019-01-16"
+        },
+        {
+          "datetime": "2019-01-15",
+          "execution_datetime": "2019-01-16",
+          "label_available_datetime": "2019-01-17"
+        },
+        {
+          "datetime": "2019-01-16",
+          "execution_datetime": "2019-01-17",
+          "label_available_datetime": "2019-01-18"
+        },
+        {
+          "datetime": "2019-01-17",
+          "execution_datetime": "2019-01-18",
+          "label_available_datetime": "2019-01-21"
+        },
+        {
+          "datetime": "2019-01-18",
+          "execution_datetime": "2019-01-21",
+          "label_available_datetime": "2019-01-22"
+        },
+        {
+          "datetime": "2019-01-21",
+          "execution_datetime": "2019-01-22",
+          "label_available_datetime": "2019-01-23"
+        },
+        {
+          "datetime": "2019-01-22",
+          "execution_datetime": "2019-01-23",
+          "label_available_datetime": "2019-01-24"
+        },
+        {
+          "datetime": "2019-01-23",
+          "execution_datetime": "2019-01-24",
+          "label_available_datetime": "2019-01-25"
+        },
+        {
+          "datetime": "2019-01-24",
+          "execution_datetime": "2019-01-25",
+          "label_available_datetime": "2019-01-28"
+        },
+        {
+          "datetime": "2019-01-25",
+          "execution_datetime": "2019-01-28",
+          "label_available_datetime": "2019-01-29"
+        },
+        {
+          "datetime": "2019-01-28",
+          "execution_datetime": "2019-01-29",
+          "label_available_datetime": "2019-01-30"
+        },
+        {
+          "datetime": "2019-01-29",
+          "execution_datetime": "2019-01-30",
+          "label_available_datetime": "2019-01-31"
+        },
+        {
+          "datetime": "2019-01-30",
+          "execution_datetime": "2019-01-31",
+          "label_available_datetime": "2019-02-01"
+        },
+        {
+          "datetime": "2019-01-31",
+          "execution_datetime": "2019-02-01",
+          "label_available_datetime": "2019-02-11"
+        },
+        {
+          "datetime": "2019-02-01",
+          "execution_datetime": "2019-02-11",
+          "label_available_datetime": "2019-02-12"
+        },
+        {
+          "datetime": "2019-02-11",
+          "execution_datetime": "2019-02-12",
+          "label_available_datetime": "2019-02-13"
+        },
+        {
+          "datetime": "2019-02-12",
+          "execution_datetime": "2019-02-13",
+          "label_available_datetime": "2019-02-14"
+        },
+        {
+          "datetime": "2019-02-13",
+          "execution_datetime": "2019-02-14",
+          "label_available_datetime": "2019-02-15"
+        },
+        {
+          "datetime": "2019-02-14",
+          "execution_datetime": "2019-02-15",
+          "label_available_datetime": "2019-02-18"
+        },
+        {
+          "datetime": "2019-02-15",
+          "execution_datetime": "2019-02-18",
+          "label_available_datetime": "2019-02-19"
+        },
+        {
+          "datetime": "2019-02-18",
+          "execution_datetime": "2019-02-19",
+          "label_available_datetime": "2019-02-20"
+        },
+        {
+          "datetime": "2019-02-19",
+          "execution_datetime": "2019-02-20",
+          "label_available_datetime": "2019-02-21"
+        },
+        {
+          "datetime": "2019-02-20",
+          "execution_datetime": "2019-02-21",
+          "label_available_datetime": "2019-02-22"
+        },
+        {
+          "datetime": "2019-02-21",
+          "execution_datetime": "2019-02-22",
+          "label_available_datetime": "2019-02-25"
+        },
+        {
+          "datetime": "2019-02-22",
+          "execution_datetime": "2019-02-25",
+          "label_available_datetime": "2019-02-26"
+        },
+        {
+          "datetime": "2019-02-25",
+          "execution_datetime": "2019-02-26",
+          "label_available_datetime": "2019-02-27"
+        },
+        {
+          "datetime": "2019-02-26",
+          "execution_datetime": "2019-02-27",
+          "label_available_datetime": "2019-02-28"
+        },
+        {
+          "datetime": "2019-02-27",
+          "execution_datetime": "2019-02-28",
+          "label_available_datetime": "2019-03-01"
+        },
+        {
+          "datetime": "2019-02-28",
+          "execution_datetime": "2019-03-01",
+          "label_available_datetime": "2019-03-04"
+        },
+        {
+          "datetime": "2019-03-01",
+          "execution_datetime": "2019-03-04",
+          "label_available_datetime": "2019-03-05"
+        },
+        {
+          "datetime": "2019-03-04",
+          "execution_datetime": "2019-03-05",
+          "label_available_datetime": "2019-03-06"
+        },
+        {
+          "datetime": "2019-03-05",
+          "execution_datetime": "2019-03-06",
+          "label_available_datetime": "2019-03-07"
+        },
+        {
+          "datetime": "2019-03-06",
+          "execution_datetime": "2019-03-07",
+          "label_available_datetime": "2019-03-08"
+        },
+        {
+          "datetime": "2019-03-07",
+          "execution_datetime": "2019-03-08",
+          "label_available_datetime": "2019-03-11"
+        },
+        {
+          "datetime": "2019-03-08",
+          "execution_datetime": "2019-03-11",
+          "label_available_datetime": "2019-03-12"
+        },
+        {
+          "datetime": "2019-03-11",
+          "execution_datetime": "2019-03-12",
+          "label_available_datetime": "2019-03-13"
+        },
+        {
+          "datetime": "2019-03-12",
+          "execution_datetime": "2019-03-13",
+          "label_available_datetime": "2019-03-14"
+        },
+        {
+          "datetime": "2019-03-13",
+          "execution_datetime": "2019-03-14",
+          "label_available_datetime": "2019-03-15"
+        },
+        {
+          "datetime": "2019-03-14",
+          "execution_datetime": "2019-03-15",
+          "label_available_datetime": "2019-03-18"
+        },
+        {
+          "datetime": "2019-03-15",
+          "execution_datetime": "2019-03-18",
+          "label_available_datetime": "2019-03-19"
+        },
+        {
+          "datetime": "2019-03-18",
+          "execution_datetime": "2019-03-19",
+          "label_available_datetime": "2019-03-20"
+        },
+        {
+          "datetime": "2019-03-19",
+          "execution_datetime": "2019-03-20",
+          "label_available_datetime": "2019-03-21"
+        },
+        {
+          "datetime": "2019-03-20",
+          "execution_datetime": "2019-03-21",
+          "label_available_datetime": "2019-03-22"
+        },
+        {
+          "datetime": "2019-03-21",
+          "execution_datetime": "2019-03-22",
+          "label_available_datetime": "2019-03-25"
+        },
+        {
+          "datetime": "2019-03-22",
+          "execution_datetime": "2019-03-25",
+          "label_available_datetime": "2019-03-26"
+        },
+        {
+          "datetime": "2019-03-25",
+          "execution_datetime": "2019-03-26",
+          "label_available_datetime": "2019-03-27"
+        },
+        {
+          "datetime": "2019-03-26",
+          "execution_datetime": "2019-03-27",
+          "label_available_datetime": "2019-03-28"
+        },
+        {
+          "datetime": "2019-03-27",
+          "execution_datetime": "2019-03-28",
+          "label_available_datetime": "2019-03-29"
+        },
+        {
+          "datetime": "2019-03-28",
+          "execution_datetime": "2019-03-29",
+          "label_available_datetime": "2019-04-01"
+        },
+        {
+          "datetime": "2019-03-29",
+          "execution_datetime": "2019-04-01",
+          "label_available_datetime": "2019-04-02"
+        },
+        {
+          "datetime": "2019-04-01",
+          "execution_datetime": "2019-04-02",
+          "label_available_datetime": "2019-04-03"
+        },
+        {
+          "datetime": "2019-04-02",
+          "execution_datetime": "2019-04-03",
+          "label_available_datetime": "2019-04-04"
+        }
+      ]
+    },
+    {
+      "id": "2021",
+      "segments": {
+        "train": [
+          "2020-06-03",
+          "2020-11-27"
+        ],
+        "valid": [
+          "2020-12-02",
+          "2020-12-29"
+        ],
+        "test": [
+          "2021-01-04",
+          "2021-04-02"
+        ]
+      },
+      "data_start": "2020-02-28",
+      "tuning_data_end": "2020-12-31",
+      "evaluation_data_end": "2021-04-07",
+      "train_label_available_through": "2020-12-01",
+      "selection_label_available_through": "2020-12-31",
+      "policy_role": "train",
+      "test_signal_clock": [
+        {
+          "datetime": "2021-01-04",
+          "execution_datetime": "2021-01-05",
+          "label_available_datetime": "2021-01-06"
+        },
+        {
+          "datetime": "2021-01-05",
+          "execution_datetime": "2021-01-06",
+          "label_available_datetime": "2021-01-07"
+        },
+        {
+          "datetime": "2021-01-06",
+          "execution_datetime": "2021-01-07",
+          "label_available_datetime": "2021-01-08"
+        },
+        {
+          "datetime": "2021-01-07",
+          "execution_datetime": "2021-01-08",
+          "label_available_datetime": "2021-01-11"
+        },
+        {
+          "datetime": "2021-01-08",
+          "execution_datetime": "2021-01-11",
+          "label_available_datetime": "2021-01-12"
+        },
+        {
+          "datetime": "2021-01-11",
+          "execution_datetime": "2021-01-12",
+          "label_available_datetime": "2021-01-13"
+        },
+        {
+          "datetime": "2021-01-12",
+          "execution_datetime": "2021-01-13",
+          "label_available_datetime": "2021-01-14"
+        },
+        {
+          "datetime": "2021-01-13",
+          "execution_datetime": "2021-01-14",
+          "label_available_datetime": "2021-01-15"
+        },
+        {
+          "datetime": "2021-01-14",
+          "execution_datetime": "2021-01-15",
+          "label_available_datetime": "2021-01-18"
+        },
+        {
+          "datetime": "2021-01-15",
+          "execution_datetime": "2021-01-18",
+          "label_available_datetime": "2021-01-19"
+        },
+        {
+          "datetime": "2021-01-18",
+          "execution_datetime": "2021-01-19",
+          "label_available_datetime": "2021-01-20"
+        },
+        {
+          "datetime": "2021-01-19",
+          "execution_datetime": "2021-01-20",
+          "label_available_datetime": "2021-01-21"
+        },
+        {
+          "datetime": "2021-01-20",
+          "execution_datetime": "2021-01-21",
+          "label_available_datetime": "2021-01-22"
+        },
+        {
+          "datetime": "2021-01-21",
+          "execution_datetime": "2021-01-22",
+          "label_available_datetime": "2021-01-25"
+        },
+        {
+          "datetime": "2021-01-22",
+          "execution_datetime": "2021-01-25",
+          "label_available_datetime": "2021-01-26"
+        },
+        {
+          "datetime": "2021-01-25",
+          "execution_datetime": "2021-01-26",
+          "label_available_datetime": "2021-01-27"
+        },
+        {
+          "datetime": "2021-01-26",
+          "execution_datetime": "2021-01-27",
+          "label_available_datetime": "2021-01-28"
+        },
+        {
+          "datetime": "2021-01-27",
+          "execution_datetime": "2021-01-28",
+          "label_available_datetime": "2021-01-29"
+        },
+        {
+          "datetime": "2021-01-28",
+          "execution_datetime": "2021-01-29",
+          "label_available_datetime": "2021-02-01"
+        },
+        {
+          "datetime": "2021-01-29",
+          "execution_datetime": "2021-02-01",
+          "label_available_datetime": "2021-02-02"
+        },
+        {
+          "datetime": "2021-02-01",
+          "execution_datetime": "2021-02-02",
+          "label_available_datetime": "2021-02-03"
+        },
+        {
+          "datetime": "2021-02-02",
+          "execution_datetime": "2021-02-03",
+          "label_available_datetime": "2021-02-04"
+        },
+        {
+          "datetime": "2021-02-03",
+          "execution_datetime": "2021-02-04",
+          "label_available_datetime": "2021-02-05"
+        },
+        {
+          "datetime": "2021-02-04",
+          "execution_datetime": "2021-02-05",
+          "label_available_datetime": "2021-02-08"
+        },
+        {
+          "datetime": "2021-02-05",
+          "execution_datetime": "2021-02-08",
+          "label_available_datetime": "2021-02-09"
+        },
+        {
+          "datetime": "2021-02-08",
+          "execution_datetime": "2021-02-09",
+          "label_available_datetime": "2021-02-10"
+        },
+        {
+          "datetime": "2021-02-09",
+          "execution_datetime": "2021-02-10",
+          "label_available_datetime": "2021-02-18"
+        },
+        {
+          "datetime": "2021-02-10",
+          "execution_datetime": "2021-02-18",
+          "label_available_datetime": "2021-02-19"
+        },
+        {
+          "datetime": "2021-02-18",
+          "execution_datetime": "2021-02-19",
+          "label_available_datetime": "2021-02-22"
+        },
+        {
+          "datetime": "2021-02-19",
+          "execution_datetime": "2021-02-22",
+          "label_available_datetime": "2021-02-23"
+        },
+        {
+          "datetime": "2021-02-22",
+          "execution_datetime": "2021-02-23",
+          "label_available_datetime": "2021-02-24"
+        },
+        {
+          "datetime": "2021-02-23",
+          "execution_datetime": "2021-02-24",
+          "label_available_datetime": "2021-02-25"
+        },
+        {
+          "datetime": "2021-02-24",
+          "execution_datetime": "2021-02-25",
+          "label_available_datetime": "2021-02-26"
+        },
+        {
+          "datetime": "2021-02-25",
+          "execution_datetime": "2021-02-26",
+          "label_available_datetime": "2021-03-01"
+        },
+        {
+          "datetime": "2021-02-26",
+          "execution_datetime": "2021-03-01",
+          "label_available_datetime": "2021-03-02"
+        },
+        {
+          "datetime": "2021-03-01",
+          "execution_datetime": "2021-03-02",
+          "label_available_datetime": "2021-03-03"
+        },
+        {
+          "datetime": "2021-03-02",
+          "execution_datetime": "2021-03-03",
+          "label_available_datetime": "2021-03-04"
+        },
+        {
+          "datetime": "2021-03-03",
+          "execution_datetime": "2021-03-04",
+          "label_available_datetime": "2021-03-05"
+        },
+        {
+          "datetime": "2021-03-04",
+          "execution_datetime": "2021-03-05",
+          "label_available_datetime": "2021-03-08"
+        },
+        {
+          "datetime": "2021-03-05",
+          "execution_datetime": "2021-03-08",
+          "label_available_datetime": "2021-03-09"
+        },
+        {
+          "datetime": "2021-03-08",
+          "execution_datetime": "2021-03-09",
+          "label_available_datetime": "2021-03-10"
+        },
+        {
+          "datetime": "2021-03-09",
+          "execution_datetime": "2021-03-10",
+          "label_available_datetime": "2021-03-11"
+        },
+        {
+          "datetime": "2021-03-10",
+          "execution_datetime": "2021-03-11",
+          "label_available_datetime": "2021-03-12"
+        },
+        {
+          "datetime": "2021-03-11",
+          "execution_datetime": "2021-03-12",
+          "label_available_datetime": "2021-03-15"
+        },
+        {
+          "datetime": "2021-03-12",
+          "execution_datetime": "2021-03-15",
+          "label_available_datetime": "2021-03-16"
+        },
+        {
+          "datetime": "2021-03-15",
+          "execution_datetime": "2021-03-16",
+          "label_available_datetime": "2021-03-17"
+        },
+        {
+          "datetime": "2021-03-16",
+          "execution_datetime": "2021-03-17",
+          "label_available_datetime": "2021-03-18"
+        },
+        {
+          "datetime": "2021-03-17",
+          "execution_datetime": "2021-03-18",
+          "label_available_datetime": "2021-03-19"
+        },
+        {
+          "datetime": "2021-03-18",
+          "execution_datetime": "2021-03-19",
+          "label_available_datetime": "2021-03-22"
+        },
+        {
+          "datetime": "2021-03-19",
+          "execution_datetime": "2021-03-22",
+          "label_available_datetime": "2021-03-23"
+        },
+        {
+          "datetime": "2021-03-22",
+          "execution_datetime": "2021-03-23",
+          "label_available_datetime": "2021-03-24"
+        },
+        {
+          "datetime": "2021-03-23",
+          "execution_datetime": "2021-03-24",
+          "label_available_datetime": "2021-03-25"
+        },
+        {
+          "datetime": "2021-03-24",
+          "execution_datetime": "2021-03-25",
+          "label_available_datetime": "2021-03-26"
+        },
+        {
+          "datetime": "2021-03-25",
+          "execution_datetime": "2021-03-26",
+          "label_available_datetime": "2021-03-29"
+        },
+        {
+          "datetime": "2021-03-26",
+          "execution_datetime": "2021-03-29",
+          "label_available_datetime": "2021-03-30"
+        },
+        {
+          "datetime": "2021-03-29",
+          "execution_datetime": "2021-03-30",
+          "label_available_datetime": "2021-03-31"
+        },
+        {
+          "datetime": "2021-03-30",
+          "execution_datetime": "2021-03-31",
+          "label_available_datetime": "2021-04-01"
+        },
+        {
+          "datetime": "2021-03-31",
+          "execution_datetime": "2021-04-01",
+          "label_available_datetime": "2021-04-02"
+        },
+        {
+          "datetime": "2021-04-01",
+          "execution_datetime": "2021-04-02",
+          "label_available_datetime": "2021-04-06"
+        },
+        {
+          "datetime": "2021-04-02",
+          "execution_datetime": "2021-04-06",
+          "label_available_datetime": "2021-04-07"
+        }
+      ]
+    },
+    {
+      "id": "2023",
+      "segments": {
+        "train": [
+          "2022-06-06",
+          "2022-11-28"
+        ],
+        "valid": [
+          "2022-12-01",
+          "2022-12-28"
+        ],
+        "test": [
+          "2023-01-03",
+          "2023-04-03"
+        ]
+      },
+      "data_start": "2022-02-28",
+      "tuning_data_end": "2022-12-30",
+      "evaluation_data_end": "2023-04-06",
+      "train_label_available_through": "2022-11-30",
+      "selection_label_available_through": "2022-12-30",
+      "policy_role": "validation",
+      "test_signal_clock": [
+        {
+          "datetime": "2023-01-03",
+          "execution_datetime": "2023-01-04",
+          "label_available_datetime": "2023-01-05"
+        },
+        {
+          "datetime": "2023-01-04",
+          "execution_datetime": "2023-01-05",
+          "label_available_datetime": "2023-01-06"
+        },
+        {
+          "datetime": "2023-01-05",
+          "execution_datetime": "2023-01-06",
+          "label_available_datetime": "2023-01-09"
+        },
+        {
+          "datetime": "2023-01-06",
+          "execution_datetime": "2023-01-09",
+          "label_available_datetime": "2023-01-10"
+        },
+        {
+          "datetime": "2023-01-09",
+          "execution_datetime": "2023-01-10",
+          "label_available_datetime": "2023-01-11"
+        },
+        {
+          "datetime": "2023-01-10",
+          "execution_datetime": "2023-01-11",
+          "label_available_datetime": "2023-01-12"
+        },
+        {
+          "datetime": "2023-01-11",
+          "execution_datetime": "2023-01-12",
+          "label_available_datetime": "2023-01-13"
+        },
+        {
+          "datetime": "2023-01-12",
+          "execution_datetime": "2023-01-13",
+          "label_available_datetime": "2023-01-16"
+        },
+        {
+          "datetime": "2023-01-13",
+          "execution_datetime": "2023-01-16",
+          "label_available_datetime": "2023-01-17"
+        },
+        {
+          "datetime": "2023-01-16",
+          "execution_datetime": "2023-01-17",
+          "label_available_datetime": "2023-01-18"
+        },
+        {
+          "datetime": "2023-01-17",
+          "execution_datetime": "2023-01-18",
+          "label_available_datetime": "2023-01-19"
+        },
+        {
+          "datetime": "2023-01-18",
+          "execution_datetime": "2023-01-19",
+          "label_available_datetime": "2023-01-20"
+        },
+        {
+          "datetime": "2023-01-19",
+          "execution_datetime": "2023-01-20",
+          "label_available_datetime": "2023-01-30"
+        },
+        {
+          "datetime": "2023-01-20",
+          "execution_datetime": "2023-01-30",
+          "label_available_datetime": "2023-01-31"
+        },
+        {
+          "datetime": "2023-01-30",
+          "execution_datetime": "2023-01-31",
+          "label_available_datetime": "2023-02-01"
+        },
+        {
+          "datetime": "2023-01-31",
+          "execution_datetime": "2023-02-01",
+          "label_available_datetime": "2023-02-02"
+        },
+        {
+          "datetime": "2023-02-01",
+          "execution_datetime": "2023-02-02",
+          "label_available_datetime": "2023-02-03"
+        },
+        {
+          "datetime": "2023-02-02",
+          "execution_datetime": "2023-02-03",
+          "label_available_datetime": "2023-02-06"
+        },
+        {
+          "datetime": "2023-02-03",
+          "execution_datetime": "2023-02-06",
+          "label_available_datetime": "2023-02-07"
+        },
+        {
+          "datetime": "2023-02-06",
+          "execution_datetime": "2023-02-07",
+          "label_available_datetime": "2023-02-08"
+        },
+        {
+          "datetime": "2023-02-07",
+          "execution_datetime": "2023-02-08",
+          "label_available_datetime": "2023-02-09"
+        },
+        {
+          "datetime": "2023-02-08",
+          "execution_datetime": "2023-02-09",
+          "label_available_datetime": "2023-02-10"
+        },
+        {
+          "datetime": "2023-02-09",
+          "execution_datetime": "2023-02-10",
+          "label_available_datetime": "2023-02-13"
+        },
+        {
+          "datetime": "2023-02-10",
+          "execution_datetime": "2023-02-13",
+          "label_available_datetime": "2023-02-14"
+        },
+        {
+          "datetime": "2023-02-13",
+          "execution_datetime": "2023-02-14",
+          "label_available_datetime": "2023-02-15"
+        },
+        {
+          "datetime": "2023-02-14",
+          "execution_datetime": "2023-02-15",
+          "label_available_datetime": "2023-02-16"
+        },
+        {
+          "datetime": "2023-02-15",
+          "execution_datetime": "2023-02-16",
+          "label_available_datetime": "2023-02-17"
+        },
+        {
+          "datetime": "2023-02-16",
+          "execution_datetime": "2023-02-17",
+          "label_available_datetime": "2023-02-20"
+        },
+        {
+          "datetime": "2023-02-17",
+          "execution_datetime": "2023-02-20",
+          "label_available_datetime": "2023-02-21"
+        },
+        {
+          "datetime": "2023-02-20",
+          "execution_datetime": "2023-02-21",
+          "label_available_datetime": "2023-02-22"
+        },
+        {
+          "datetime": "2023-02-21",
+          "execution_datetime": "2023-02-22",
+          "label_available_datetime": "2023-02-23"
+        },
+        {
+          "datetime": "2023-02-22",
+          "execution_datetime": "2023-02-23",
+          "label_available_datetime": "2023-02-24"
+        },
+        {
+          "datetime": "2023-02-23",
+          "execution_datetime": "2023-02-24",
+          "label_available_datetime": "2023-02-27"
+        },
+        {
+          "datetime": "2023-02-24",
+          "execution_datetime": "2023-02-27",
+          "label_available_datetime": "2023-02-28"
+        },
+        {
+          "datetime": "2023-02-27",
+          "execution_datetime": "2023-02-28",
+          "label_available_datetime": "2023-03-01"
+        },
+        {
+          "datetime": "2023-02-28",
+          "execution_datetime": "2023-03-01",
+          "label_available_datetime": "2023-03-02"
+        },
+        {
+          "datetime": "2023-03-01",
+          "execution_datetime": "2023-03-02",
+          "label_available_datetime": "2023-03-03"
+        },
+        {
+          "datetime": "2023-03-02",
+          "execution_datetime": "2023-03-03",
+          "label_available_datetime": "2023-03-06"
+        },
+        {
+          "datetime": "2023-03-03",
+          "execution_datetime": "2023-03-06",
+          "label_available_datetime": "2023-03-07"
+        },
+        {
+          "datetime": "2023-03-06",
+          "execution_datetime": "2023-03-07",
+          "label_available_datetime": "2023-03-08"
+        },
+        {
+          "datetime": "2023-03-07",
+          "execution_datetime": "2023-03-08",
+          "label_available_datetime": "2023-03-09"
+        },
+        {
+          "datetime": "2023-03-08",
+          "execution_datetime": "2023-03-09",
+          "label_available_datetime": "2023-03-10"
+        },
+        {
+          "datetime": "2023-03-09",
+          "execution_datetime": "2023-03-10",
+          "label_available_datetime": "2023-03-13"
+        },
+        {
+          "datetime": "2023-03-10",
+          "execution_datetime": "2023-03-13",
+          "label_available_datetime": "2023-03-14"
+        },
+        {
+          "datetime": "2023-03-13",
+          "execution_datetime": "2023-03-14",
+          "label_available_datetime": "2023-03-15"
+        },
+        {
+          "datetime": "2023-03-14",
+          "execution_datetime": "2023-03-15",
+          "label_available_datetime": "2023-03-16"
+        },
+        {
+          "datetime": "2023-03-15",
+          "execution_datetime": "2023-03-16",
+          "label_available_datetime": "2023-03-17"
+        },
+        {
+          "datetime": "2023-03-16",
+          "execution_datetime": "2023-03-17",
+          "label_available_datetime": "2023-03-20"
+        },
+        {
+          "datetime": "2023-03-17",
+          "execution_datetime": "2023-03-20",
+          "label_available_datetime": "2023-03-21"
+        },
+        {
+          "datetime": "2023-03-20",
+          "execution_datetime": "2023-03-21",
+          "label_available_datetime": "2023-03-22"
+        },
+        {
+          "datetime": "2023-03-21",
+          "execution_datetime": "2023-03-22",
+          "label_available_datetime": "2023-03-23"
+        },
+        {
+          "datetime": "2023-03-22",
+          "execution_datetime": "2023-03-23",
+          "label_available_datetime": "2023-03-24"
+        },
+        {
+          "datetime": "2023-03-23",
+          "execution_datetime": "2023-03-24",
+          "label_available_datetime": "2023-03-27"
+        },
+        {
+          "datetime": "2023-03-24",
+          "execution_datetime": "2023-03-27",
+          "label_available_datetime": "2023-03-28"
+        },
+        {
+          "datetime": "2023-03-27",
+          "execution_datetime": "2023-03-28",
+          "label_available_datetime": "2023-03-29"
+        },
+        {
+          "datetime": "2023-03-28",
+          "execution_datetime": "2023-03-29",
+          "label_available_datetime": "2023-03-30"
+        },
+        {
+          "datetime": "2023-03-29",
+          "execution_datetime": "2023-03-30",
+          "label_available_datetime": "2023-03-31"
+        },
+        {
+          "datetime": "2023-03-30",
+          "execution_datetime": "2023-03-31",
+          "label_available_datetime": "2023-04-03"
+        },
+        {
+          "datetime": "2023-03-31",
+          "execution_datetime": "2023-04-03",
+          "label_available_datetime": "2023-04-04"
+        },
+        {
+          "datetime": "2023-04-03",
+          "execution_datetime": "2023-04-04",
+          "label_available_datetime": "2023-04-06"
+        }
+      ]
+    },
+    {
+      "id": "2025",
+      "segments": {
+        "train": [
+          "2024-06-03",
+          "2024-11-27"
+        ],
+        "valid": [
+          "2024-12-02",
+          "2024-12-27"
+        ],
+        "test": [
+          "2025-01-02",
+          "2025-04-03"
+        ]
+      },
+      "data_start": "2024-02-27",
+      "tuning_data_end": "2024-12-31",
+      "evaluation_data_end": "2025-04-08",
+      "train_label_available_through": "2024-11-29",
+      "selection_label_available_through": "2024-12-31",
+      "policy_role": "test",
+      "test_signal_clock": [
+        {
+          "datetime": "2025-01-02",
+          "execution_datetime": "2025-01-03",
+          "label_available_datetime": "2025-01-06"
+        },
+        {
+          "datetime": "2025-01-03",
+          "execution_datetime": "2025-01-06",
+          "label_available_datetime": "2025-01-07"
+        },
+        {
+          "datetime": "2025-01-06",
+          "execution_datetime": "2025-01-07",
+          "label_available_datetime": "2025-01-08"
+        },
+        {
+          "datetime": "2025-01-07",
+          "execution_datetime": "2025-01-08",
+          "label_available_datetime": "2025-01-09"
+        },
+        {
+          "datetime": "2025-01-08",
+          "execution_datetime": "2025-01-09",
+          "label_available_datetime": "2025-01-10"
+        },
+        {
+          "datetime": "2025-01-09",
+          "execution_datetime": "2025-01-10",
+          "label_available_datetime": "2025-01-13"
+        },
+        {
+          "datetime": "2025-01-10",
+          "execution_datetime": "2025-01-13",
+          "label_available_datetime": "2025-01-14"
+        },
+        {
+          "datetime": "2025-01-13",
+          "execution_datetime": "2025-01-14",
+          "label_available_datetime": "2025-01-15"
+        },
+        {
+          "datetime": "2025-01-14",
+          "execution_datetime": "2025-01-15",
+          "label_available_datetime": "2025-01-16"
+        },
+        {
+          "datetime": "2025-01-15",
+          "execution_datetime": "2025-01-16",
+          "label_available_datetime": "2025-01-17"
+        },
+        {
+          "datetime": "2025-01-16",
+          "execution_datetime": "2025-01-17",
+          "label_available_datetime": "2025-01-20"
+        },
+        {
+          "datetime": "2025-01-17",
+          "execution_datetime": "2025-01-20",
+          "label_available_datetime": "2025-01-21"
+        },
+        {
+          "datetime": "2025-01-20",
+          "execution_datetime": "2025-01-21",
+          "label_available_datetime": "2025-01-22"
+        },
+        {
+          "datetime": "2025-01-21",
+          "execution_datetime": "2025-01-22",
+          "label_available_datetime": "2025-01-23"
+        },
+        {
+          "datetime": "2025-01-22",
+          "execution_datetime": "2025-01-23",
+          "label_available_datetime": "2025-01-24"
+        },
+        {
+          "datetime": "2025-01-23",
+          "execution_datetime": "2025-01-24",
+          "label_available_datetime": "2025-01-27"
+        },
+        {
+          "datetime": "2025-01-24",
+          "execution_datetime": "2025-01-27",
+          "label_available_datetime": "2025-02-05"
+        },
+        {
+          "datetime": "2025-01-27",
+          "execution_datetime": "2025-02-05",
+          "label_available_datetime": "2025-02-06"
+        },
+        {
+          "datetime": "2025-02-05",
+          "execution_datetime": "2025-02-06",
+          "label_available_datetime": "2025-02-07"
+        },
+        {
+          "datetime": "2025-02-06",
+          "execution_datetime": "2025-02-07",
+          "label_available_datetime": "2025-02-10"
+        },
+        {
+          "datetime": "2025-02-07",
+          "execution_datetime": "2025-02-10",
+          "label_available_datetime": "2025-02-11"
+        },
+        {
+          "datetime": "2025-02-10",
+          "execution_datetime": "2025-02-11",
+          "label_available_datetime": "2025-02-12"
+        },
+        {
+          "datetime": "2025-02-11",
+          "execution_datetime": "2025-02-12",
+          "label_available_datetime": "2025-02-13"
+        },
+        {
+          "datetime": "2025-02-12",
+          "execution_datetime": "2025-02-13",
+          "label_available_datetime": "2025-02-14"
+        },
+        {
+          "datetime": "2025-02-13",
+          "execution_datetime": "2025-02-14",
+          "label_available_datetime": "2025-02-17"
+        },
+        {
+          "datetime": "2025-02-14",
+          "execution_datetime": "2025-02-17",
+          "label_available_datetime": "2025-02-18"
+        },
+        {
+          "datetime": "2025-02-17",
+          "execution_datetime": "2025-02-18",
+          "label_available_datetime": "2025-02-19"
+        },
+        {
+          "datetime": "2025-02-18",
+          "execution_datetime": "2025-02-19",
+          "label_available_datetime": "2025-02-20"
+        },
+        {
+          "datetime": "2025-02-19",
+          "execution_datetime": "2025-02-20",
+          "label_available_datetime": "2025-02-21"
+        },
+        {
+          "datetime": "2025-02-20",
+          "execution_datetime": "2025-02-21",
+          "label_available_datetime": "2025-02-24"
+        },
+        {
+          "datetime": "2025-02-21",
+          "execution_datetime": "2025-02-24",
+          "label_available_datetime": "2025-02-25"
+        },
+        {
+          "datetime": "2025-02-24",
+          "execution_datetime": "2025-02-25",
+          "label_available_datetime": "2025-02-26"
+        },
+        {
+          "datetime": "2025-02-25",
+          "execution_datetime": "2025-02-26",
+          "label_available_datetime": "2025-02-27"
+        },
+        {
+          "datetime": "2025-02-26",
+          "execution_datetime": "2025-02-27",
+          "label_available_datetime": "2025-02-28"
+        },
+        {
+          "datetime": "2025-02-27",
+          "execution_datetime": "2025-02-28",
+          "label_available_datetime": "2025-03-03"
+        },
+        {
+          "datetime": "2025-02-28",
+          "execution_datetime": "2025-03-03",
+          "label_available_datetime": "2025-03-04"
+        },
+        {
+          "datetime": "2025-03-03",
+          "execution_datetime": "2025-03-04",
+          "label_available_datetime": "2025-03-05"
+        },
+        {
+          "datetime": "2025-03-04",
+          "execution_datetime": "2025-03-05",
+          "label_available_datetime": "2025-03-06"
+        },
+        {
+          "datetime": "2025-03-05",
+          "execution_datetime": "2025-03-06",
+          "label_available_datetime": "2025-03-07"
+        },
+        {
+          "datetime": "2025-03-06",
+          "execution_datetime": "2025-03-07",
+          "label_available_datetime": "2025-03-10"
+        },
+        {
+          "datetime": "2025-03-07",
+          "execution_datetime": "2025-03-10",
+          "label_available_datetime": "2025-03-11"
+        },
+        {
+          "datetime": "2025-03-10",
+          "execution_datetime": "2025-03-11",
+          "label_available_datetime": "2025-03-12"
+        },
+        {
+          "datetime": "2025-03-11",
+          "execution_datetime": "2025-03-12",
+          "label_available_datetime": "2025-03-13"
+        },
+        {
+          "datetime": "2025-03-12",
+          "execution_datetime": "2025-03-13",
+          "label_available_datetime": "2025-03-14"
+        },
+        {
+          "datetime": "2025-03-13",
+          "execution_datetime": "2025-03-14",
+          "label_available_datetime": "2025-03-17"
+        },
+        {
+          "datetime": "2025-03-14",
+          "execution_datetime": "2025-03-17",
+          "label_available_datetime": "2025-03-18"
+        },
+        {
+          "datetime": "2025-03-17",
+          "execution_datetime": "2025-03-18",
+          "label_available_datetime": "2025-03-19"
+        },
+        {
+          "datetime": "2025-03-18",
+          "execution_datetime": "2025-03-19",
+          "label_available_datetime": "2025-03-20"
+        },
+        {
+          "datetime": "2025-03-19",
+          "execution_datetime": "2025-03-20",
+          "label_available_datetime": "2025-03-21"
+        },
+        {
+          "datetime": "2025-03-20",
+          "execution_datetime": "2025-03-21",
+          "label_available_datetime": "2025-03-24"
+        },
+        {
+          "datetime": "2025-03-21",
+          "execution_datetime": "2025-03-24",
+          "label_available_datetime": "2025-03-25"
+        },
+        {
+          "datetime": "2025-03-24",
+          "execution_datetime": "2025-03-25",
+          "label_available_datetime": "2025-03-26"
+        },
+        {
+          "datetime": "2025-03-25",
+          "execution_datetime": "2025-03-26",
+          "label_available_datetime": "2025-03-27"
+        },
+        {
+          "datetime": "2025-03-26",
+          "execution_datetime": "2025-03-27",
+          "label_available_datetime": "2025-03-28"
+        },
+        {
+          "datetime": "2025-03-27",
+          "execution_datetime": "2025-03-28",
+          "label_available_datetime": "2025-03-31"
+        },
+        {
+          "datetime": "2025-03-28",
+          "execution_datetime": "2025-03-31",
+          "label_available_datetime": "2025-04-01"
+        },
+        {
+          "datetime": "2025-03-31",
+          "execution_datetime": "2025-04-01",
+          "label_available_datetime": "2025-04-02"
+        },
+        {
+          "datetime": "2025-04-01",
+          "execution_datetime": "2025-04-02",
+          "label_available_datetime": "2025-04-03"
+        },
+        {
+          "datetime": "2025-04-02",
+          "execution_datetime": "2025-04-03",
+          "label_available_datetime": "2025-04-07"
+        },
+        {
+          "datetime": "2025-04-03",
+          "execution_datetime": "2025-04-07",
+          "label_available_datetime": "2025-04-08"
+        }
+      ]
+    }
+  ],
+  "provider": {
+    "sha256": "1b6c53d8fa6a7caa1c59719e0621555f8930713c3deaacd9985dedc812ceb7a8",
+    "file_count": 61788,
+    "bytes": 730118170
+  },
+  "provider_metadata_sha256": "ccf3139a66482c9b5dd5a660ca8ee02bc59d50ec2aa084766a29b8c13281388a",
+  "label": "Ref($close, -2) / Ref($close, -1) - 1",
+  "label_normalization": "raw returns; model target normalization fits train only",
+  "base_commit": "09f78868d6092cbf614290b0afad2235318eadf9",
+  "source_sha256": {
+    "configs/balanced_family_validation.json": "ee7297bf122705ff0d864f3515c876fbdc38a5832968680f3fa9c077bdb80712",
+    "configs/temporal_generalization.json": "6fbcd80b394136dcc1622ed9fc65f855943f82fbe5cfdb858cfa2af88540aac7",
+    "reports/balanced_family/20261203/result.json": "94e7c4d7ae7418b3a0f96bc399d87f5092ca6e5a8ed031cbceca7bdb40ba4b1a",
+    "scripts/run_temporal_generalization.py": "5623158628007fe242edd6442ff54a13cfd99f7038a98e87cb0b2611f2c4a641",
+    "src/financial_ts/architectures/__init__.py": "93ab517c6719aabe2d84546b058ef20c3f24aac6e005003e5d103b37a28f1d01",
+    "src/financial_ts/architectures/cross_stock.py": "ed33d316f1f3bdd1d7ac3e6edb925c2cc03744c88f6230bb6d3ec5f486f6611e",
+    "src/financial_ts/architectures/deepseek.py": "9bac6c850fe0f45ed77c7e6610f5c47af871a1a03eaab32b8097a1407fe57c3b",
+    "src/financial_ts/architectures/financial.py": "8bc39bb74d44a12f9511dd6ed1e6e5642f5e00832ef72ad22a0d444a284867fb",
+    "src/financial_ts/architectures/glm.py": "feb373eb8b98102341eb845f780af1c6ef8572d39ed6b3faa2a2b8f69be077e8",
+    "src/financial_ts/architectures/inkling.py": "28b5a45e115a7a42690c04b324dbf63164a02c0e4effe833752a961046dffe33",
+    "src/financial_ts/architectures/panel_regime.py": "638e159d3ba086b578670ddcd3424967efa9da4c25a26685a49611102997571d",
+    "src/financial_ts/architectures/part4.py": "05f23a1bda69403c2a880663dbdc1ed87b15888910e6c989451e2de3bde5bc42",
+    "src/financial_ts/architectures/qwen.py": "9cf042bbc04edb4fa39c3f24dac84ad28e1835b623153d917298b3803c2331cb",
+    "src/financial_ts/architectures/research2026.py": "31740b247f722afa1a0c31bb8ca7d457317879f9bacdb083ed3a3d02315d367e",
+    "src/financial_ts/architectures/timesfm.py": "7b34f744756b4817a9b6c08be24e95e0ca6cbfa1783d951cb686615da173ba48",
+    "src/financial_ts/baselines.py": "03f0307de8619ff5077a8cba97d6292c26db37022bd748ed919aae1c46fcb83e",
+    "src/financial_ts/catalog.py": "39958774b1eef60e4117d2f208bca19a8ecd20bb2d1fecd4134c3d3aa121d06e",
+    "src/financial_ts/cross_sectional.py": "fcf3e53dae9c8551d4d047dd9aaa5fb333b9d76bf328f898f8abe580383af01b",
+    "src/financial_ts/handler.py": "4369b48ae254c5c81579c00b62ecd1d450e1a6188ea403fd1d1f9d3cf4c6eaa9",
+    "src/financial_ts/hpo.py": "8a74f831fdf486dbe296dcb3300a794f8ee9cfe7bf3f846cb141434620311016",
+    "src/financial_ts/hpo_training.py": "47fa0c02186368eb0ac1f160c4b7f3ad482ab2734b190f5d331cf92caa50439d",
+    "src/financial_ts/model.py": "fdb146239994a75ee1803cd4b21c5355443f1e8bccc436344453b5438eb07352",
+    "src/financial_ts/objectives.py": "09dd79c2cf9957478439091a6312c95b03722df0d25ea56ba213f79d4a49c0fd",
+    "src/financial_ts/shared_panel.py": "34a1e745dff0759f358090e337f1e1a2f3d0531ff16a13ab2f3fafc6ebf2ffbe",
+    "src/financial_ts/workflow.py": "1bd8404e7ba1d985d9a345583e6ded6a9dea51a1e2118e11c6f42c59f0d4352f"
+  },
+  "packages": {
+    "torch": "2.15.0+cpu",
+    "pyqlib": "0.9.7",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scipy": "1.17.0"
+  },
+  "python": "3.12.16",
+  "selection": "Per seed, maximum mean daily validation Rank IC over exactly 12 epochs; earliest epoch resolves exact ties. Five seeds are equally averaged.",
+  "historical_test_use": "Retrospective evaluation; recipes were selected in 2026.",
+  "identity_sha256": "c0218248d2b48d37c87c94fb6300f3200adacbe5466b961d3476ebb241c82de7",
+  "registered_at_utc": "2026-12-04T05:44:12.996741+00:00"
+}

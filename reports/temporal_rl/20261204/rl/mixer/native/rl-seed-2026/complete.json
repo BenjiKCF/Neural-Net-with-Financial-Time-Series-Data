@@ -1,0 +1,34 @@
+{
+  "identity": {
+    "protocol_sha256": "20605473e3bd35cc6f85f1830c846dd17e2cbabff01c314e2ae32f6f7525a7c2",
+    "model": "mixer",
+    "policy_seed": 2026,
+    "policy_sha256": "67496742eafdc54325162724ab75834a79d0e052fc07f411253ce7e115b448a5",
+    "forecast_sha256": "ff870ff713ded8e34daf72a3221ef788ad2471718990ed9e7e6d68e102be27bf",
+    "panel_sha256": "89323ce56cb2dd439ddcbe61761fd44da0e478e41ab3d430c6076937ea8cef38",
+    "backtest": {
+      "account": 100000000,
+      "benchmark": "SH000300",
+      "topk": 50,
+      "n_drop": 5,
+      "risk_degree": 0.95,
+      "exchange_kwargs": {
+        "freq": "day",
+        "deal_price": "close",
+        "open_cost": 0.0005,
+        "close_cost": 0.0015,
+        "min_cost": 5,
+        "limit_threshold": 0.095,
+        "trade_unit": 100
+      }
+    },
+    "start": "2025-01-03",
+    "end": "2025-04-08"
+  },
+  "files": {
+    "exposure.csv": "555d2700e4b5bf3f35ce6d682b1ec60b6f86a73a44e827f8f231981c60a7749c",
+    "summary.json": "16bc21dd4a89fcc65ec8559ff50a4f031f147b55154c5aa6233cabddced0c990",
+    "portfolio_daily.csv": "ada47fb22f417e1002ca11c7ca7be7aadbf8f9e98c927f12c3b430dbf186549d",
+    "holdings.csv.gz": "aaa2528fc9dda26384974cb15489d3b1e9f2e43141cd1e0ea1a0aaebf13e691f"
+  }
+}

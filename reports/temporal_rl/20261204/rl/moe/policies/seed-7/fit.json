@@ -1,0 +1,663 @@
+{
+  "seed": 7,
+  "protocol_sha256": "20605473e3bd35cc6f85f1830c846dd17e2cbabff01c314e2ae32f6f7525a7c2",
+  "selected_epoch": 16,
+  "validation_net_excess_return": -0.02530306617431477,
+  "policy_sha256": "36679d7f8e294142e774fdadad7ed2dedfc0810788c14f14889fa369638c1a9e",
+  "weights_sha256": "6973e1e6f8ccdc1fd26acdbfe83513e999bc4b99b8c7e977c2588761f8da52ce",
+  "policy_parameters": 516,
+  "history": [
+    {
+      "epoch": 0,
+      "mean_validation_net_excess_return": -0.026145105119804057,
+      "validation": [
+        {
+          "episode": "moe-2023",
+          "days": 60,
+          "net_cumulative_return": 0.02617819248162445,
+          "benchmark_cumulative_return": 0.05232329760142851,
+          "net_excess_return": -0.026145105119804057,
+          "sharpe_zero_cash": 0.9265610618508809,
+          "max_drawdown": -0.06293043554362265,
+          "mean_turnover": 0.8752232649998457,
+          "mean_exposure": 0.9500000000000003,
+          "missing_reward_candidates": 0,
+          "held_missing_reward": 0,
+          "simulation": "fractional shares; costed next-close; no minimum fees, price limits, suspensions, lot constraints, market impact or terminal liquidation"
+        }
+      ],
+      "mean_sampled_train_return": null
+    },
+    {
+      "epoch": 1,
+      "mean_validation_net_excess_return": -0.0256383602687964,
+      "validation": [
+        {
+          "episode": "moe-2023",
+          "days": 60,
+          "net_cumulative_return": 0.026684937332632108,
+          "benchmark_cumulative_return": 0.05232329760142851,
+          "net_excess_return": -0.0256383602687964,
+          "sharpe_zero_cash": 0.943198877315508,
+          "max_drawdown": -0.06293043554362265,
+          "mean_turnover": 0.8752232649998457,
+          "mean_exposure": 0.9500000000000003,
+          "missing_reward_candidates": 0,
+          "held_missing_reward": 0,
+          "simulation": "fractional shares; costed next-close; no minimum fees, price limits, suspensions, lot constraints, market impact or terminal liquidation"
+        }
+      ],
+      "mean_sampled_train_return": 0.03627884953211513
+    },
+    {
+      "epoch": 2,
+      "mean_validation_net_excess_return": -0.0256383602687964,
+      "validation": [
+        {
+          "episode": "moe-2023",
+          "days": 60,
+          "net_cumulative_return": 0.026684937332632108,
+          "benchmark_cumulative_return": 0.05232329760142851,
+          "net_excess_return": -0.0256383602687964,
+          "sharpe_zero_cash": 0.943198877315508,
+          "max_drawdown": -0.06293043554362265,
+          "mean_turnover": 0.8752232649998457,
+          "mean_exposure": 0.9500000000000003,
+          "missing_reward_candidates": 0,
+          "held_missing_reward": 0,
+          "simulation": "fractional shares; costed next-close; no minimum fees, price limits, suspensions, lot constraints, market impact or terminal liquidation"
+        }
+      ],
+      "mean_sampled_train_return": 0.08917654439010553
+    },
+    {
+      "epoch": 3,
+      "mean_validation_net_excess_return": -0.02802366057135597,
+      "validation": [
+        {
+          "episode": "moe-2023",
+          "days": 60,
+          "net_cumulative_return": 0.02429963703007254,
+          "benchmark_cumulative_return": 0.05232329760142851,
+          "net_excess_return": -0.02802366057135597,
+          "sharpe_zero_cash": 0.868674569878281,
+          "max_drawdown": -0.06292653080302857,
+          "mean_turnover": 0.8758287882849038,
+          "mean_exposure": 0.9500000000000003,
+          "missing_reward_candidates": 0,
+          "held_missing_reward": 0,
+          "simulation": "fractional shares; costed next-close; no minimum fees, price limits, suspensions, lot constraints, market impact or terminal liquidation"
+        }
+      ],
+      "mean_sampled_train_return": 0.062460776483996616
+    },
+    {
+      "epoch": 4,
+      "mean_validation_net_excess_return": -0.028370024974467167,
+      "validation": [
+        {
+          "episode": "moe-2023",
+          "days": 60,
+          "net_cumulative_return": 0.02395327262696134,
+          "benchmark_cumulative_return": 0.05232329760142851,
+          "net_excess_return": -0.028370024974467167,
+          "sharpe_zero_cash": 0.8577496394142424,
+          "max_drawdown": -0.06292653080302835,
+          "mean_turnover": 0.8739487764763774,
+          "mean_exposure": 0.9500000000000003,
+          "missing_reward_candidates": 0,
+          "held_missing_reward": 0,
+          "simulation": "fractional shares; costed next-close; no minimum fees, price limits, suspensions, lot constraints, market impact or terminal liquidation"
+        }
+      ],
+      "mean_sampled_train_return": 0.06578820466514329
+    },
+    {
+      "epoch": 5,
+      "mean_validation_net_excess_return": -0.028370024974467167,
+      "validation": [
+        {
+          "episode": "moe-2023",
+          "days": 60,
+          "net_cumulative_return": 0.02395327262696134,
+          "benchmark_cumulative_return": 0.05232329760142851,
+          "net_excess_return": -0.028370024974467167,
+          "sharpe_zero_cash": 0.8577496394142424,
+          "max_drawdown": -0.06292653080302835,
+          "mean_turnover": 0.8739487764763774,
+          "mean_exposure": 0.9500000000000003,
+          "missing_reward_candidates": 0,
+          "held_missing_reward": 0,
+          "simulation": "fractional shares; costed next-close; no minimum fees, price limits, suspensions, lot constraints, market impact or terminal liquidation"
+        }
+      ],
+      "mean_sampled_train_return": 0.03222363445602067
+    },
+    {
+      "epoch": 6,
+      "mean_validation_net_excess_return": -0.02652141184705692,
+      "validation": [
+        {
+          "episode": "moe-2023",
+          "days": 60,
+          "net_cumulative_return": 0.02580188575437159,
+          "benchmark_cumulative_return": 0.05232329760142851,
+          "net_excess_return": -0.02652141184705692,
+          "sharpe_zero_cash": 0.9170240927401478,
+          "max_drawdown": -0.06292653080302857,
+          "mean_turnover": 0.8758489149602986,
+          "mean_exposure": 0.9500000000000003,
+          "missing_reward_candidates": 0,
+          "held_missing_reward": 0,
+          "simulation": "fractional shares; costed next-close; no minimum fees, price limits, suspensions, lot constraints, market impact or terminal liquidation"
+        }
+      ],
+      "mean_sampled_train_return": -0.02589997507912517
+    },
+    {
+      "epoch": 7,
+      "mean_validation_net_excess_return": -0.026406564511529673,
+      "validation": [
+        {
+          "episode": "moe-2023",
+          "days": 60,
+          "net_cumulative_return": 0.025916733089898836,
+          "benchmark_cumulative_return": 0.05232329760142851,
+          "net_excess_return": -0.026406564511529673,
+          "sharpe_zero_cash": 0.9201992716253519,
+          "max_drawdown": -0.06291510843488468,
+          "mean_turnover": 0.8733328761305904,
+          "mean_exposure": 0.9500000000000003,
+          "missing_reward_candidates": 0,
+          "held_missing_reward": 0,
+          "simulation": "fractional shares; costed next-close; no minimum fees, price limits, suspensions, lot constraints, market impact or terminal liquidation"
+        }
+      ],
+      "mean_sampled_train_return": 0.13663489644802873
+    },
+    {
+      "epoch": 8,
+      "mean_validation_net_excess_return": -0.026150032776377063,
+      "validation": [
+        {
+          "episode": "moe-2023",
+          "days": 60,
+          "net_cumulative_return": 0.026173264825051445,
+          "benchmark_cumulative_return": 0.05232329760142851,
+          "net_excess_return": -0.026150032776377063,
+          "sharpe_zero_cash": 0.928184676768265,
+          "max_drawdown": -0.06291901322307625,
+          "mean_turnover": 0.8739610844455664,
+          "mean_exposure": 0.9500000000000003,
+          "missing_reward_candidates": 0,
+          "held_missing_reward": 0,
+          "simulation": "fractional shares; costed next-close; no minimum fees, price limits, suspensions, lot constraints, market impact or terminal liquidation"
+        }
+      ],
+      "mean_sampled_train_return": 0.06542896207236809
+    },
+    {
+      "epoch": 9,
+      "mean_validation_net_excess_return": -0.026146583966759174,
+      "validation": [
+        {
+          "episode": "moe-2023",
+          "days": 60,
+          "net_cumulative_return": 0.026176713634669335,
+          "benchmark_cumulative_return": 0.05232329760142851,
+          "net_excess_return": -0.026146583966759174,
+          "sharpe_zero_cash": 0.9281457131746119,
+          "max_drawdown": -0.06293043554362321,
+          "mean_turnover": 0.8752196379602868,
+          "mean_exposure": 0.9500000000000003,
+          "missing_reward_candidates": 0,
+          "held_missing_reward": 0,
+          "simulation": "fractional shares; costed next-close; no minimum fees, price limits, suspensions, lot constraints, market impact or terminal liquidation"
+        }
+      ],
+      "mean_sampled_train_return": 0.07263022648013245
+    },
+    {
+      "epoch": 10,
+      "mean_validation_net_excess_return": -0.026146583966759174,
+      "validation": [
+        {
+          "episode": "moe-2023",
+          "days": 60,
+          "net_cumulative_return": 0.026176713634669335,
+          "benchmark_cumulative_return": 0.05232329760142851,
+          "net_excess_return": -0.026146583966759174,
+          "sharpe_zero_cash": 0.9281457131746119,
+          "max_drawdown": -0.06293043554362321,
+          "mean_turnover": 0.8752196379602868,
+          "mean_exposure": 0.9500000000000003,
+          "missing_reward_candidates": 0,
+          "held_missing_reward": 0,
+          "simulation": "fractional shares; costed next-close; no minimum fees, price limits, suspensions, lot constraints, market impact or terminal liquidation"
+        }
+      ],
+      "mean_sampled_train_return": 0.04939316954077089
+    },
+    {
+      "epoch": 11,
+      "mean_validation_net_excess_return": -0.025422696980409443,
+      "validation": [
+        {
+          "episode": "moe-2023",
+          "days": 60,
+          "net_cumulative_return": 0.026900600621019066,
+          "benchmark_cumulative_return": 0.05232329760142851,
+          "net_excess_return": -0.025422696980409443,
+          "sharpe_zero_cash": 0.9505433795122807,
+          "max_drawdown": -0.06283066063607545,
+          "mean_turnover": 0.8745917492232664,
+          "mean_exposure": 0.9500000000000003,
+          "missing_reward_candidates": 0,
+          "held_missing_reward": 0,
+          "simulation": "fractional shares; costed next-close; no minimum fees, price limits, suspensions, lot constraints, market impact or terminal liquidation"
+        }
+      ],
+      "mean_sampled_train_return": 0.034535839246638556
+    },
+    {
+      "epoch": 12,
+      "mean_validation_net_excess_return": -0.02540259735624506,
+      "validation": [
+        {
+          "episode": "moe-2023",
+          "days": 60,
+          "net_cumulative_return": 0.02692070024518345,
+          "benchmark_cumulative_return": 0.05232329760142851,
+          "net_excess_return": -0.02540259735624506,
+          "sharpe_zero_cash": 0.9512797453746132,
+          "max_drawdown": -0.06281231733051307,
+          "mean_turnover": 0.873957592896692,
+          "mean_exposure": 0.9500000000000003,
+          "missing_reward_candidates": 0,
+          "held_missing_reward": 0,
+          "simulation": "fractional shares; costed next-close; no minimum fees, price limits, suspensions, lot constraints, market impact or terminal liquidation"
+        }
+      ],
+      "mean_sampled_train_return": 0.08624099623606024
+    },
+    {
+      "epoch": 13,
+      "mean_validation_net_excess_return": -0.02540259735624506,
+      "validation": [
+        {
+          "episode": "moe-2023",
+          "days": 60,
+          "net_cumulative_return": 0.02692070024518345,
+          "benchmark_cumulative_return": 0.05232329760142851,
+          "net_excess_return": -0.02540259735624506,
+          "sharpe_zero_cash": 0.9512797453746132,
+          "max_drawdown": -0.06281231733051307,
+          "mean_turnover": 0.873957592896692,
+          "mean_exposure": 0.9500000000000003,
+          "missing_reward_candidates": 0,
+          "held_missing_reward": 0,
+          "simulation": "fractional shares; costed next-close; no minimum fees, price limits, suspensions, lot constraints, market impact or terminal liquidation"
+        }
+      ],
+      "mean_sampled_train_return": 0.030464172830619585
+    },
+    {
+      "epoch": 14,
+      "mean_validation_net_excess_return": -0.025743735195232098,
+      "validation": [
+        {
+          "episode": "moe-2023",
+          "days": 60,
+          "net_cumulative_return": 0.02657956240619641,
+          "benchmark_cumulative_return": 0.05232329760142851,
+          "net_excess_return": -0.025743735195232098,
+          "sharpe_zero_cash": 0.9395619313360422,
+          "max_drawdown": -0.06281231733051251,
+          "mean_turnover": 0.8739669274216025,
+          "mean_exposure": 0.9500000000000003,
+          "missing_reward_candidates": 0,
+          "held_missing_reward": 0,
+          "simulation": "fractional shares; costed next-close; no minimum fees, price limits, suspensions, lot constraints, market impact or terminal liquidation"
+        }
+      ],
+      "mean_sampled_train_return": 0.005564886340588604
+    },
+    {
+      "epoch": 15,
+      "mean_validation_net_excess_return": -0.025809976517723987,
+      "validation": [
+        {
+          "episode": "moe-2023",
+          "days": 60,
+          "net_cumulative_return": 0.026513321083704522,
+          "benchmark_cumulative_return": 0.05232329760142851,
+          "net_excess_return": -0.025809976517723987,
+          "sharpe_zero_cash": 0.937444257522599,
+          "max_drawdown": -0.06287279053083406,
+          "mean_turnover": 0.8733323597493654,
+          "mean_exposure": 0.9500000000000003,
+          "missing_reward_candidates": 0,
+          "held_missing_reward": 0,
+          "simulation": "fractional shares; costed next-close; no minimum fees, price limits, suspensions, lot constraints, market impact or terminal liquidation"
+        }
+      ],
+      "mean_sampled_train_return": 0.02181142760952326
+    },
+    {
+      "epoch": 16,
+      "mean_validation_net_excess_return": -0.02530306617431477,
+      "validation": [
+        {
+          "episode": "moe-2023",
+          "days": 60,
+          "net_cumulative_return": 0.02702023142711374,
+          "benchmark_cumulative_return": 0.05232329760142851,
+          "net_excess_return": -0.02530306617431477,
+          "sharpe_zero_cash": 0.9540832181915609,
+          "max_drawdown": -0.06287279053083406,
+          "mean_turnover": 0.8733323597493654,
+          "mean_exposure": 0.9500000000000003,
+          "missing_reward_candidates": 0,
+          "held_missing_reward": 0,
+          "simulation": "fractional shares; costed next-close; no minimum fees, price limits, suspensions, lot constraints, market impact or terminal liquidation"
+        }
+      ],
+      "mean_sampled_train_return": 0.08792061767541487
+    },
+    {
+      "epoch": 17,
+      "mean_validation_net_excess_return": -0.025455869417895904,
+      "validation": [
+        {
+          "episode": "moe-2023",
+          "days": 60,
+          "net_cumulative_return": 0.026867428183532605,
+          "benchmark_cumulative_return": 0.05232329760142851,
+          "net_excess_return": -0.025455869417895904,
+          "sharpe_zero_cash": 0.948960341435022,
+          "max_drawdown": -0.06301221921283329,
+          "mean_turnover": 0.8733428549889676,
+          "mean_exposure": 0.9500000000000003,
+          "missing_reward_candidates": 0,
+          "held_missing_reward": 0,
+          "simulation": "fractional shares; costed next-close; no minimum fees, price limits, suspensions, lot constraints, market impact or terminal liquidation"
+        }
+      ],
+      "mean_sampled_train_return": 0.0243682702203869
+    },
+    {
+      "epoch": 18,
+      "mean_validation_net_excess_return": -0.02740750251292412,
+      "validation": [
+        {
+          "episode": "moe-2023",
+          "days": 60,
+          "net_cumulative_return": 0.02491579508850439,
+          "benchmark_cumulative_return": 0.05232329760142851,
+          "net_excess_return": -0.02740750251292412,
+          "sharpe_zero_cash": 0.8888145003746756,
+          "max_drawdown": -0.06310224045683421,
+          "mean_turnover": 0.8739463788230734,
+          "mean_exposure": 0.9500000000000003,
+          "missing_reward_candidates": 0,
+          "held_missing_reward": 0,
+          "simulation": "fractional shares; costed next-close; no minimum fees, price limits, suspensions, lot constraints, market impact or terminal liquidation"
+        }
+      ],
+      "mean_sampled_train_return": 0.0462387577785634
+    },
+    {
+      "epoch": 19,
+      "mean_validation_net_excess_return": -0.027819955884903713,
+      "validation": [
+        {
+          "episode": "moe-2023",
+          "days": 60,
+          "net_cumulative_return": 0.024503341716524796,
+          "benchmark_cumulative_return": 0.05232329760142851,
+          "net_excess_return": -0.027819955884903713,
+          "sharpe_zero_cash": 0.8756634689213256,
+          "max_drawdown": -0.0633134981498712,
+          "mean_turnover": 0.8733201835413567,
+          "mean_exposure": 0.9500000000000003,
+          "missing_reward_candidates": 0,
+          "held_missing_reward": 0,
+          "simulation": "fractional shares; costed next-close; no minimum fees, price limits, suspensions, lot constraints, market impact or terminal liquidation"
+        }
+      ],
+      "mean_sampled_train_return": 0.08234683327114573
+    },
+    {
+      "epoch": 20,
+      "mean_validation_net_excess_return": -0.027988750309402288,
+      "validation": [
+        {
+          "episode": "moe-2023",
+          "days": 60,
+          "net_cumulative_return": 0.02433454729202622,
+          "benchmark_cumulative_return": 0.05232329760142851,
+          "net_excess_return": -0.027988750309402288,
+          "sharpe_zero_cash": 0.8699074556044889,
+          "max_drawdown": -0.06346782410721818,
+          "mean_turnover": 0.8733218278623543,
+          "mean_exposure": 0.9500000000000003,
+          "missing_reward_candidates": 0,
+          "held_missing_reward": 0,
+          "simulation": "fractional shares; costed next-close; no minimum fees, price limits, suspensions, lot constraints, market impact or terminal liquidation"
+        }
+      ],
+      "mean_sampled_train_return": 0.07577501500913625
+    },
+    {
+      "epoch": 21,
+      "mean_validation_net_excess_return": -0.02790912767585807,
+      "validation": [
+        {
+          "episode": "moe-2023",
+          "days": 60,
+          "net_cumulative_return": 0.02441416992557044,
+          "benchmark_cumulative_return": 0.05232329760142851,
+          "net_excess_return": -0.02790912767585807,
+          "sharpe_zero_cash": 0.8725650986261719,
+          "max_drawdown": -0.06339502644707773,
+          "mean_turnover": 0.8739555567678146,
+          "mean_exposure": 0.9500000000000003,
+          "missing_reward_candidates": 0,
+          "held_missing_reward": 0,
+          "simulation": "fractional shares; costed next-close; no minimum fees, price limits, suspensions, lot constraints, market impact or terminal liquidation"
+        }
+      ],
+      "mean_sampled_train_return": 0.0866835705324921
+    },
+    {
+      "epoch": 22,
+      "mean_validation_net_excess_return": -0.02767808412625472,
+      "validation": [
+        {
+          "episode": "moe-2023",
+          "days": 60,
+          "net_cumulative_return": 0.02464521347517379,
+          "benchmark_cumulative_return": 0.05232329760142851,
+          "net_excess_return": -0.02767808412625472,
+          "sharpe_zero_cash": 0.880297978557322,
+          "max_drawdown": -0.06318378714170814,
+          "mean_turnover": 0.8739467466051749,
+          "mean_exposure": 0.9500000000000003,
+          "missing_reward_candidates": 0,
+          "held_missing_reward": 0,
+          "simulation": "fractional shares; costed next-close; no minimum fees, price limits, suspensions, lot constraints, market impact or terminal liquidation"
+        }
+      ],
+      "mean_sampled_train_return": 0.048567157029760444
+    },
+    {
+      "epoch": 23,
+      "mean_validation_net_excess_return": -0.027081021002232752,
+      "validation": [
+        {
+          "episode": "moe-2023",
+          "days": 60,
+          "net_cumulative_return": 0.025242276599195757,
+          "benchmark_cumulative_return": 0.05232329760142851,
+          "net_excess_return": -0.027081021002232752,
+          "sharpe_zero_cash": 0.899215211228755,
+          "max_drawdown": -0.06314454509103995,
+          "mean_turnover": 0.8739454434740127,
+          "mean_exposure": 0.9500000000000003,
+          "missing_reward_candidates": 0,
+          "held_missing_reward": 0,
+          "simulation": "fractional shares; costed next-close; no minimum fees, price limits, suspensions, lot constraints, market impact or terminal liquidation"
+        }
+      ],
+      "mean_sampled_train_return": 0.09587386539311582
+    },
+    {
+      "epoch": 24,
+      "mean_validation_net_excess_return": -0.02725522041054984,
+      "validation": [
+        {
+          "episode": "moe-2023",
+          "days": 60,
+          "net_cumulative_return": 0.025068077190878668,
+          "benchmark_cumulative_return": 0.05232329760142851,
+          "net_excess_return": -0.02725522041054984,
+          "sharpe_zero_cash": 0.8930165499395759,
+          "max_drawdown": -0.06314454509104017,
+          "mean_turnover": 0.8733093073388346,
+          "mean_exposure": 0.9500000000000003,
+          "missing_reward_candidates": 0,
+          "held_missing_reward": 0,
+          "simulation": "fractional shares; costed next-close; no minimum fees, price limits, suspensions, lot constraints, market impact or terminal liquidation"
+        }
+      ],
+      "mean_sampled_train_return": 0.048409442291412474
+    },
+    {
+      "epoch": 25,
+      "mean_validation_net_excess_return": -0.02722748806918296,
+      "validation": [
+        {
+          "episode": "moe-2023",
+          "days": 60,
+          "net_cumulative_return": 0.02509580953224555,
+          "benchmark_cumulative_return": 0.05232329760142851,
+          "net_excess_return": -0.02722748806918296,
+          "sharpe_zero_cash": 0.894405339511804,
+          "max_drawdown": -0.0631445450910405,
+          "mean_turnover": 0.8732996424843181,
+          "mean_exposure": 0.9500000000000003,
+          "missing_reward_candidates": 0,
+          "held_missing_reward": 0,
+          "simulation": "fractional shares; costed next-close; no minimum fees, price limits, suspensions, lot constraints, market impact or terminal liquidation"
+        }
+      ],
+      "mean_sampled_train_return": 0.0016627913843001996
+    },
+    {
+      "epoch": 26,
+      "mean_validation_net_excess_return": -0.027900878667572515,
+      "validation": [
+        {
+          "episode": "moe-2023",
+          "days": 60,
+          "net_cumulative_return": 0.024422418933855994,
+          "benchmark_cumulative_return": 0.05232329760142851,
+          "net_excess_return": -0.027900878667572515,
+          "sharpe_zero_cash": 0.8727192199480429,
+          "max_drawdown": -0.06335289189740989,
+          "mean_turnover": 0.8745502736398728,
+          "mean_exposure": 0.9500000000000003,
+          "missing_reward_candidates": 0,
+          "held_missing_reward": 0,
+          "simulation": "fractional shares; costed next-close; no minimum fees, price limits, suspensions, lot constraints, market impact or terminal liquidation"
+        }
+      ],
+      "mean_sampled_train_return": 0.04172884658103493
+    },
+    {
+      "epoch": 27,
+      "mean_validation_net_excess_return": -0.027966505348536508,
+      "validation": [
+        {
+          "episode": "moe-2023",
+          "days": 60,
+          "net_cumulative_return": 0.024356792252892,
+          "benchmark_cumulative_return": 0.05232329760142851,
+          "net_excess_return": -0.027966505348536508,
+          "sharpe_zero_cash": 0.8706708064179921,
+          "max_drawdown": -0.06341289550510443,
+          "mean_turnover": 0.8751799524513062,
+          "mean_exposure": 0.9500000000000003,
+          "missing_reward_candidates": 0,
+          "held_missing_reward": 0,
+          "simulation": "fractional shares; costed next-close; no minimum fees, price limits, suspensions, lot constraints, market impact or terminal liquidation"
+        }
+      ],
+      "mean_sampled_train_return": 0.06773584752557266
+    },
+    {
+      "epoch": 28,
+      "mean_validation_net_excess_return": -0.026779927187785324,
+      "validation": [
+        {
+          "episode": "moe-2023",
+          "days": 60,
+          "net_cumulative_return": 0.025543370413643185,
+          "benchmark_cumulative_return": 0.05232329760142851,
+          "net_excess_return": -0.026779927187785324,
+          "sharpe_zero_cash": 0.911343501026259,
+          "max_drawdown": -0.06375512988736498,
+          "mean_turnover": 0.8745557555565677,
+          "mean_exposure": 0.9500000000000003,
+          "missing_reward_candidates": 0,
+          "held_missing_reward": 0,
+          "simulation": "fractional shares; costed next-close; no minimum fees, price limits, suspensions, lot constraints, market impact or terminal liquidation"
+        }
+      ],
+      "mean_sampled_train_return": 0.022707193114292645
+    },
+    {
+      "epoch": 29,
+      "mean_validation_net_excess_return": -0.027040275064819763,
+      "validation": [
+        {
+          "episode": "moe-2023",
+          "days": 60,
+          "net_cumulative_return": 0.025283022536608746,
+          "benchmark_cumulative_return": 0.05232329760142851,
+          "net_excess_return": -0.027040275064819763,
+          "sharpe_zero_cash": 0.9030104708841995,
+          "max_drawdown": -0.0639928081478367,
+          "mean_turnover": 0.8745522317792946,
+          "mean_exposure": 0.9500000000000003,
+          "missing_reward_candidates": 0,
+          "held_missing_reward": 0,
+          "simulation": "fractional shares; costed next-close; no minimum fees, price limits, suspensions, lot constraints, market impact or terminal liquidation"
+        }
+      ],
+      "mean_sampled_train_return": 0.10768241410308249
+    },
+    {
+      "epoch": 30,
+      "mean_validation_net_excess_return": -0.02768791489872391,
+      "validation": [
+        {
+          "episode": "moe-2023",
+          "days": 60,
+          "net_cumulative_return": 0.0246353827027046,
+          "benchmark_cumulative_return": 0.05232329760142851,
+          "net_excess_return": -0.02768791489872391,
+          "sharpe_zero_cash": 0.8794833902072424,
+          "max_drawdown": -0.06399280814783626,
+          "mean_turnover": 0.8732848187676384,
+          "mean_exposure": 0.9500000000000003,
+          "missing_reward_candidates": 0,
+          "held_missing_reward": 0,
+          "simulation": "fractional shares; costed next-close; no minimum fees, price limits, suspensions, lot constraints, market impact or terminal liquidation"
+        }
+      ],
+      "mean_sampled_train_return": 0.0564836475251736
+    }
+  ],
+  "fitted_at_utc": "2026-12-04T06:43:14.046839+00:00"
+}

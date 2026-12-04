@@ -1,0 +1,22 @@
+{
+  "protocol_sha256": "c0218248d2b48d37c87c94fb6300f3200adacbe5466b961d3476ebb241c82de7",
+  "fold": "2019",
+  "model": "moe",
+  "label": "Ref($close, -2) / Ref($close, -1) - 1",
+  "label_unit": "raw fractional close return",
+  "signal_timestamp": "feature observation day; not shifted for Qlib",
+  "train_label_available_through": "2018-11-28",
+  "selection_label_available_through": "2018-12-28",
+  "test_bounds": [
+    "2019-01-02",
+    "2019-04-02"
+  ],
+  "policy_role": "train",
+  "test_predictions_eligible_for_policy_stage": true,
+  "validation_predictions_eligible_for_policy_training": false,
+  "reason": "Forecaster validation selects epochs; only the later test forecasts have both training and model selection completed before their first signal.",
+  "selection_lock_sha256": "305e2b0b526bd6735a526f5a69529664b1076e6b69c3645389fdb88d40135c48",
+  "test_predictions_sha256": "2af411adb508344d2e8aabfa22153db685c40d1f0923d97320fb902f3da629ee",
+  "historical_limitation": "Retrospective transfer across historical windows. Architecture and recipe selection occurred in 2026, so these are not prospective untouched tests.",
+  "episode_boundary": "Reset portfolio/cash across noncontiguous year windows."
+}

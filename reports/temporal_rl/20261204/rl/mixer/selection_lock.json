@@ -1,0 +1,39 @@
+{
+  "protocol_sha256": "20605473e3bd35cc6f85f1830c846dd17e2cbabff01c314e2ae32f6f7525a7c2",
+  "model": "mixer",
+  "seeds": [
+    7,
+    42,
+    101,
+    913,
+    2026
+  ],
+  "policy_hashes": {
+    "7": {
+      "policy.json": "2bd02fd975f0311aa2ca0417c77c5d8453a68fd979a257c440e5c88584542e2f",
+      "weights.npz": "e6378deec5a5077defef5ff2f0726200a85769c2bd384a8c3d87569d86ea5766",
+      "fit.json": "93c79c15bd8b13ed3f928dddb03f0c61704a31eab00637281b07077e433c5d0b"
+    },
+    "42": {
+      "policy.json": "ca2fccaaa5b0a1bb5e4ca87c47e09960f1355ccc505c7309b617b1ee30474dd8",
+      "weights.npz": "3d6336c48e2c75951ed821f596c6a3ca96d8d3a1f8cf05364eef6a58338477bb",
+      "fit.json": "ad6c82bea221494b7199ddb2deca75c6907a97a9e9a1c0033f3ca888147b2b18"
+    },
+    "101": {
+      "policy.json": "99c67a715cfd4bc03348bcc75e05bdf82c32f201504ad73e237f15cb45309db3",
+      "weights.npz": "33981531eaddf8c6faa2a397c1221ac03dfd8ab6553eca635ce2929ca687ba86",
+      "fit.json": "f0220682116a10d5e2d7ec2723bf186cbcec5e2f526eecc9b4d2c99c209c0f36"
+    },
+    "913": {
+      "policy.json": "9a3ac7d6e6587bd19f048581f2bb2b6e8813797fa657a2a3056757fdd670757e",
+      "weights.npz": "ae93927a9dbbbdea30d56ae0af79364ba276febcfc2e65d0fa6fd9ced0c7d99b",
+      "fit.json": "db3cb4e492298c113be915113b5a448019c964ffb1376a00ff20a5e95941ba25"
+    },
+    "2026": {
+      "policy.json": "9f0a80bfcbf96a1acfa2367b6fe732727aad5f2f11e748b0adaa26cbb8e2bd63",
+      "weights.npz": "b11eb7aa48f53e37cf9ac6ff382091024bbb1b4edbdc5b1dde0f0b3e0206d153",
+      "fit.json": "97df8516d2a57e81dc96767e5ac5ae2bd11c0c2da85a50c13fac8104ed728c41"
+    }
+  },
+  "test_opened_before_lock": false
+}

@@ -1,0 +1,34 @@
+{
+  "identity": {
+    "protocol_sha256": "6b6e7d30f65e961cdcc19f0d4c54289c0d85d42cf50b306a398a10689880ccb1",
+    "model": "official_lightgbm_2019",
+    "policy_seed": null,
+    "policy_sha256": null,
+    "forecast_sha256": "7bdf148cb264bc78e294dbf1d7475e4835a8ce2ba8b3ad6d2eb1fce4c0f43873",
+    "panel_sha256": "f02ccc83444fa476686cd8ab820de20336ce1d4e1081df92be2e68894bd848df",
+    "backtest": {
+      "account": 100000000,
+      "benchmark": "SH000300",
+      "topk": 50,
+      "n_drop": 5,
+      "risk_degree": 0.95,
+      "exchange_kwargs": {
+        "freq": "day",
+        "deal_price": "close",
+        "open_cost": 0.0005,
+        "close_cost": 0.0015,
+        "min_cost": 5,
+        "limit_threshold": 0.095,
+        "trade_unit": 100
+      }
+    },
+    "start": "2019-01-03",
+    "end": "2019-04-04"
+  },
+  "files": {
+    "exposure.csv": "14fecee0ad5ccb17f9e8e33db261b8e2160e061332121b0a1c86ddd194fe7e7d",
+    "summary.json": "acad156ce70430119c9e8b8b7e22d712125d652d709921497ff202d92e1c05e8",
+    "portfolio_daily.csv": "0fca178477b0f96f2e7fecbe74b81938b3d69e2a3100c62bf9497493a5123bb9",
+    "holdings.csv.gz": "9de10d35bcc18d2e65f3ccdcf72cb642201cd38e471b7d2357992c5af9ec93a1"
+  }
+}

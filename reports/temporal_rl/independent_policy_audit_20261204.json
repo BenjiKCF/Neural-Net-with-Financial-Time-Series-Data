@@ -1,0 +1,517 @@
+{
+  "audited_at_utc": "2026-12-04T06:51:04.386443+00:00",
+  "dtype_restoration": {
+    "benchmark_return": "float32",
+    "log_volume": "float32",
+    "momentum_20": "float32",
+    "momentum_5": "float32",
+    "raw_return": "float32"
+  },
+  "models": [
+    {
+      "controls": [
+        {
+          "benchmark_return": -0.04440400797128652,
+          "days": 61,
+          "file_hashes_checked": 4,
+          "information_ratio": 2.0528873771887377,
+          "maximum_account_reconciliation_error": 5.960464477539063e-08,
+          "maximum_cash_plus_holdings_error": 4.470348358154297e-08,
+          "maximum_drawdown": -0.07155676327411586,
+          "mean_daily_turnover": 0.17514166633261039,
+          "mean_exposure": 0.992313636127197,
+          "mean_holdings": 50.704918032786885,
+          "net_excess_return": 0.04329361077616822,
+          "net_return": -0.0011103971951182956,
+          "strategy": "topk_dropout",
+          "total_cost_ratio": 0.010194628374593642
+        },
+        {
+          "benchmark_return": -0.04440400797128652,
+          "days": 61,
+          "file_hashes_checked": 4,
+          "information_ratio": 0.12390594247615837,
+          "maximum_account_reconciliation_error": 8.940696716308594e-08,
+          "maximum_cash_plus_holdings_error": 5.960464477539063e-08,
+          "maximum_drawdown": -0.07717292087952254,
+          "mean_daily_turnover": 0.8689522559415034,
+          "mean_exposure": 0.9190743850414403,
+          "mean_holdings": 48.377049180327866,
+          "net_excess_return": 0.003965860837397472,
+          "net_return": -0.040438147133889046,
+          "strategy": "initial_rank_prior",
+          "total_cost_ratio": 0.0526255010983396
+        }
+      ],
+      "manifested_files_checked": 73,
+      "model": "mixer",
+      "policies": [
+        {
+          "approximate_test": {
+            "days": 60,
+            "maximum_self_financing_residual": 2.220446049250313e-16,
+            "maximum_target_gross": 0.95,
+            "maximum_target_stock_weight": 0.019,
+            "net_excess_return": -0.011526684446424351,
+            "net_return": -0.044479192220779895
+          },
+          "initial_policy_selected": false,
+          "native": {
+            "benchmark_return": -0.04440400797128652,
+            "days": 61,
+            "file_hashes_checked": 4,
+            "information_ratio": -0.10902521230605622,
+            "maximum_account_reconciliation_error": 7.450580596923828e-08,
+            "maximum_cash_plus_holdings_error": 5.960464477539063e-08,
+            "maximum_drawdown": -0.07857618122698462,
+            "mean_daily_turnover": 0.867931909231944,
+            "mean_exposure": 0.9194914749606222,
+            "mean_holdings": 48.39344262295082,
+            "net_excess_return": -0.0006558429067341498,
+            "net_return": -0.04505985087802067,
+            "strategy": "rl-seed-7",
+            "total_cost_ratio": 0.05257161334891426
+          },
+          "seed": 7,
+          "selected_epoch": 28,
+          "test_net_return_replay_error": -8.215650382226158e-15,
+          "training_normalizer_exact": true,
+          "validation": {
+            "days": 60,
+            "maximum_self_financing_residual": 2.220446049250313e-16,
+            "maximum_target_gross": 0.95,
+            "maximum_target_stock_weight": 0.019,
+            "net_excess_return": -0.00938162947810861,
+            "net_return": 0.0429416681233199
+          },
+          "validation_net_excess_replay_error": -7.771561172376096e-15
+        },
+        {
+          "approximate_test": {
+            "days": 60,
+            "maximum_self_financing_residual": 2.220446049250313e-16,
+            "maximum_target_gross": 0.95,
+            "maximum_target_stock_weight": 0.019,
+            "net_excess_return": -0.007477040060061668,
+            "net_return": -0.04042954783441721
+          },
+          "initial_policy_selected": false,
+          "native": {
+            "benchmark_return": -0.04440400797128652,
+            "days": 61,
+            "file_hashes_checked": 4,
+            "information_ratio": 0.2741054299440106,
+            "maximum_account_reconciliation_error": 4.470348358154297e-08,
+            "maximum_cash_plus_holdings_error": 4.470348358154297e-08,
+            "maximum_drawdown": -0.07619876190984354,
+            "mean_daily_turnover": 0.8701735996152574,
+            "mean_exposure": 0.9191067270369263,
+            "mean_holdings": 48.377049180327866,
+            "net_excess_return": 0.006967461850664103,
+            "net_return": -0.037436546120622416,
+            "strategy": "rl-seed-42",
+            "total_cost_ratio": 0.052699848894388834
+          },
+          "seed": 42,
+          "selected_epoch": 9,
+          "test_net_return_replay_error": -9.658940314238862e-15,
+          "training_normalizer_exact": true,
+          "validation": {
+            "days": 60,
+            "maximum_self_financing_residual": 2.220446049250313e-16,
+            "maximum_target_gross": 0.95,
+            "maximum_target_stock_weight": 0.019,
+            "net_excess_return": -0.015614175051891888,
+            "net_return": 0.03670912254953662
+          },
+          "validation_net_excess_replay_error": -8.43769498715119e-15
+        },
+        {
+          "approximate_test": {
+            "days": 60,
+            "maximum_self_financing_residual": 2.220446049250313e-16,
+            "maximum_target_gross": 0.95,
+            "maximum_target_stock_weight": 0.019,
+            "net_excess_return": -0.008992176719117673,
+            "net_return": -0.04194468449347322
+          },
+          "initial_policy_selected": false,
+          "native": {
+            "benchmark_return": -0.04440400797128652,
+            "days": 61,
+            "file_hashes_checked": 4,
+            "information_ratio": 0.0714687467066103,
+            "maximum_account_reconciliation_error": 4.470348358154297e-08,
+            "maximum_cash_plus_holdings_error": 5.960464477539063e-08,
+            "maximum_drawdown": -0.07636066592223478,
+            "mean_daily_turnover": 0.873919657799687,
+            "mean_exposure": 0.9190799653153142,
+            "mean_holdings": 48.377049180327866,
+            "net_excess_return": 0.002941624897363493,
+            "net_return": -0.041462383073923026,
+            "strategy": "rl-seed-101",
+            "total_cost_ratio": 0.0529286963080655
+          },
+          "seed": 101,
+          "selected_epoch": 2,
+          "test_net_return_replay_error": -8.104628079763643e-15,
+          "training_normalizer_exact": true,
+          "validation": {
+            "days": 60,
+            "maximum_self_financing_residual": 2.220446049250313e-16,
+            "maximum_target_gross": 0.95,
+            "maximum_target_stock_weight": 0.019,
+            "net_excess_return": -0.014541321534515594,
+            "net_return": 0.037781976066912915
+          },
+          "validation_net_excess_replay_error": -7.327471962526033e-15
+        },
+        {
+          "approximate_test": {
+            "days": 60,
+            "maximum_self_financing_residual": 2.220446049250313e-16,
+            "maximum_target_gross": 0.95,
+            "maximum_target_stock_weight": 0.019,
+            "net_excess_return": -0.017221241063551607,
+            "net_return": -0.05017374883790715
+          },
+          "initial_policy_selected": false,
+          "native": {
+            "benchmark_return": -0.04440400797128652,
+            "days": 61,
+            "file_hashes_checked": 4,
+            "information_ratio": -0.2878107205629636,
+            "maximum_account_reconciliation_error": 5.960464477539063e-08,
+            "maximum_cash_plus_holdings_error": 2.9802322387695312e-08,
+            "maximum_drawdown": -0.08156187522787861,
+            "mean_daily_turnover": 0.8641467337744326,
+            "mean_exposure": 0.9191358394417517,
+            "mean_holdings": 48.377049180327866,
+            "net_excess_return": -0.004237124312471918,
+            "net_return": -0.04864113228375844,
+            "strategy": "rl-seed-913",
+            "total_cost_ratio": 0.05234074394707887
+          },
+          "seed": 913,
+          "selected_epoch": 8,
+          "test_net_return_replay_error": -7.216449660063518e-15,
+          "training_normalizer_exact": true,
+          "validation": {
+            "days": 60,
+            "maximum_self_financing_residual": 2.220446049250313e-16,
+            "maximum_target_gross": 0.95,
+            "maximum_target_stock_weight": 0.019,
+            "net_excess_return": -0.013153349581122686,
+            "net_return": 0.03916994802030582
+          },
+          "validation_net_excess_replay_error": -7.993605777301127e-15
+        },
+        {
+          "approximate_test": {
+            "days": 60,
+            "maximum_self_financing_residual": 2.220446049250313e-16,
+            "maximum_target_gross": 0.95,
+            "maximum_target_stock_weight": 0.019,
+            "net_excess_return": -0.012047159320468293,
+            "net_return": -0.044999667094823836
+          },
+          "initial_policy_selected": false,
+          "native": {
+            "benchmark_return": -0.04440400797128652,
+            "days": 61,
+            "file_hashes_checked": 4,
+            "information_ratio": -0.024907424331721262,
+            "maximum_account_reconciliation_error": 8.940696716308594e-08,
+            "maximum_cash_plus_holdings_error": 4.470348358154297e-08,
+            "maximum_drawdown": -0.07820611083310647,
+            "mean_daily_turnover": 0.8736223542161969,
+            "mean_exposure": 0.9190990432750616,
+            "mean_holdings": 48.377049180327866,
+            "net_excess_return": 0.0010058611402309348,
+            "net_return": -0.043398146831055584,
+            "strategy": "rl-seed-2026",
+            "total_cost_ratio": 0.05291921904828458
+          },
+          "seed": 2026,
+          "selected_epoch": 30,
+          "test_net_return_replay_error": -8.215650382226158e-15,
+          "training_normalizer_exact": true,
+          "validation": {
+            "days": 60,
+            "maximum_self_financing_residual": 2.220446049250313e-16,
+            "maximum_target_gross": 0.95,
+            "maximum_target_stock_weight": 0.019,
+            "net_excess_return": -0.013190628383183967,
+            "net_return": 0.03913266921824454
+          },
+          "validation_net_excess_replay_error": -8.215650382226158e-15
+        }
+      ]
+    },
+    {
+      "controls": [
+        {
+          "benchmark_return": -0.04440400797128652,
+          "days": 61,
+          "file_hashes_checked": 4,
+          "information_ratio": 0.6196643222979471,
+          "maximum_account_reconciliation_error": 2.9802322387695312e-08,
+          "maximum_cash_plus_holdings_error": 5.960464477539063e-08,
+          "maximum_drawdown": -0.09546037725073675,
+          "mean_daily_turnover": 0.17551180673376632,
+          "mean_exposure": 0.9920551047598469,
+          "mean_holdings": 50.68852459016394,
+          "net_excess_return": 0.013248587893878283,
+          "net_return": -0.031155420077408236,
+          "strategy": "topk_dropout",
+          "total_cost_ratio": 0.010217476545245251
+        },
+        {
+          "benchmark_return": -0.04440400797128652,
+          "days": 61,
+          "file_hashes_checked": 4,
+          "information_ratio": -0.43613753168485025,
+          "maximum_account_reconciliation_error": 1.1920928955078125e-07,
+          "maximum_cash_plus_holdings_error": 5.960464477539063e-08,
+          "maximum_drawdown": -0.09280387025017978,
+          "mean_daily_turnover": 0.7935546551716303,
+          "mean_exposure": 0.9249075295706995,
+          "mean_holdings": 48.65573770491803,
+          "net_excess_return": -0.0074509366344072125,
+          "net_return": -0.05185494460569373,
+          "strategy": "initial_rank_prior",
+          "total_cost_ratio": 0.04796847039577771
+        }
+      ],
+      "manifested_files_checked": 73,
+      "model": "moe",
+      "policies": [
+        {
+          "approximate_test": {
+            "days": 60,
+            "maximum_self_financing_residual": 2.220446049250313e-16,
+            "maximum_target_gross": 0.95,
+            "maximum_target_stock_weight": 0.019,
+            "net_excess_return": -0.021916629843345303,
+            "net_return": -0.05486913761770085
+          },
+          "initial_policy_selected": false,
+          "native": {
+            "benchmark_return": -0.04440400797128652,
+            "days": 61,
+            "file_hashes_checked": 4,
+            "information_ratio": -0.4722511265816629,
+            "maximum_account_reconciliation_error": 2.9802322387695312e-08,
+            "maximum_cash_plus_holdings_error": 5.960464477539063e-08,
+            "maximum_drawdown": -0.09280634841043933,
+            "mean_daily_turnover": 0.7904765302881078,
+            "mean_exposure": 0.9249311650701733,
+            "mean_holdings": 48.65573770491803,
+            "net_excess_return": -0.00815502968292492,
+            "net_return": -0.05255903765421144,
+            "strategy": "rl-seed-7",
+            "total_cost_ratio": 0.04778070489295815
+          },
+          "seed": 7,
+          "selected_epoch": 16,
+          "test_net_return_replay_error": -7.993605777301127e-15,
+          "training_normalizer_exact": true,
+          "validation": {
+            "days": 60,
+            "maximum_self_financing_residual": 1.1102230246251565e-16,
+            "maximum_target_gross": 0.95,
+            "maximum_target_stock_weight": 0.019,
+            "net_excess_return": -0.02530306617432454,
+            "net_return": 0.02702023142710397
+          },
+          "validation_net_excess_replay_error": -9.769962616701378e-15
+        },
+        {
+          "approximate_test": {
+            "days": 60,
+            "maximum_self_financing_residual": 2.220446049250313e-16,
+            "maximum_target_gross": 0.95,
+            "maximum_target_stock_weight": 0.019,
+            "net_excess_return": -0.024838418481431424,
+            "net_return": -0.05779092625578697
+          },
+          "initial_policy_selected": false,
+          "native": {
+            "benchmark_return": -0.04440400797128652,
+            "days": 61,
+            "file_hashes_checked": 4,
+            "information_ratio": -0.555089359399591,
+            "maximum_account_reconciliation_error": 4.470348358154297e-08,
+            "maximum_cash_plus_holdings_error": 4.470348358154297e-08,
+            "maximum_drawdown": -0.09209789238245858,
+            "mean_daily_turnover": 0.7894525798307546,
+            "mean_exposure": 0.9252789339982752,
+            "mean_holdings": 48.67213114754098,
+            "net_excess_return": -0.00988745839418348,
+            "net_return": -0.05429146636547,
+            "strategy": "rl-seed-42",
+            "total_cost_ratio": 0.0477176957868043
+          },
+          "seed": 42,
+          "selected_epoch": 14,
+          "test_net_return_replay_error": -9.2148511043888e-15,
+          "training_normalizer_exact": true,
+          "validation": {
+            "days": 60,
+            "maximum_self_financing_residual": 2.220446049250313e-16,
+            "maximum_target_gross": 0.95,
+            "maximum_target_stock_weight": 0.019,
+            "net_excess_return": -0.019571405123367747,
+            "net_return": 0.03275189247806076
+          },
+          "validation_net_excess_replay_error": -9.547918011776346e-15
+        },
+        {
+          "approximate_test": {
+            "days": 60,
+            "maximum_self_financing_residual": 2.220446049250313e-16,
+            "maximum_target_gross": 0.95,
+            "maximum_target_stock_weight": 0.019,
+            "net_excess_return": -0.025497347985924845,
+            "net_return": -0.05844985576028039
+          },
+          "initial_policy_selected": false,
+          "native": {
+            "benchmark_return": -0.04440400797128652,
+            "days": 61,
+            "file_hashes_checked": 4,
+            "information_ratio": -0.5719355588415813,
+            "maximum_account_reconciliation_error": 7.450580596923828e-08,
+            "maximum_cash_plus_holdings_error": 5.960464477539063e-08,
+            "maximum_drawdown": -0.09366865284452686,
+            "mean_daily_turnover": 0.7936272027075135,
+            "mean_exposure": 0.924948677524213,
+            "mean_holdings": 48.65573770491803,
+            "net_excess_return": -0.010068536489418523,
+            "net_return": -0.05447254446070504,
+            "strategy": "rl-seed-101",
+            "total_cost_ratio": 0.0479725224109866
+          },
+          "seed": 101,
+          "selected_epoch": 9,
+          "test_net_return_replay_error": -8.548717289613705e-15,
+          "training_normalizer_exact": true,
+          "validation": {
+            "days": 60,
+            "maximum_self_financing_residual": 2.220446049250313e-16,
+            "maximum_target_gross": 0.95,
+            "maximum_target_stock_weight": 0.019,
+            "net_excess_return": -0.022714212424982616,
+            "net_return": 0.029609085176445893
+          },
+          "validation_net_excess_replay_error": -9.769962616701378e-15
+        },
+        {
+          "approximate_test": {
+            "days": 60,
+            "maximum_self_financing_residual": 2.220446049250313e-16,
+            "maximum_target_gross": 0.95,
+            "maximum_target_stock_weight": 0.019,
+            "net_excess_return": -0.02118653161546924,
+            "net_return": -0.054139039389824783
+          },
+          "initial_policy_selected": true,
+          "native": {
+            "benchmark_return": -0.04440400797128652,
+            "days": 61,
+            "file_hashes_checked": 4,
+            "information_ratio": -0.43613753168485025,
+            "maximum_account_reconciliation_error": 1.1920928955078125e-07,
+            "maximum_cash_plus_holdings_error": 5.960464477539063e-08,
+            "maximum_drawdown": -0.09280387025017978,
+            "mean_daily_turnover": 0.7935546551716303,
+            "mean_exposure": 0.9249075295706995,
+            "mean_holdings": 48.65573770491803,
+            "net_excess_return": -0.0074509366344072125,
+            "net_return": -0.05185494460569373,
+            "strategy": "rl-seed-913",
+            "total_cost_ratio": 0.04796847039577771
+          },
+          "seed": 913,
+          "selected_epoch": 0,
+          "test_net_return_replay_error": -9.103828801926284e-15,
+          "training_normalizer_exact": true,
+          "validation": {
+            "days": 60,
+            "maximum_self_financing_residual": 2.220446049250313e-16,
+            "maximum_target_gross": 0.95,
+            "maximum_target_stock_weight": 0.019,
+            "net_excess_return": -0.026145105119814493,
+            "net_return": 0.026178192481614015
+          },
+          "validation_net_excess_replay_error": -1.0436096431476471e-14
+        },
+        {
+          "approximate_test": {
+            "days": 60,
+            "maximum_self_financing_residual": 2.220446049250313e-16,
+            "maximum_target_gross": 0.95,
+            "maximum_target_stock_weight": 0.019,
+            "net_excess_return": -0.021429686510735513,
+            "net_return": -0.05438219428509106
+          },
+          "initial_policy_selected": false,
+          "native": {
+            "benchmark_return": -0.04440400797128652,
+            "days": 61,
+            "file_hashes_checked": 4,
+            "information_ratio": -0.4408028728810532,
+            "maximum_account_reconciliation_error": 7.450580596923828e-08,
+            "maximum_cash_plus_holdings_error": 4.470348358154297e-08,
+            "maximum_drawdown": -0.09407168697737289,
+            "mean_daily_turnover": 0.7945473557778693,
+            "mean_exposure": 0.9259352611260184,
+            "mean_holdings": 48.704918032786885,
+            "net_excess_return": -0.007673135439925649,
+            "net_return": -0.05207714341121217,
+            "strategy": "rl-seed-2026",
+            "total_cost_ratio": 0.04801911498950461
+          },
+          "seed": 2026,
+          "selected_epoch": 6,
+          "test_net_return_replay_error": -7.993605777301127e-15,
+          "training_normalizer_exact": true,
+          "validation": {
+            "days": 60,
+            "maximum_self_financing_residual": 2.220446049250313e-16,
+            "maximum_target_gross": 0.95,
+            "maximum_target_stock_weight": 0.019,
+            "net_excess_return": -0.022565457039989578,
+            "net_return": 0.02975784056143893
+          },
+          "validation_net_excess_replay_error": -7.993605777301127e-15
+        }
+      ]
+    }
+  ],
+  "native_portfolio_count": 14,
+  "not_replayed": [
+    "Forecaster feature inference",
+    "Forecaster or policy training",
+    "Native order generation and fill execution"
+  ],
+  "policy_count": 10,
+  "policy_inference_source": "Authenticated archived registered source, independent of current repository source",
+  "policy_source_sha256": "7288b3c0a791898af2a30e36138527fa557aeb338aea3999c8190f95ac6c98a2",
+  "protocol_sha256": "20605473e3bd35cc6f85f1830c846dd17e2cbabff01c314e2ae32f6f7525a7c2",
+  "remaining_feature_dtypes": "float64",
+  "replay_script_sha256": "14807e4181c5cd6d2dcd9d99b36f465ad79a0b9ea08b3c8bbb9865c5ebfafcee",
+  "replay_tolerances": {
+    "native_account_cash_holdings_error_currency_units": 1e-05,
+    "native_exposure_sum_atol": 1e-10,
+    "native_summary_atol": 1e-10,
+    "native_summary_rtol": 1e-10,
+    "selected_validation_and_approximate_test_return_atol": 1e-12,
+    "selected_validation_and_approximate_test_return_rtol": 0,
+    "self_financing_budget_residual": 1e-12,
+    "training_normalizer": "exact numpy.array_equal"
+  },
+  "scope": "Selected policy inference on saved validation and test panels; independent piecewise-linear cost solver; training normalizer replay; saved native account/holdings statistics and manifest checks.",
+  "source_files_checked": 7,
+  "status": "completed_verified"
+}

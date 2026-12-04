@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "scope": "independent_csv_and_artifact_integrity_recalculation",
+  "files_hashed": 24,
+  "prediction_rows": 261290,
+  "days": 871,
+  "max_daily_correlation_errors": {
+    "ic": 5.1613979756837125e-09,
+    "rank_ic": 0.0
+  },
+  "correlation_tolerance": 1e-07,
+  "IC": 0.04842723271386527,
+  "Rank_IC": 0.05028689799700301,
+  "net_compounded_return": 1.1783859664821952,
+  "benchmark_compounded_return": 0.41840892280495345,
+  "max_accounting_errors": {
+    "account_daily_reconciliation_abs_cny": 2.9802322387695312e-08,
+    "holdings_plus_cash_abs_cny": 1.4901161193847656e-08,
+    "cash_export_abs_cny": 0.0,
+    "nav_export_abs_cny": 0.0,
+    "cost_cash_reconciliation_abs_cny": 3.637978807091713e-12,
+    "turnover_cash_reconciliation_abs_cny": 3.725290298461914e-09
+  },
+  "firstday_cash": true,
+  "forecast_final_date": "2020-07-31",
+  "backtest_final_date": "2020-07-31",
+  "limitations": [
+    "Predictions and local pickle artifacts were not regenerated or unpickled by this audit.",
+    "Canonical upstream label-boundary overlaps are preserved and disclosed.",
+    "Canonical last-day prediction is outside remaining next-day execution horizon; canonical window intentionally unchanged.",
+    "Official forecast scale is normalized-label score; compare IC/RankIC but do not compare raw-return RMSE to MIRA.",
+    "CSV float32-label serialization and float64 recalculation cause tiny Pearson differences. The initial 1e-12 test showed a maximum difference of 5.17e-9; the explicit audit tolerance is 1e-7. Rank IC matches to machine precision."
+  ]
+}

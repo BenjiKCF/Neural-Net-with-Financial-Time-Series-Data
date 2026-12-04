@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "name": "mira_frozen_temporal_generalization_20261204_v1",
+  "release": "2026-11-26",
+  "years": [
+    2019,
+    2021,
+    2023,
+    2025
+  ],
+  "test_start_rule": "first observed session on or after January 1",
+  "train_sessions": 120,
+  "valid_sessions": 20,
+  "test_sessions": 60,
+  "warmup_sessions": 64,
+  "label_horizon": 2,
+  "epochs": 12,
+  "seeds": [
+    7,
+    42,
+    101,
+    913,
+    2026
+  ],
+  "num_threads": 2,
+  "device": "cpu",
+  "models": {
+    "mixer": {
+      "architecture": "multiscale_residual_mixer",
+      "expected_parameters": 10137,
+      "recipe": {
+        "d_feat": 157,
+        "d_model": 32,
+        "nhead": 2,
+        "num_layers": 1,
+        "dropout": 0.0,
+        "sequence_length": 32,
+        "lr": 0.001,
+        "weight_decay": 1e-05,
+        "decay_mode": "selective",
+        "batch_size": 256,
+        "huber_delta": 0.75,
+        "ic_weight": 0.1,
+        "grad_clip": 1.0,
+        "schedule": "constant",
+        "warmup_fraction": 0.0,
+        "min_lr_ratio": 0.05,
+        "beta1": 0.9,
+        "beta2": 0.98,
+        "momentum": 0.95,
+        "aux_loss_weight": 0.01,
+        "muon_lr": 0.005,
+        "muon_adjust_lr_fn": null,
+        "architecture_kwargs": {},
+        "optimizer": "adamw",
+        "loss": "huber",
+        "architecture": "multiscale_residual_mixer"
+      }
+    },
+    "moe": {
+      "architecture": "regime_linear_moe",
+      "expected_parameters": 2210,
+      "recipe": {
+        "d_feat": 157,
+        "d_model": 32,
+        "nhead": 2,
+        "num_layers": 1,
+        "dropout": 0.0,
+        "sequence_length": 32,
+        "lr": 0.001,
+        "weight_decay": 1e-05,
+        "decay_mode": "selective",
+        "batch_size": 256,
+        "huber_delta": 0.75,
+        "ic_weight": 0.1,
+        "grad_clip": 1.0,
+        "schedule": "constant",
+        "warmup_fraction": 0.0,
+        "min_lr_ratio": 0.05,
+        "beta1": 0.9,
+        "beta2": 0.98,
+        "momentum": 0.95,
+        "aux_loss_weight": 0.01,
+        "muon_lr": 0.005,
+        "muon_adjust_lr_fn": null,
+        "architecture_kwargs": {},
+        "optimizer": "adamw",
+        "loss": "huber",
+        "architecture": "regime_linear_moe"
+      }
+    }
+  },
+  "source_study": {
+    "path": "reports/balanced_family/20261203",
+    "protocol_sha256": "c4597e0bcd4348f9999fcc233af39443fc708e6ae4131117e904513f5d21ebec",
+    "selection": "common-grid adamw_huber recipes; fixed before the new temporal evaluation"
+  },
+  "policy_roles": {
+    "2019": "train",
+    "2021": "train",
+    "2023": "validation",
+    "2025": "test"
+  },
+  "expected_fits": 40,
+  "interpretation": "Retrospective transfer across historical windows. Architecture and recipe selection occurred in 2026, so these are not prospective untouched tests."
+}

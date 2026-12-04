@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "name": "mira_rl_stock_selection_pilot_20261204_v1",
+  "models": ["mixer", "moe"],
+  "training_folds": ["2019", "2021"],
+  "validation_folds": ["2023"],
+  "test_fold": "2025",
+  "policy_seeds": [7, 42, 101, 913, 2026],
+  "num_threads": 2,
+  "policy": {
+    "hidden_size": 16,
+    "max_positions": 50,
+    "max_weight": 0.02,
+    "max_gross": 0.95,
+    "epochs": 30,
+    "learning_rate": 0.001,
+    "gamma": 0.99,
+    "entropy_coefficient": 0.001,
+    "buy_cost": 0.0005,
+    "sell_cost": 0.0015,
+    "missing_return": "error"
+  },
+  "native_backtest": {
+    "account": 100000000,
+    "benchmark": "SH000300",
+    "topk": 50,
+    "n_drop": 5,
+    "risk_degree": 0.95,
+    "exchange_kwargs": {
+      "freq": "day",
+      "deal_price": "close",
+      "open_cost": 0.0005,
+      "close_cost": 0.0015,
+      "min_cost": 5,
+      "limit_threshold": 0.095,
+      "trade_unit": 100
+    }
+  },
+  "selection": "For every seed retain the checkpoint with the highest approximate 2023 validation net excess return, including the untrained rank prior at epoch zero; no test-based seed selection.",
+  "promotion": "Research pilot only; native Qlib test results must beat official TopkDropout on the same forecasts before any replacement is justified.",
+  "scope": "Retrospective historical portfolio-policy pilot on prequential forecaster outputs. Approximate training simulator; official Qlib exchange/executor for reported held-out portfolio outcomes."
+}

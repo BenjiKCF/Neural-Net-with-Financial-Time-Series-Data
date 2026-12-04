@@ -59,6 +59,10 @@ jobs:
           git diff --exit-code -- README.md docs/results-overview.md docs/assets/results/overview-data.json
       - name: Verify complete balanced-family evidence publication
         run: python scripts/publish_balanced_family_evidence.py --verify reports/balanced_family/20261203
+      - name: Verify temporal, official Qlib and RL evidence publication
+        run: python scripts/publish_temporal_rl_results.py --verify-only --output reports/temporal_rl/20261204
+      - name: Replay selected allocation policies and independently reconcile accounts
+        run: python scripts/verify_rl_policy_evidence.py --root reports/temporal_rl/20261204/rl --output runs/ci-evidence/rl-policy-audit.json
       - name: Verify complete rolling research evidence
         run: |
           mkdir -p runs/ci-evidence

@@ -1,0 +1,15 @@
+{
+  "identity": {
+    "protocol_sha256": "c0218248d2b48d37c87c94fb6300f3200adacbe5466b961d3476ebb241c82de7",
+    "fold": "2021",
+    "model": "mixer",
+    "seed": 7
+  },
+  "files": {
+    "checkpoint/metadata.json": "bfb1011ebc124a99260a514ffac654d4d06d42dcb41238b768ffb8048db7d80f",
+    "checkpoint/weights.npz": "37ff2c647a031e48f252c27974f9d86c95c24ba35efaa00b63c790dded6a5b5e",
+    "fit.json": "445076a9839111a12289608b06316b269de4569b783d2c372ba202b546d10410",
+    "validation_daily.csv": "0ccb72401897b856a1533b447fc063d614e78c13f8fdcfc34449378a037607dd",
+    "validation_predictions.csv": "d9013d7cf18d647a2f44099e3c957fc35fa4300e9b038771d9b83110d9948b89"
+  }
+}

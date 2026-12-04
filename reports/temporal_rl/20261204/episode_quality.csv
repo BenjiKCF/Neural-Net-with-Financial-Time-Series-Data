@@ -1,0 +1,9 @@
+model,year,rows,stale_signal_marks,stale_entry_marks,stale_exit_marks,missing_causal_feature_cells_imputed_zero
+mixer,2019,18000,52,55,56,61
+mixer,2021,18000,16,16,17,16
+mixer,2023,18000,0,0,0,0
+mixer,2025,17963,36,36,36,36
+moe,2019,18000,52,55,56,61
+moe,2021,18000,16,16,17,16
+moe,2023,18000,0,0,0,0
+moe,2025,17963,36,36,36,36

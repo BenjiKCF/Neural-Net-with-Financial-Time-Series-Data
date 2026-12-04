@@ -1,0 +1,43 @@
+{
+  "signal_start": "2025-01-02",
+  "signal_end": "2025-04-03",
+  "signal_sessions": 60,
+  "rows": 17963,
+  "instruments": 301,
+  "feature_information": "Observed through signal close t only; no fitted preprocessing",
+  "reward": "Last-observed close[t+2] / last-observed close[t+1] - 1",
+  "future_missingness_used_for_roster": false,
+  "missing_causal_feature_cells_imputed_zero": 36,
+  "stale_signal_marks": 36,
+  "stale_entry_marks": 36,
+  "stale_exit_marks": 36,
+  "raw_label_cross_check": {
+    "rows": 17921,
+    "max_absolute_error": 0.0
+  },
+  "forecast_provenance": {
+    "protocol_sha256": "c0218248d2b48d37c87c94fb6300f3200adacbe5466b961d3476ebb241c82de7",
+    "fold": "2025",
+    "model": "mixer",
+    "label": "Ref($close, -2) / Ref($close, -1) - 1",
+    "label_unit": "raw fractional close return",
+    "signal_timestamp": "feature observation day; not shifted for Qlib",
+    "train_label_available_through": "2024-11-29",
+    "selection_label_available_through": "2024-12-31",
+    "test_bounds": [
+      "2025-01-02",
+      "2025-04-03"
+    ],
+    "policy_role": "test",
+    "test_predictions_eligible_for_policy_stage": true,
+    "validation_predictions_eligible_for_policy_training": false,
+    "reason": "Forecaster validation selects epochs; only the later test forecasts have both training and model selection completed before their first signal.",
+    "selection_lock_sha256": "dce187630b46ba8fed0024ba91ce8ab43bc5d51f0edf3701d07671a55c647f56",
+    "test_predictions_sha256": "c2df1a7a2a503ce605dd5dc8aa597185ec723dc3082b26991c39f3f4fb2a9f60",
+    "historical_limitation": "Retrospective transfer across historical windows. Architecture and recipe selection occurred in 2026, so these are not prospective untouched tests.",
+    "episode_boundary": "Reset portfolio/cash across noncontiguous year windows."
+  },
+  "raw_market_sha256": "6e7918c970cc327cfd23187020d060a76ecac06ae08328b8fef5c1bf9f2b7ccd",
+  "panel_sha256": "a2837eac83dae7ad6921732b00ca7bc6253682a0d36add80ad8aa7b88dd34ca2",
+  "benchmark_sha256": "60290e0dcc93268f90510f08404d65b1dfbe7cee8f0773568bc3eb2679ee135a"
+}

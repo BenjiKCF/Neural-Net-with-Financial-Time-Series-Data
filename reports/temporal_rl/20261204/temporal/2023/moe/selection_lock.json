@@ -1,0 +1,22 @@
+{
+  "protocol_sha256": "c0218248d2b48d37c87c94fb6300f3200adacbe5466b961d3476ebb241c82de7",
+  "fold": "2023",
+  "model": "moe",
+  "seeds": [
+    7,
+    42,
+    101,
+    913,
+    2026
+  ],
+  "fit_completions": {
+    "seed-7": "b213dd04544b4a93cbbd5b9682c62dae9ce901cae9b9ddc025be4e644dffc0ae",
+    "seed-42": "c752cbeec194b38cce16ff27514283fbbd328b9c349128a8cfb54fad01b6dc06",
+    "seed-101": "6d73a9eaf7284149f886c7a502ddcdfdfb75cae114f093ef5c286c81952b75d5",
+    "seed-913": "734f37bf99d9b09e5d8e821cbd445e678059b5de03f15a76491233cbdd47b877",
+    "seed-2026": "086ab23bd6743c0784c8c9472afb583089394dcfef5bab8707c2067a52d51d6b"
+  },
+  "selection_label_available_through": "2022-12-30",
+  "test_start": "2023-01-03",
+  "locked_at_utc": "2026-12-04T06:41:04.879848+00:00"
+}

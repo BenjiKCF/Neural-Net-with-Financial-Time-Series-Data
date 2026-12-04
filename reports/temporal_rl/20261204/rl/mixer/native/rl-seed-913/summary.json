@@ -1,0 +1,20 @@
+{
+  "days": 61,
+  "start": "2025-01-03",
+  "end": "2025-04-08",
+  "net_return": -0.04864113228375844,
+  "benchmark_return": -0.04440400797128652,
+  "net_excess_return": -0.004237124312471918,
+  "maximum_drawdown": -0.08156187522787861,
+  "information_ratio": -0.2878107205629636,
+  "mean_daily_turnover": 0.8641467337744326,
+  "total_cost_ratio": 0.05234074394707887,
+  "net_final_account": 95135886.77162416,
+  "maximum_account_reconciliation_error": 5.960464477539063e-08,
+  "strategy": "mira_rl_selection",
+  "mean_exposure": 0.9191358394417517,
+  "mean_holdings": 48.377049180327866,
+  "forecast_rows": 17963,
+  "prediction_pre_shifted": false,
+  "execution": "Official Qlib SimulatorExecutor/exchange, daily close; CN lots, commissions and price limits; no market impact or extra slippage"
+}

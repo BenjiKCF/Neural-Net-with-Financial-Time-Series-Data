@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "config": {
+    "schema_version": 1,
+    "name": "mira_rl_stock_selection_pilot_20261204_v1",
+    "models": [
+      "mixer",
+      "moe"
+    ],
+    "training_folds": [
+      "2019",
+      "2021"
+    ],
+    "validation_folds": [
+      "2023"
+    ],
+    "test_fold": "2025",
+    "policy_seeds": [
+      7,
+      42,
+      101,
+      913,
+      2026
+    ],
+    "num_threads": 2,
+    "policy": {
+      "hidden_size": 16,
+      "max_positions": 50,
+      "max_weight": 0.02,
+      "max_gross": 0.95,
+      "epochs": 30,
+      "learning_rate": 0.001,
+      "gamma": 0.99,
+      "entropy_coefficient": 0.001,
+      "buy_cost": 0.0005,
+      "sell_cost": 0.0015,
+      "missing_return": "error"
+    },
+    "native_backtest": {
+      "account": 100000000,
+      "benchmark": "SH000300",
+      "topk": 50,
+      "n_drop": 5,
+      "risk_degree": 0.95,
+      "exchange_kwargs": {
+        "freq": "day",
+        "deal_price": "close",
+        "open_cost": 0.0005,
+        "close_cost": 0.0015,
+        "min_cost": 5,
+        "limit_threshold": 0.095,
+        "trade_unit": 100
+      }
+    },
+    "selection": "For every seed retain the checkpoint with the highest approximate 2023 validation net excess return, including the untrained rank prior at epoch zero; no test-based seed selection.",
+    "promotion": "Research pilot only; native Qlib test results must beat official TopkDropout on the same forecasts before any replacement is justified.",
+    "scope": "Retrospective historical portfolio-policy pilot on prequential forecaster outputs. Approximate training simulator; official Qlib exchange/executor for reported held-out portfolio outcomes."
+  },
+  "forecast_protocol_sha256": "c0218248d2b48d37c87c94fb6300f3200adacbe5466b961d3476ebb241c82de7",
+  "forecast_protocol_file_sha256": "566a33a5429bf9d3e5d31a270c472fc391ae8299c7ccdf9d1ef3ef7892a99d5b",
+  "provider": {
+    "sha256": "1b6c53d8fa6a7caa1c59719e0621555f8930713c3deaacd9985dedc812ceb7a8",
+    "file_count": 61788,
+    "bytes": 730118170
+  },
+  "source_sha256": {
+    "scripts/run_rl_comparison.py": "d11759d22367f87ae2ccdbb65d6a5780ee2a2042803cc58fbb17c628a10631d4",
+    "configs/rl_portfolio_comparison.json": "7e849a5da397b14d602573e063f544d353c29bd3088f3493a3b56c2e561b44ec",
+    "src/financial_ts/rl_portfolio.py": "7288b3c0a791898af2a30e36138527fa557aeb338aea3999c8190f95ac6c98a2",
+    "src/financial_ts/rl_data.py": "7b9532c4236110e98c5c68ce7cc4f89eeaa8bc3e1d2229aa2a9fed30ec45ac07",
+    "scripts/run_temporal_generalization.py": "5623158628007fe242edd6442ff54a13cfd99f7038a98e87cb0b2611f2c4a641",
+    "src/financial_ts/hpo.py": "8a74f831fdf486dbe296dcb3300a794f8ee9cfe7bf3f846cb141434620311016",
+    "src/financial_ts/workflow.py": "1bd8404e7ba1d985d9a345583e6ded6a9dea51a1e2118e11c6f42c59f0d4352f"
+  },
+  "packages": {
+    "pyqlib": "0.9.7",
+    "torch": "2.15.0+cpu",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3"
+  },
+  "state_columns": [
+    "score",
+    "score_rank",
+    "momentum_5",
+    "momentum_20",
+    "volatility_20",
+    "log_volume"
+  ],
+  "action": "Learned stock basket and cash level; fully funded long-only target weights",
+  "reward_source": "Raw last-observed delayed-close prices; never normalized learning labels",
+  "test_access": "All five policies lock before the 2025 panel is loaded by this runner",
+  "identity_sha256": "20605473e3bd35cc6f85f1830c846dd17e2cbabff01c314e2ae32f6f7525a7c2",
+  "registered_at_utc": "2026-12-04T05:51:30.793714+00:00"
+}

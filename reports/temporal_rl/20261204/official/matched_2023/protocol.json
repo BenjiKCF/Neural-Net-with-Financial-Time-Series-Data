@@ -1,0 +1,248 @@
+{
+  "status": "REGISTERED",
+  "started_utc": "2026-12-04T05:50:44.602336+00:00",
+  "scope": "matched_chronological_dates",
+  "upstream": {
+    "schema_version": 1,
+    "repository": "https://github.com/microsoft/qlib",
+    "runtime_release": "0.9.7",
+    "runtime_release_tag": "v0.9.7",
+    "runtime_release_commit": "da920b7f954f48ab1bb64117c976710de198373e",
+    "verified_main_commit": "54355232463878d2eebb91fe0ee5fa7fa1f5976c",
+    "upstream_workflow": "examples/benchmarks/LightGBM/workflow_config_lightgbm_Alpha158.yaml",
+    "workflow_git_blob_sha1": "5ae316801531f606a593f5a1bbe418d619533e98",
+    "workflow_identical_at_release_and_verified_main": true,
+    "retrieved_utc": "2026-12-04",
+    "license": "MIT",
+    "scope": "Exact official configuration and released Qlib implementations. This does not assert identical data or results to Qlib's published benchmark.",
+    "release_source_git_blobs": {
+      "qlib/contrib/model/gbdt.py": "f14205f8889b56cc7f37f5531bb5263ab1772269",
+      "qlib/contrib/data/handler.py": "2fe5258daa7eeaf6b308e662a9003563bd8e5c19",
+      "qlib/contrib/data/loader.py": "4d11f3a34cc1d12728723956c8e9324556eee8e3",
+      "qlib/contrib/strategy/signal_strategy.py": "bad19ddfdc90bfe5ae2006196455387680b676cf",
+      "qlib/model/trainer.py": "ce204420f81a36c50d7b672ecff49522a1a0bb85",
+      "qlib/workflow/record_temp.py": "844914d469f8ceeb9a14c7515763e2a3b2e8a67c",
+      "qlib/backtest/executor.py": "b5d4326a714a4a27dd75aef9daca8a769e44b9b3",
+      "qlib/backtest/exchange.py": "69262fcbbadd79f5e252af7315f3a76b49e77dad",
+      "qlib/backtest/position.py": "e6f46279f3bf524fc3de64e6ec1f18bd657f1aac",
+      "qlib/data/dataset/handler.py": "b6ee9579478136dd39e33748affb4fa7aa4fd6a7",
+      "qlib/data/dataset/processor.py": "d05dbe381c5bcb245c25c8d1ed26128ed5d5dc35"
+    }
+  },
+  "environment": {
+    "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "packages": {
+      "pyqlib": "0.9.7",
+      "lightgbm": "4.7.0",
+      "numpy": "1.26.4",
+      "pandas": "2.3.3",
+      "scipy": "1.17.0",
+      "mlflow": "2.22.5",
+      "PyYAML": "6.0.3",
+      "scikit-learn": "1.8.0",
+      "psutil": "7.2.2"
+    },
+    "qlib_release_sources": {
+      "qlib/contrib/model/gbdt.py": {
+        "git_blob_sha1": "f14205f8889b56cc7f37f5531bb5263ab1772269",
+        "sha256": "9ed0f79dcf1af5b4f081b1b09676ed3b23b64d353afe1419ea4d708fac8dc4a4",
+        "matches_pinned_release": true
+      },
+      "qlib/contrib/data/handler.py": {
+        "git_blob_sha1": "2fe5258daa7eeaf6b308e662a9003563bd8e5c19",
+        "sha256": "b621481c6009c39066c67c71390fd2bea635f56daf9f2c4e38817eff268e3232",
+        "matches_pinned_release": true
+      },
+      "qlib/contrib/data/loader.py": {
+        "git_blob_sha1": "4d11f3a34cc1d12728723956c8e9324556eee8e3",
+        "sha256": "814b7f7ab3d418ae3c87ce352220080b239eba2670eac9e38376b794be4075cb",
+        "matches_pinned_release": true
+      },
+      "qlib/contrib/strategy/signal_strategy.py": {
+        "git_blob_sha1": "bad19ddfdc90bfe5ae2006196455387680b676cf",
+        "sha256": "b1b4145e94065879768cfc9750c08a7c3af8880d3c338e0de675f5fb6b78d932",
+        "matches_pinned_release": true
+      },
+      "qlib/model/trainer.py": {
+        "git_blob_sha1": "ce204420f81a36c50d7b672ecff49522a1a0bb85",
+        "sha256": "b39e610725d4ec52cbfbab62a55163ab6e599f3c9c07167a2ef59677f2a46146",
+        "matches_pinned_release": true
+      },
+      "qlib/workflow/record_temp.py": {
+        "git_blob_sha1": "844914d469f8ceeb9a14c7515763e2a3b2e8a67c",
+        "sha256": "ef07266b594e9b7e80cce0ed11c9663ab67c2828f20306371f7de5b71e226fb7",
+        "matches_pinned_release": true
+      },
+      "qlib/backtest/executor.py": {
+        "git_blob_sha1": "b5d4326a714a4a27dd75aef9daca8a769e44b9b3",
+        "sha256": "83c2596f569906663c18df6dc48033e57f0a365f706f963d47f6e6301c53ea1c",
+        "matches_pinned_release": true
+      },
+      "qlib/backtest/exchange.py": {
+        "git_blob_sha1": "69262fcbbadd79f5e252af7315f3a76b49e77dad",
+        "sha256": "4affc13ab45af464cfb5b55663b80b2fc3dadb4769045d34d0fd218f760d7e08",
+        "matches_pinned_release": true
+      },
+      "qlib/backtest/position.py": {
+        "git_blob_sha1": "e6f46279f3bf524fc3de64e6ec1f18bd657f1aac",
+        "sha256": "b91246317db2eb6fefccc307441850ce919d93d3d69961120211b076d8485c26",
+        "matches_pinned_release": true
+      },
+      "qlib/data/dataset/handler.py": {
+        "git_blob_sha1": "b6ee9579478136dd39e33748affb4fa7aa4fd6a7",
+        "sha256": "8fc3732631bc5e199f8c925827fb0dc7775cfc4edcf3d16e2ac591ec71a4ae90",
+        "matches_pinned_release": true
+      },
+      "qlib/data/dataset/processor.py": {
+        "git_blob_sha1": "d05dbe381c5bcb245c25c8d1ed26128ed5d5dc35",
+        "sha256": "424af44e81c99467171c2d0b7978fb9f95d3b4c8b743a535ff4fe45d708cf517",
+        "matches_pinned_release": true
+      }
+    },
+    "mira_commit": "09f78868d6092cbf614290b0afad2235318eadf9",
+    "runner_sha256": "1d2c27097e36c196a7d6e9daf2d7987b880ac1d37650593f0513eba2c9eb137d",
+    "thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  },
+  "provider": {
+    "sha256": "1b6c53d8fa6a7caa1c59719e0621555f8930713c3deaacd9985dedc812ceb7a8",
+    "file_count": 61788,
+    "bytes": 730118170
+  },
+  "provider_path": "/workspace/scratch/4c97e20aba95/MIRA/.data/cn",
+  "provider_claim": "User-provided frozen snapshot; not asserted identical to the data behind Qlib's published benchmark",
+  "overrides": [
+    {
+      "path": "qlib_init.provider_uri",
+      "upstream": "~/.qlib/qlib_data/cn_data",
+      "effective": "/workspace/scratch/4c97e20aba95/MIRA/.data/cn",
+      "reason": "Local provider, bounded feature workers, and local artifact storage"
+    },
+    {
+      "path": "qlib_init.kernels",
+      "upstream": "<runtime default>",
+      "effective": 1,
+      "reason": "Local provider, bounded feature workers, and local artifact storage"
+    },
+    {
+      "path": "qlib_init.joblib_backend",
+      "upstream": "<runtime default>",
+      "effective": "threading",
+      "reason": "Local provider, bounded feature workers, and local artifact storage"
+    },
+    {
+      "path": "qlib_init.expression_cache",
+      "upstream": "<runtime default>",
+      "effective": null,
+      "reason": "Local provider, bounded feature workers, and local artifact storage"
+    },
+    {
+      "path": "qlib_init.dataset_cache",
+      "upstream": "<runtime default>",
+      "effective": null,
+      "reason": "Local provider, bounded feature workers, and local artifact storage"
+    },
+    {
+      "path": "qlib_init.exp_manager",
+      "upstream": "<runtime default>",
+      "effective": {
+        "class": "MLflowExpManager",
+        "module_path": "qlib.workflow.expm",
+        "kwargs": {
+          "uri": "file:///workspace/scratch/4c97e20aba95/MIRA/runs/official_qlib/matched_2023/mlruns",
+          "default_exp_name": "official_qlib_lightgbm_alpha158"
+        }
+      },
+      "reason": "Local provider, bounded feature workers, and local artifact storage"
+    },
+    {
+      "path": "task.model.kwargs.num_threads",
+      "upstream": 20,
+      "effective": 1,
+      "reason": "Bound CPU and memory use; predictive hyperparameters unchanged"
+    },
+    {
+      "path": "task.dataset.kwargs.segments",
+      "upstream": {
+        "train": [
+          "2008-01-01",
+          "2014-12-31"
+        ],
+        "valid": [
+          "2015-01-01",
+          "2016-12-31"
+        ],
+        "test": [
+          "2017-01-01",
+          "2020-08-01"
+        ]
+      },
+      "effective": {
+        "train": [
+          "2022-06-06",
+          "2022-11-28"
+        ],
+        "valid": [
+          "2022-12-01",
+          "2022-12-28"
+        ],
+        "test": [
+          "2023-01-03",
+          "2023-04-03"
+        ]
+      },
+      "reason": "Explicit matched chronological comparison, not the canonical date recipe"
+    },
+    {
+      "path": "data_handler_config.start_time",
+      "upstream": "2008-01-01",
+      "effective": "2022-06-06",
+      "reason": "Matched segments"
+    },
+    {
+      "path": "data_handler_config.end_time",
+      "upstream": "2020-08-01",
+      "effective": "2023-04-03",
+      "reason": "Matched segments"
+    },
+    {
+      "path": "data_handler_config.fit_start_time",
+      "upstream": "2008-01-01",
+      "effective": "2022-06-06",
+      "reason": "Matched segments"
+    },
+    {
+      "path": "data_handler_config.fit_end_time",
+      "upstream": "2014-12-31",
+      "effective": "2022-11-28",
+      "reason": "Matched segments"
+    },
+    {
+      "path": "port_analysis_config.backtest.start_time",
+      "upstream": "2017-01-01",
+      "effective": "2023-01-03",
+      "reason": "Matched test interval"
+    },
+    {
+      "path": "port_analysis_config.backtest.end_time",
+      "upstream": "2020-08-01",
+      "effective": "2023-04-03",
+      "reason": "Matched test interval"
+    }
+  ],
+  "chronology": {
+    "calendar_start": "2000-01-04",
+    "calendar_end": "2026-11-26",
+    "label": "Ref($close, -2)/Ref($close, -1) - 1",
+    "canonical_boundary_notes": [],
+    "boundary_policy": "Require complete label maturity before the next segment",
+    "trade_signal_lag_sessions": 1,
+    "prediction_timestamp_pre_shift": false,
+    "rank_transform_before_backtest": false
+  },
+  "memory_limit_gib": 2.0
+}

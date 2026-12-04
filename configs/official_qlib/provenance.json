@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/microsoft/qlib",
+  "runtime_release": "0.9.7",
+  "runtime_release_tag": "v0.9.7",
+  "runtime_release_commit": "da920b7f954f48ab1bb64117c976710de198373e",
+  "verified_main_commit": "54355232463878d2eebb91fe0ee5fa7fa1f5976c",
+  "upstream_workflow": "examples/benchmarks/LightGBM/workflow_config_lightgbm_Alpha158.yaml",
+  "workflow_git_blob_sha1": "5ae316801531f606a593f5a1bbe418d619533e98",
+  "workflow_identical_at_release_and_verified_main": true,
+  "retrieved_utc": "2026-12-04",
+  "license": "MIT",
+  "scope": "Exact official configuration and released Qlib implementations. This does not assert identical data or results to Qlib's published benchmark.",
+  "release_source_git_blobs": {
+    "qlib/contrib/model/gbdt.py": "f14205f8889b56cc7f37f5531bb5263ab1772269",
+    "qlib/contrib/data/handler.py": "2fe5258daa7eeaf6b308e662a9003563bd8e5c19",
+    "qlib/contrib/data/loader.py": "4d11f3a34cc1d12728723956c8e9324556eee8e3",
+    "qlib/contrib/strategy/signal_strategy.py": "bad19ddfdc90bfe5ae2006196455387680b676cf",
+    "qlib/model/trainer.py": "ce204420f81a36c50d7b672ecff49522a1a0bb85",
+    "qlib/workflow/record_temp.py": "844914d469f8ceeb9a14c7515763e2a3b2e8a67c",
+    "qlib/backtest/executor.py": "b5d4326a714a4a27dd75aef9daca8a769e44b9b3",
+    "qlib/backtest/exchange.py": "69262fcbbadd79f5e252af7315f3a76b49e77dad",
+    "qlib/backtest/position.py": "e6f46279f3bf524fc3de64e6ec1f18bd657f1aac",
+    "qlib/data/dataset/handler.py": "b6ee9579478136dd39e33748affb4fa7aa4fd6a7",
+    "qlib/data/dataset/processor.py": "d05dbe381c5bcb245c25c8d1ed26128ed5d5dc35"
+  }
+}

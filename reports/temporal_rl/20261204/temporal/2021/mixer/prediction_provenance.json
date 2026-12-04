@@ -1,0 +1,22 @@
+{
+  "protocol_sha256": "c0218248d2b48d37c87c94fb6300f3200adacbe5466b961d3476ebb241c82de7",
+  "fold": "2021",
+  "model": "mixer",
+  "label": "Ref($close, -2) / Ref($close, -1) - 1",
+  "label_unit": "raw fractional close return",
+  "signal_timestamp": "feature observation day; not shifted for Qlib",
+  "train_label_available_through": "2020-12-01",
+  "selection_label_available_through": "2020-12-31",
+  "test_bounds": [
+    "2021-01-04",
+    "2021-04-02"
+  ],
+  "policy_role": "train",
+  "test_predictions_eligible_for_policy_stage": true,
+  "validation_predictions_eligible_for_policy_training": false,
+  "reason": "Forecaster validation selects epochs; only the later test forecasts have both training and model selection completed before their first signal.",
+  "selection_lock_sha256": "7ff5852667cdf6c538fc0ba5d6689dc531ce4f3a1715043dafb728eb70230da7",
+  "test_predictions_sha256": "695b52a42960adac22bcd70603535357b30a8a079968381ae7060e4dd60d6f4b",
+  "historical_limitation": "Retrospective transfer across historical windows. Architecture and recipe selection occurred in 2026, so these are not prospective untouched tests.",
+  "episode_boundary": "Reset portfolio/cash across noncontiguous year windows."
+}

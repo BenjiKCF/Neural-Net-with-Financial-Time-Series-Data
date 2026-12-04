@@ -1,0 +1,272 @@
+{
+  "status": "completed",
+  "model": "Official LightGBM / Alpha158",
+  "dataset": "CSI300 \u00b7 2017-01-03 to 2020-07-31 \u00b7 Frozen 2026-11-26 data",
+  "packages": {
+    "pyqlib": "0.9.7",
+    "plotly": "5.24.1",
+    "kaleido": "0.2.1"
+  },
+  "inputs": {
+    "evaluated_prediction_frame_sha256": "5b2c92adadea0f76114293516794185bcacf8ab8fc0e7dab3a2920fbcead8982",
+    "portfolio_frame_sha256": "9b54fe1dd28ad5f50fdc710a9c0b51c374b0f3db9e1f691fe489bc7686f0fc1c",
+    "prediction_rows": 261290,
+    "evaluated_rows": 254218,
+    "unavailable_label_rows": 7072,
+    "prediction_dates": 871,
+    "instruments": 452,
+    "informative_ic_dates": 871,
+    "signal_start": "2017-01-03",
+    "signal_end": "2020-07-31",
+    "portfolio_start": "2017-01-03",
+    "portfolio_end": "2020-07-31",
+    "portfolio_days": 871,
+    "return_convention": "Native Qlib plots sum daily returns; the curves and drawdowns are additive, not compounded NAV. Native daily risk analysis annualizes with 238 sessions.",
+    "group_return_convention": "Five groups sorted by the model score. These are equal-weight label-return diagnostics before trading costs, not the executed portfolio. Group 1 has the highest scores. Long-short means Group 1 minus Group 5.",
+    "native_risk_sessions_per_year": 238,
+    "risk_metrics": [
+      {
+        "level_0": "excess_return_without_cost",
+        "level_1": "mean",
+        "risk": 0.0007209617
+      },
+      {
+        "level_0": "excess_return_without_cost",
+        "level_1": "std",
+        "risk": 0.0058431249
+      },
+      {
+        "level_0": "excess_return_without_cost",
+        "level_1": "annualized_return",
+        "risk": 0.1715888947
+      },
+      {
+        "level_0": "excess_return_without_cost",
+        "level_1": "information_ratio",
+        "risk": 1.9035116027
+      },
+      {
+        "level_0": "excess_return_without_cost",
+        "level_1": "max_drawdown",
+        "risk": -0.0980930024
+      },
+      {
+        "level_0": "excess_return_with_cost",
+        "level_1": "mean",
+        "risk": 0.0005249795
+      },
+      {
+        "level_0": "excess_return_with_cost",
+        "level_1": "std",
+        "risk": 0.0058412095
+      },
+      {
+        "level_0": "excess_return_with_cost",
+        "level_1": "annualized_return",
+        "risk": 0.1249451192
+      },
+      {
+        "level_0": "excess_return_with_cost",
+        "level_1": "information_ratio",
+        "risk": 1.3865260498
+      },
+      {
+        "level_0": "excess_return_with_cost",
+        "level_1": "max_drawdown",
+        "risk": -0.1082124294
+      }
+    ]
+  },
+  "omissions": [],
+  "charts": [
+    {
+      "name": "portfolio",
+      "native_function": "qlib.contrib.report.analysis_position.report_graph",
+      "json": "portfolio.json",
+      "png": "portfolio.png"
+    },
+    {
+      "name": "score-ic",
+      "native_function": "qlib.contrib.report.analysis_position.score_ic_graph",
+      "json": "score-ic.json",
+      "png": "score-ic.png"
+    },
+    {
+      "name": "risk-summary",
+      "native_function": "qlib.contrib.report.analysis_position.risk_analysis_graph",
+      "json": "risk-summary.json",
+      "png": "risk-summary.png"
+    },
+    {
+      "name": "monthly-annualized-return",
+      "native_function": "qlib.contrib.report.analysis_position.risk_analysis_graph",
+      "json": "monthly-annualized-return.json",
+      "png": "monthly-annualized-return.png"
+    },
+    {
+      "name": "monthly-max-drawdown",
+      "native_function": "qlib.contrib.report.analysis_position.risk_analysis_graph",
+      "json": "monthly-max-drawdown.json",
+      "png": "monthly-max-drawdown.png"
+    },
+    {
+      "name": "monthly-information-ratio",
+      "native_function": "qlib.contrib.report.analysis_position.risk_analysis_graph",
+      "json": "monthly-information-ratio.json",
+      "png": "monthly-information-ratio.png"
+    },
+    {
+      "name": "monthly-volatility",
+      "native_function": "qlib.contrib.report.analysis_position.risk_analysis_graph",
+      "json": "monthly-volatility.json",
+      "png": "monthly-volatility.png"
+    },
+    {
+      "name": "group-return",
+      "native_function": "qlib.contrib.report.analysis_model.model_performance_graph",
+      "json": "group-return.json",
+      "png": "group-return.png"
+    },
+    {
+      "name": "group-distribution",
+      "native_function": "qlib.contrib.report.analysis_model.model_performance_graph",
+      "json": "group-distribution.json",
+      "png": "group-distribution.png"
+    },
+    {
+      "name": "daily-ic",
+      "native_function": "qlib.contrib.report.analysis_model.model_performance_graph",
+      "json": "daily-ic.json",
+      "png": "daily-ic.png"
+    },
+    {
+      "name": "monthly-ic",
+      "native_function": "qlib.contrib.report.analysis_model.model_performance_graph",
+      "json": "monthly-ic.json",
+      "png": "monthly-ic.png"
+    },
+    {
+      "name": "ic-distribution",
+      "native_function": "qlib.contrib.report.analysis_model.model_performance_graph",
+      "json": "ic-distribution.json",
+      "png": "ic-distribution.png"
+    },
+    {
+      "name": "score-autocorrelation",
+      "native_function": "qlib.contrib.report.analysis_model.model_performance_graph",
+      "json": "score-autocorrelation.json",
+      "png": "score-autocorrelation.png"
+    }
+  ],
+  "interactive_report": "report.html",
+  "files": {
+    "daily-ic.json": {
+      "bytes": 78707,
+      "sha256": "ba1b8e11fc6dea40725f09438c0af346b66fdc162b28dc096bc7866634502cc9"
+    },
+    "daily-ic.png": {
+      "bytes": 228787,
+      "sha256": "6ea33f9a7aba9f28f7d22a97ef19b7a02ad4ef50d272849c1d7ce936d630b47e"
+    },
+    "group-distribution.json": {
+      "bytes": 79761,
+      "sha256": "e63b617a30363a45d38a0e82124b6feb146aa2bdfa1e258a5fe4f21b93603df0"
+    },
+    "group-distribution.png": {
+      "bytes": 144490,
+      "sha256": "8c19e7401b2c60c09dce35a0c2803894810a608bae5db615cf641f112d93fb9c"
+    },
+    "group-return.json": {
+      "bytes": 260185,
+      "sha256": "cbd8f684dbaf30d1e53cc00920804e5655054ad57e76c3100e0c33da72ff4d0a"
+    },
+    "group-return.png": {
+      "bytes": 244337,
+      "sha256": "9cd636f619df645eb4447c4077dc02c4082cb7428cbc81696a41e25470c6d6a9"
+    },
+    "ic-distribution.json": {
+      "bytes": 73297,
+      "sha256": "b6d95cf21d36257b1b169ba20f0e29e1993ac40460df2d374d488fd5e32e7285"
+    },
+    "ic-distribution.png": {
+      "bytes": 156732,
+      "sha256": "7824f830477c4e1b767008a4607facf198f89e8ef3f8079ea39549fc8f793451"
+    },
+    "monthly-annualized-return.json": {
+      "bytes": 3385,
+      "sha256": "ccb95e7d9cab2e65a764255fabf9d04ed1f538b6412c57b26e26d337c0a6f779"
+    },
+    "monthly-annualized-return.png": {
+      "bytes": 270303,
+      "sha256": "d223c8bb7e45c5e8c38731a98f253510eed779069b984e2cb7f77f6cc67fa27e"
+    },
+    "monthly-ic.json": {
+      "bytes": 1604,
+      "sha256": "277ae6aa27d329cc44edd4b0b79a7cebb724b83b03adfc2784f8fd459141e46b"
+    },
+    "monthly-ic.png": {
+      "bytes": 121366,
+      "sha256": "64f8053de376e95166fdb31812b9d3eadc0c6053011be61d164d56271c43fe10"
+    },
+    "monthly-information-ratio.json": {
+      "bytes": 3283,
+      "sha256": "0d4c913a2682324cae890d692f2ed8d228ba0da59efd328a894115029eac0fd9"
+    },
+    "monthly-information-ratio.png": {
+      "bytes": 284842,
+      "sha256": "9a297dcc5074bdeeaef59249dce522fe8ba43f640d9e8b9dbda7ccb9c49da059"
+    },
+    "monthly-max-drawdown.json": {
+      "bytes": 3527,
+      "sha256": "b7ce477d15479cc95ba58bdfc681ffb73052c6cff9927bc049e64c4143901427"
+    },
+    "monthly-max-drawdown.png": {
+      "bytes": 290972,
+      "sha256": "fb4550c4417ed62231f3baf63f1acfc47b49ac8340702ffb8ee10ae6cc938b07"
+    },
+    "monthly-volatility.json": {
+      "bytes": 3474,
+      "sha256": "611d2bdb5689561fd4bf955f046800c7e62851a36a9a377856576fc953d93c29"
+    },
+    "monthly-volatility.png": {
+      "bytes": 247378,
+      "sha256": "0f404825be4ff57a2327b890d8775f35298d744daade20e06f76ee712aa32a76"
+    },
+    "portfolio.json": {
+      "bytes": 285035,
+      "sha256": "ae4b63885409743e55d1a010ae7a6f1f56c0cf333764ec7a5088ea775b7935a6"
+    },
+    "portfolio.png": {
+      "bytes": 661319,
+      "sha256": "9098d2f439cb32241ccff4ca76555f4f2c9990e34de2b2880b4bb28a0fba3856"
+    },
+    "report.html": {
+      "bytes": 5483777,
+      "sha256": "02944f4da5b70abf04d06562a47f55c95e1ea7e2d7708483f7b3cb3b3414ee07"
+    },
+    "risk-summary.json": {
+      "bytes": 2053,
+      "sha256": "d7e90979226f17072e551e559db48451386e826083b4563a7141b2f1d376e2c6"
+    },
+    "risk-summary.png": {
+      "bytes": 138730,
+      "sha256": "8c543c68908e82203fb70d45851c8f69aeec03018dc27b998326f3152724d611"
+    },
+    "score-autocorrelation.json": {
+      "bytes": 40817,
+      "sha256": "c0dfbbdf5cfe1e99f950e04fbb42b9b7b8c67bed9b51f3b0724bee61b89f863c"
+    },
+    "score-autocorrelation.png": {
+      "bytes": 221167,
+      "sha256": "446f7fc72133107a03340635c19a485c94eefd8eb57f16306ff2a35d2a5b0709"
+    },
+    "score-ic.json": {
+      "bytes": 78752,
+      "sha256": "f80b713ecde667ef5c84772a9d7936274cea5ba3c55bac6d0dd668bbf29af23a"
+    },
+    "score-ic.png": {
+      "bytes": 372838,
+      "sha256": "1d7147cf257ff78480a345b845f35579a0a7d1636a4bb4ad3c0bbd22fc7bf77b"
+    }
+  }
+}

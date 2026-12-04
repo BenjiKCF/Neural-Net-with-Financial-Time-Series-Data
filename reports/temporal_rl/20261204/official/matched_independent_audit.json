@@ -1,0 +1,118 @@
+{
+  "status": "PASS",
+  "scope": "four matched-date official LightGBM Alpha158 TopkDropout controls",
+  "upstream_runtime": "pyqlib 0.9.7 pinned core sources",
+  "temporal_protocol_sha256": "c0218248d2b48d37c87c94fb6300f3200adacbe5466b961d3476ebb241c82de7",
+  "runs": [
+    {
+      "year": "2019",
+      "status": "PASS",
+      "files_hashed": 24,
+      "predictions": 18000,
+      "missing_labels": 67,
+      "forecast_days": 60,
+      "IC": 0.015367837503867407,
+      "Rank_IC": 0.026160712426435535,
+      "original_window_net_return": 0.3591834243631382,
+      "original_window_benchmark_return": 0.31908063799362973,
+      "test_signal_bounds": [
+        "2019-01-02",
+        "2019-04-02"
+      ],
+      "registered_segment_match": true,
+      "purged_label_boundaries": true,
+      "provider_match": true,
+      "max_correlation_errors": {
+        "ic": 3.619756300254906e-09,
+        "rank_ic": 0.0
+      },
+      "max_accounting_abs_error_cny": 2.9802322387695312e-08,
+      "elapsed_seconds": 83.38743224500013,
+      "peak_rss_bytes": 704049152
+    },
+    {
+      "year": "2021",
+      "status": "PASS",
+      "files_hashed": 24,
+      "predictions": 18000,
+      "missing_labels": 21,
+      "forecast_days": 60,
+      "IC": 0.006666551870679754,
+      "Rank_IC": 0.003730081897293661,
+      "original_window_net_return": -0.0674637588462349,
+      "original_window_benchmark_return": -0.00954244664103221,
+      "test_signal_bounds": [
+        "2021-01-04",
+        "2021-04-02"
+      ],
+      "registered_segment_match": true,
+      "purged_label_boundaries": true,
+      "provider_match": true,
+      "max_correlation_errors": {
+        "ic": 2.7725729490057915e-09,
+        "rank_ic": 0.0
+      },
+      "max_accounting_abs_error_cny": 1.4901161193847656e-08,
+      "elapsed_seconds": 109.56754912900033,
+      "peak_rss_bytes": 673878016
+    },
+    {
+      "year": "2023",
+      "status": "PASS",
+      "files_hashed": 24,
+      "predictions": 18000,
+      "missing_labels": 0,
+      "forecast_days": 60,
+      "IC": -0.009594420336686473,
+      "Rank_IC": 0.005836567160859029,
+      "original_window_net_return": 0.05767923919537443,
+      "original_window_benchmark_return": 0.056550329632626184,
+      "test_signal_bounds": [
+        "2023-01-03",
+        "2023-04-03"
+      ],
+      "registered_segment_match": true,
+      "purged_label_boundaries": true,
+      "provider_match": true,
+      "max_correlation_errors": {
+        "ic": 5.092916255389213e-09,
+        "rank_ic": 0.0
+      },
+      "max_accounting_abs_error_cny": 1.4901161193847656e-08,
+      "elapsed_seconds": 115.01156023299973,
+      "peak_rss_bytes": 703045632
+    },
+    {
+      "year": "2025",
+      "status": "PASS",
+      "files_hashed": 24,
+      "predictions": 17963,
+      "missing_labels": 42,
+      "forecast_days": 60,
+      "IC": 0.026988983766670138,
+      "Rank_IC": 0.032835666633740136,
+      "original_window_net_return": 0.021424856420738214,
+      "original_window_benchmark_return": -0.018656308078126682,
+      "test_signal_bounds": [
+        "2025-01-02",
+        "2025-04-03"
+      ],
+      "registered_segment_match": true,
+      "purged_label_boundaries": true,
+      "provider_match": true,
+      "max_correlation_errors": {
+        "ic": 3.467717168970097e-09,
+        "rank_ic": 0.0
+      },
+      "max_accounting_abs_error_cny": 1.4901161193847656e-08,
+      "elapsed_seconds": 115.93076686099994,
+      "peak_rss_bytes": 704258048
+    }
+  ],
+  "limitations": [
+    "Official Alpha158 has 158 factors versus MIRA's 157 factors.",
+    "Official supervised scores are normalized-label scale; raw-return RMSE is not directly comparable to MIRA.",
+    "Original portfolio windows include the first cash-only date and omit the tail of the final two future-return intervals. Root will replay each comparison on the separately aligned execution window.",
+    "This audit recomputes saved CSV correlations, account equations and manifested hashes; it does not refit the model."
+  ]
+}

@@ -4,6 +4,14 @@
 
 One table brings together the same one-day forecasting metrics from the completed HPO and full Part 4 experiments, including all confirmation candidates and matched ablations. Every numerical table is generated from saved evidence. All studies use the verified 26 November 2026 chenditc Qlib snapshot and historical CSI300 membership; their training budgets, test dates and batching contracts differ.
 
+## Latest temporal generalization and RL selection
+
+**Latest temporal and RL comparison:** Completed and verified **40 forecaster fits, five official LightGBM controls and ten portfolio-policy fits**. Across the four 60-session test windows in 2019/2021/2023/2025, mean test Rank IC was **0.025088 for Mixer**, **0.019647 for compact MoE**, and **0.017141 for matched official LightGBM**. MIRA averages five seed forecasts before scoring; each official control is one fit. These are retrospective tests of the frozen B1 recipes, with 157 MIRA factors versus official Alpha158's 158; they do not replace the registered B1 selection.
+
+**Same-period portfolios (2025-01-03–2025-04-08; 61 trading days):** Mixer with TopkDropout returned -0.111% after costs; its RL procedure averaged -4.320%. MoE with TopkDropout returned -3.116%; its RL procedure averaged -5.305%. Official LightGBM/TopkDropout returned -1.386%, versus CSI300 -4.440%. RL averages all five policy runs on the same market path. Validation retained the untrained epoch-zero allocator for 0/5 Mixer seeds and 1/5 MoE seeds; those cases are not learned improvements. No automatic strategy replacement follows.
+
+**Direct canonical Qlib baseline, separate dates:** The original 2017-01-03–2020-07-31 LightGBM/Alpha158/TopkDropout run achieved Rank IC 0.050287, +117.839% compounded net return and +41.841% for CSI300 over 871 days. It uses the pinned official recipe on our frozen provider and belongs to a different training/test period from the comparison above. [Full per-window and portfolio tables](../reports/temporal_rl/20261204/RESULTS.md) · [Comparison chart](../reports/temporal_rl/20261204/comparison.png) · [Native Qlib charts](../reports/temporal_rl/20261204/official/canonical_figures/report.html) · [Protocol and provenance](../docs/official-qlib-baseline.md).
+
 ## Experiment key and budgets
 
 | Experiment key / study | Search / confirmation | Per-fit confirmation budget | Historical test signals | Validation selection |

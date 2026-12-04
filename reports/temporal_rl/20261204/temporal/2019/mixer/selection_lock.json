@@ -1,0 +1,22 @@
+{
+  "protocol_sha256": "c0218248d2b48d37c87c94fb6300f3200adacbe5466b961d3476ebb241c82de7",
+  "fold": "2019",
+  "model": "mixer",
+  "seeds": [
+    7,
+    42,
+    101,
+    913,
+    2026
+  ],
+  "fit_completions": {
+    "seed-7": "217c613fd957d2fd7cb02a9361424e63e75a6376a26a54569d0709f001793c59",
+    "seed-42": "98a1f0fefcf0b85a319c31feec615813b67ab04ccae56af8beed7ebd9972cbb3",
+    "seed-101": "83d39e56261dc822b31ba0e5502312a71efd20d670a3857eeffa0e9c4f4ea5ff",
+    "seed-913": "73bcc72d4a10b3abea353b10a005b93c25aa46f29e2709c3f24634232741ab71",
+    "seed-2026": "9445f9203757b80762505067fff777b44a5123d3537ff8f383659bbc662fd018"
+  },
+  "selection_label_available_through": "2018-12-28",
+  "test_start": "2019-01-02",
+  "locked_at_utc": "2026-12-04T05:59:40.384168+00:00"
+}

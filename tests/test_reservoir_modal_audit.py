@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 
 import numpy as np
+
 from financial_ts.ramanujan_reservoir import _DAILY_BASES, PERIODS
 
 spec = importlib.util.spec_from_file_location(

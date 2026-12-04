@@ -38,3 +38,9 @@ python scripts/audit_reservoir_modal.py --candidate "$prefix/forecasts/Almaden-1
 A 32-unit neural network chooses among candidate forecast paths for each history. These paths include recent storage levels, damped slopes, changes of slope and a daily exact-period component. The network learns weights at 1, 8 and 72 hours and interpolates between them. A further 994 rolling validation origins per site, all before July 2018, determine the proportions of the neural gate, the first model and persistence. The damped complex-mode decoder received zero weight everywhere. [Gate implementation](../../../src/financial_ts/reservoir_gate.py) · [Frozen weights by site](confirmation-lock.json)
 
 On a descriptive replay of the original paper year, the second model lowered geometric-mean RMSE by 0.11% at eight hours and 0.58% at 72 hours. It won three sites at each horizon. Stage-one outcomes for this year were public before the second architecture was selected. The new-year paired comparison uses the same five sites and the next 1,066 origins at each. [Original paper year, seeds and forecasts](historical-replay/comparison.md) · [Later-year paired results](confirmation/comparison.md) · [Confirmation design](confirmation-design.md)
+
+To repeat the second model's original-year comparison, run the following in the same environment. Five seeds are scored individually in the new output directory. An independent checkout reproduced both seed-1010 Almaden forecast files byte for byte, including every origin and all 72 leads. [Independent replay receipt](independent-replay.json)
+
+```bash
+python scripts/replay_reservoir_confirmation.py --lock "$prefix/confirmation-lock.json" --lock-sha256 af1576b885fe0e61a44c51fffea7512522a6c0f7bf2c94055e9465e81c238328 --data-dir prepared --reference-receipt "$prefix/seed-1010.json" --output replay/confirmation
+```

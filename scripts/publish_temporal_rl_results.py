@@ -108,6 +108,35 @@ def compare_number(actual, expected, context, *, atol=1e-7, rtol=1e-7):
         raise ValueError(f"Recomputed result differs: {context}: {actual} versus {expected}")
 
 
+def verify_regenerated_comparison(actual, expected, context="comparison"):
+    """Preserve exact structure while allowing float64 reduction roundoff.
+
+    BLAS/CPU dispatch can change a recomputed Pearson IC's final bits. This
+    numerical check is separate from the exact source and publication hashes;
+    strings, integer counts, booleans, field rosters and list order stay exact.
+    """
+    if isinstance(expected, float):
+        if (not isinstance(actual, float) or not np.isfinite(actual)
+                or not np.isfinite(expected)):
+            raise ValueError(f"Recomputed comparison has an invalid float: {context}")
+        compare_number(actual, expected, context, atol=1e-12, rtol=1e-12)
+        return
+    if type(actual) is not type(expected):
+        raise ValueError(f"Recomputed comparison type differs: {context}")
+    if isinstance(expected, dict):
+        if actual.keys() != expected.keys():
+            raise ValueError(f"Recomputed comparison fields differ: {context}")
+        for key in expected:
+            verify_regenerated_comparison(actual[key], expected[key], f"{context}.{key}")
+    elif isinstance(expected, list):
+        if len(actual) != len(expected):
+            raise ValueError(f"Recomputed comparison list length differs: {context}")
+        for index, (value, recorded) in enumerate(zip(actual, expected, strict=True)):
+            verify_regenerated_comparison(value, recorded, f"{context}[{index}]")
+    elif actual != expected:
+        raise ValueError(f"Recomputed comparison value differs: {context}")
+
+
 def verify_protocol(root):
     protocol = read(root / "protocol.json")
     design = {k: v for k, v in protocol.items() if k not in {"identity_sha256", "registered_at_utc"}}
@@ -829,8 +858,7 @@ def verify_publication(destination):
     audit = read(destination / "publication_audit.json")
     verify_manifest(destination, audit["copied_source_files"])
     data = collect(Inputs(destination / "temporal", destination / "rl", destination / "official", True))
-    if data != read(destination / "comparison.json"):
-        raise ValueError("Published comparison does not regenerate from retained evidence")
+    verify_regenerated_comparison(data, read(destination / "comparison.json"))
     if (destination / "RESULTS.md").read_text() != render_report(data):
         raise ValueError("Published Markdown report does not regenerate")
     for filename, key in (("forecast_comparison.csv", "forecast_rows"),

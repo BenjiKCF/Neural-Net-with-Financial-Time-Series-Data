@@ -1,0 +1,140 @@
+{
+  "study": "m2fmoe_almaden_mechanism_screen_v1",
+  "registered_at_utc": "2026-12-04T00:07:40.103875+00:00",
+  "purpose": "Completed common-budget mechanism screen on original reservoir data; validation only",
+  "reservoir": "Almaden",
+  "data_profile": "paper_reconstructed",
+  "source_prepared_sha256": "2adfa9a0f8942dcf18bf0c2ecf9a228d3c0785cf3e2952836903baf4f4df25c6",
+  "origin_sha256": {
+    "train": "f3b1ed9f23db749f9a1cbd42e93a52fe635c909987765a9528a033d0ca02cce6",
+    "valid": "77aa09f09d508c1939a76e50de42988be881bdbd58b1f86096db3886f61542b3",
+    "test": "f06ed8347814453df4cebe1c2d777de2e66142aec5390c566bda99f178d55b84"
+  },
+  "test_evaluation_enabled": false,
+  "models": [
+    "official_m2fmoe",
+    "innovation",
+    "anchor"
+  ],
+  "optional_ablations": [
+    "innovation_mean",
+    "innovation_static",
+    "innovation_normalized"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "training": {
+    "epochs": 5,
+    "batch_size": 48,
+    "threads": 1,
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "lr_schedule": "official_type4_post_epoch_0.98_decay",
+    "shuffle": false,
+    "drop_last": false,
+    "forecast_loss": "MSE_sum",
+    "train_all_registered_origins": true,
+    "train_origin_count": 42007,
+    "updates_per_epoch": 876,
+    "updates_per_fit": 4380,
+    "weight_decay": 0.0,
+    "gradient_clipping": false,
+    "deterministic_algorithms": true
+  },
+  "validation_selection": {
+    "split": "valid",
+    "origin_count": 60,
+    "criterion": "original_unit_nonnegative_clamped_SSE_over_all_72_predictions",
+    "checkpoint_eligible_from_epoch": 1,
+    "evaluate_each_epoch": true,
+    "early_stopping": false,
+    "report_prefixes": [
+      8,
+      72
+    ],
+    "save_raw_and_clipped_predictions": true,
+    "target_precision": "original archive float64 values"
+  },
+  "official_model": {
+    "hidden_dim": 64,
+    "experts": 3,
+    "num_scales": 16,
+    "resolutions": [
+      12,
+      24
+    ],
+    "ts_ratio": 0.1,
+    "dropout": 0.0,
+    "moe_hidden_dim": 1,
+    "external_zscore": true,
+    "alignment_weight": 0.05,
+    "diversity_weight": 0.05
+  },
+  "candidate": {
+    "width": 32,
+    "scales": [
+      12,
+      24,
+      72,
+      360
+    ],
+    "window_size": 360,
+    "output_dim": 72,
+    "layers": 1,
+    "dropout": 0.0,
+    "detrend": "affine",
+    "routing": "dynamic",
+    "value_mode": "raw",
+    "additional_losses": false,
+    "source_sha256": "2a87090cf9e1fd39133939cf25f710cd63f1ce7a7b41d0c9182bfb00869a0136"
+  },
+  "anchor": {
+    "window_size": 360,
+    "output_dim": 72,
+    "initialization": "zero",
+    "additional_losses": false,
+    "expected_seed_invariance": "zero initial weights and deterministic fixed-order optimizer"
+  },
+  "cwt": {
+    "kernels": [
+      1,
+      12,
+      24
+    ],
+    "wavelet": "cgau7",
+    "scales": 16,
+    "sampling_frequency": 1.0,
+    "input_len": 360,
+    "retained_tail": 36,
+    "dtype": "float32",
+    "transform_full_history_before_tail": true
+  },
+  "official_source": {
+    "commit": "f306df4f186594dfedd2f856b2d8a67ab8e678c8",
+    "core_sha256": "8ca3ecce489bfd0c6faa8858436dc47d0b755fcb990f7f46bc71a1c9e790ff83",
+    "tools_sha256": "a86a3d169b872a9fcb2cac0c99e7717a3b17ca8363c9e82e0a6428a805210ca0",
+    "time_features_sha256": "982cec9cf4e1680bf13d8c3e4cf7516c4e577e9d177fd160e9a2bcc4027cd7b2"
+  },
+  "adapter_source_sha256": {
+    "m2f_experiment.py": "2077a9e2535311a8f07ee866275cc1bfc0c54dde15ab48a2344d3086a10bf4a3",
+    "hydrology_protocol.py": "997fb12c53fc14c7b41839d4d3fd2c973a76fdc69c97a969129eee58544650bf",
+    "architectures/financial.py": "8bc39bb74d44a12f9511dd6ed1e6e5642f5e00832ef72ad22a0d444a284867fb"
+  },
+  "deviations_from_full_paper_reproduction": [
+    "One reservoir (Almaden) only; remaining four reservoirs are not part of this mechanism screen.",
+    "Three registered model seeds 0,1,2; original paper reports five runs and does not publish its seed list.",
+    "Five epochs instead of the released default60 or paper maximum100.",
+    "Best validation checkpoint eligible from epoch1 instead of released zero-based epoch>=20.",
+    "CPU-only single-thread deterministic execution; original study uses GPU.",
+    "GMM seed2025 explicitly resolves the released unseeded initialization; exact paper training roster is unknown.",
+    "Released random-window validation and whole-pool scaler overlap retained; no claim of chronological validation.",
+    "Validation metrics use original archive float64 targets instead of inverse-transforming rounded float32 targets.",
+    "CWT cache retains last36 power positions after full360-history transform, subject to exact source-helper and model-forward parity.",
+    "Optional ablations are registered but excluded from initial nine-fit execution."
+  ],
+  "claim_scope": "Validation-only architecture mechanism comparison; not test generalization, not reproduced Table1, and not a SOTA-beating claim",
+  "data_firewall": "Training executable accepts only a separate development NPZ containing the pretest pool; original test observations are absent. Test-origin hash is provenance metadata only."
+}

@@ -1,0 +1,152 @@
+{
+  "config": {
+    "schema_version": 1,
+    "study_id": "F1-paper-periods",
+    "registered_design_date": "2026-12-04",
+    "purpose": "Paired five-seed mechanism comparison using StockMamba's nominal CSI300 dates and the pinned public MASTER label and preprocessing assumptions",
+    "models": [
+      "linear_anchor",
+      "mira_mixer",
+      "mira_linear_moe",
+      "mira_innovation",
+      "mira_innovation_mean",
+      "mira_innovation_static",
+      "mira_innovation_normalized",
+      "stockmamba_inspired"
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "model_parameters": {
+      "width": 16,
+      "num_layers": 1,
+      "dropout": 0.0,
+      "state_dim": 8
+    },
+    "training": {
+      "epochs": 5,
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0001,
+      "loss": "MSE",
+      "gradient_clip_value": 3.0,
+      "batch_unit": "complete_trading_date",
+      "label_preparation": "Remove nonfinite labels, trim floor(0.025*N) from each tail, center and scale retained targets with sample SD (ddof=1)",
+      "panel_forward": "All historical-membership stocks on the date remain in the forward pass; only the objective filters labels",
+      "date_order": "SeedSequence([seed, zero_based_epoch, 20261204]); same date permutation for every model at each seed/epoch",
+      "checkpoint_metric": "validation_rank_ic",
+      "checkpoint_tie_rule": "earliest epoch",
+      "early_stopping": false,
+      "budget_basis": "Five complete passes over the 12-year training panel, fixed before any real validation score; 14,870 date updates per fit"
+    },
+    "feature_contract": "Native Qlib Alpha158 followed by 63 CSI300/CSI500/CSI800 index descriptors; all arms receive the same normalized221-factor eight-session tensor",
+    "provider": "chenditc frozen 2026-11-26 release; exact archive and conversion hashes in feature provenance",
+    "label_definition": "master_public_t1_t5",
+    "purge_policy": "contained",
+    "nominal_segments": {
+      "train": [
+        "2008-01-01",
+        "2020-03-31"
+      ],
+      "valid": [
+        "2020-04-01",
+        "2020-06-30"
+      ],
+      "test": [
+        "2020-07-01",
+        "2022-12-31"
+      ]
+    },
+    "test_release": "after_all_registered_validation_fits",
+    "selection": "Rank all eight arms by the five-seed mean of each fit's best validation daily RankIC; evaluate every frozen arm on the historical test without reselection",
+    "primary_comparisons": [
+      "mira_innovation minus linear_anchor",
+      "mira_innovation minus mira_mixer",
+      "mira_innovation minus mira_linear_moe",
+      "mira_innovation minus stockmamba_inspired",
+      "mira_innovation minus mira_innovation_mean",
+      "mira_innovation minus mira_innovation_static",
+      "mira_innovation minus mira_innovation_normalized"
+    ],
+    "uncertainty": "Mean and sample SD across matched seeds; retain daily scores for paired contiguous-block temporal resampling. Seed SD is not an independent-time confidence interval.",
+    "paper_deviations": [
+      "Independent compact StockMamba-inspired control: 16 hidden units, one block, dropout0, common AdamW/MSE; not the paper's unreleased256-width model, RPL loss or learning rate1e-5",
+      "The paper does not print a label formula: use the explicit public MASTER t+1-to-t+5 convention, spanning four close intervals, and declare it",
+      "Apply an explicit target-contained boundary purge absent from the paper specification",
+      "Keep all stocks in the training forward pass while trimming only the loss view, so target-tail information cannot choose attention inputs",
+      "Use frozen public adjusted data and historical membership; matching periods does not establish point-in-time corporate-action or arrival fidelity",
+      "Five common full-data epochs are an architecture screen, not a reproduction of each paper's separately tuned training recipe"
+    ]
+  },
+  "source": {
+    "base_git_commit": "09f78868d6092cbf614290b0afad2235318eadf9",
+    "files": {
+      "src/financial_ts/paper_financial_experiment.py": "95c1746779dabf85f64c4135a9d99e5034512a48dd6db15a81a53b1e5780e9f0",
+      "src/financial_ts/paper_financial_data.py": "858b831e549b1299cf9f1a6ab2ab1266e2cfb378c26f3d2a700d187ee39800d9",
+      "src/financial_ts/paper_protocols.py": "4b88a37743a4e7b4bd86daa45d45580db8c4828a9180bbfa7c95a948a836c599",
+      "src/financial_ts/architectures/innovation.py": "2a87090cf9e1fd39133939cf25f710cd63f1ce7a7b41d0c9182bfb00869a0136",
+      "src/financial_ts/architectures/paper_financial.py": "af03ea828baff19194b30847806e84fa16b4a4f1adcad8a9a53c8d30f142053b",
+      "src/financial_ts/architectures/financial.py": "8bc39bb74d44a12f9511dd6ed1e6e5642f5e00832ef72ad22a0d444a284867fb",
+      "src/financial_ts/architectures/panel_regime.py": "638e159d3ba086b578670ddcd3424967efa9da4c25a26685a49611102997571d"
+    }
+  },
+  "cache_manifest_sha256": "cbe4654295055a68b79665fa90a412f8b877f2990e2b954ea6afd9a7fcbec058",
+  "registered_utc": "2026-12-04T00:08:51.808891+00:00",
+  "status": "registered_before_training",
+  "cache_path_at_execution": "/workspace/scratch/fa3d728a0fcc/MIRA/runs/paper-financial-cache",
+  "environment": {
+    "python": "3.12.16",
+    "torch": "2.15.0+cpu",
+    "numpy": "1.26.4",
+    "device": "cpu",
+    "threads_per_fit": 1
+  },
+  "split_counts": {
+    "train": {
+      "rows": 892076,
+      "groups": 2974,
+      "min_stocks": 298,
+      "max_stocks": 300,
+      "finite_labels": 854920,
+      "invalid_current_bars": 28890,
+      "input_padding_slots": 246374
+    },
+    "valid": {
+      "rows": 16200,
+      "groups": 54,
+      "min_stocks": 300,
+      "max_stocks": 300,
+      "finite_labels": 16147,
+      "invalid_current_bars": 47,
+      "input_padding_slots": 403
+    },
+    "test": {
+      "rows": 181800,
+      "groups": 606,
+      "min_stocks": 300,
+      "max_stocks": 300,
+      "finite_labels": 181495,
+      "invalid_current_bars": 197,
+      "input_padding_slots": 5009
+    }
+  },
+  "nominal_segments": {
+    "train": [
+      "2008-01-01",
+      "2020-03-31"
+    ],
+    "valid": [
+      "2020-04-01",
+      "2020-06-30"
+    ],
+    "test": [
+      "2020-07-01",
+      "2022-12-31"
+    ]
+  },
+  "claim_scope": "Matched independent CSI300 comparison; no exact StockMamba reproduction"
+}

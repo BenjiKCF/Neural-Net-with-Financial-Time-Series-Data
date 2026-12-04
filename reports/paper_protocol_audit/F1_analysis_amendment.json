@@ -1,0 +1,31 @@
+{
+  "previous_registration": {
+    "status": "declared_before_test_release",
+    "created_utc": "2026-12-04T00:14:48.435551+00:00",
+    "config_sha256": "e87517a7c272093fb3a6f9413525de18e2eecaa104a07c565616a90c8a75557b",
+    "analysis_source_sha256": "824923bab1adbf434901380ebee8baede7014008530afdabd1b20e706b1ad330",
+    "test_release_exists": false
+  },
+  "revised_registration": {
+    "status": "declared_before_test_release",
+    "created_utc": "2026-12-04T00:20:07.733106+00:00",
+    "config_sha256": "158dc49eec27abb88a9fd6fc8a8ce47b2455a698011dfb19b604bbd6de3a1003",
+    "analysis_source_sha256": "8e538b17f5e8f0dd7764198910c861d9ee72a5e20d9a1873260975ba37368bd8",
+    "test_release_exists": false,
+    "phase": "After early validation observations; before any historical-test release"
+  },
+  "reason": "Independent statistical review: crossed seed-by-time product bootstrap does not provide calibrated joint variance. Use paired time-block bootstrap conditional on the fixed seed average; report seed SD separately. No test values or forecasts were inspected.",
+  "implementation_review_history": [
+    {
+      "registration": {
+        "status": "declared_before_test_release",
+        "created_utc": "2026-12-04T00:19:04.380903+00:00",
+        "config_sha256": "95fb43490af50688ad74d3bcee660bcf6ce36acfbaddd41d707581708d423781",
+        "analysis_source_sha256": "2ed13e95d2416c735a46f9ebd7f942067d301c7aac683a105b0a82d200fb0b23",
+        "test_release_exists": false,
+        "phase": "After early validation observations; before any historical-test release"
+      },
+      "fix": "Move analysis provenance and complete-roster checks ahead of the independent test-forecast verifier; include registration SHA in the output."
+    }
+  ]
+}

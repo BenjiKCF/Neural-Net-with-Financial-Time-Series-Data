@@ -1,0 +1,26 @@
+{
+  "sessions": 3709,
+  "indices": {
+    "sh000300": {
+      "close": 3709,
+      "amount": 3709,
+      "volume": 3709
+    },
+    "sh000905": {
+      "close": 3709,
+      "amount": 3709,
+      "volume": 3709
+    },
+    "sh000906": {
+      "close": 3709,
+      "amount": 3709,
+      "volume": 3709
+    }
+  },
+  "vwap_range_consistency": {
+    "eligible": 1082604,
+    "missing_vwap": 0,
+    "vwap_below_low": 0,
+    "vwap_above_high": 0
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "study_id": "F1-paper-periods",
+  "declared_before_test_release_utc": "2026-12-04T00:20:07.733106+00:00",
+  "primary_metric": "daily_rank_ic",
+  "candidate": "mira_innovation",
+  "comparators": [
+    "linear_anchor",
+    "mira_mixer",
+    "mira_linear_moe",
+    "stockmamba_inspired",
+    "mira_innovation_mean",
+    "mira_innovation_static",
+    "mira_innovation_normalized"
+  ],
+  "bootstrap": {
+    "draws": 2000,
+    "seed": 20261204,
+    "primary_block_sessions": 20,
+    "sensitivity_block_sessions": 60,
+    "time_resampling": "Paired circular contiguous blocks, same sampled dates for every model and seed",
+    "seed_resampling": "None: average the fixed five fitted seed identities before paired temporal block resampling; seed variation is reported separately as sample SD",
+    "simultaneous_interval": "Bootstrap maximum absolute centered standardized contrast across all seven comparisons; 95th percentile critical value",
+    "scope": "Approximate exploratory temporal uncertainty conditional on the fixed five fitted seeds and historical panel; does not estimate additional training-seed uncertainty or prospective performance"
+  },
+  "report_order": "Frozen validation mean RankIC ordering; never sort or select architecture by historical test"
+}

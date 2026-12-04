@@ -1,0 +1,8 @@
+{
+  "status": "declared_before_test_release",
+  "created_utc": "2026-12-04T00:20:07.733106+00:00",
+  "config_sha256": "158dc49eec27abb88a9fd6fc8a8ce47b2455a698011dfb19b604bbd6de3a1003",
+  "analysis_source_sha256": "8e538b17f5e8f0dd7764198910c861d9ee72a5e20d9a1873260975ba37368bd8",
+  "test_release_exists": false,
+  "phase": "After early validation observations; before any historical-test release"
+}

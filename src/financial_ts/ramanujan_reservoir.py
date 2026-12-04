@@ -13,7 +13,6 @@ from math import gcd
 import numpy as np
 from scipy.linalg import solve
 
-
 # Fixed before evaluation. Each full model has a matched ablation obtained
 # with seasonal=False and identical ridge strength and local features.
 RAMANUJAN_CONFIGS = {

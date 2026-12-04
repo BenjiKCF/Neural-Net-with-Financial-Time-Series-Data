@@ -8,7 +8,6 @@ from math import gcd
 
 # Exact-period decomposition: P. P. Vaidyanathan, IEEE TSP (2014),
 # doi:10.1109/TSP.2014.2331617.
-
 import numpy as np
 from sklearn.ensemble import ExtraTreesRegressor
 from sklearn.linear_model import Ridge

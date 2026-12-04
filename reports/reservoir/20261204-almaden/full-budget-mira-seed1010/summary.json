@@ -1,0 +1,77 @@
+{
+  "arithmetic_mean": {
+    "test": {
+      "72h": {
+        "mape": 0.018367085605859756,
+        "rmse": 61.63099670410156
+      },
+      "8h": {
+        "mape": 0.004160975106060505,
+        "rmse": 11.68408489227295
+      }
+    },
+    "validation": {
+      "72h": {
+        "mape": 0.02858610451221466,
+        "rmse": 31.215343475341797
+      },
+      "8h": {
+        "mape": 0.009103669784963131,
+        "rmse": 8.847051620483398
+      }
+    }
+  },
+  "model": "mira_innovation",
+  "protocol_sha256": "d1789c6c2b38d12462d91530e0e753d6a86b71be7fa583ba8f03b9fcd61ce7bd",
+  "reservoir": "Almaden",
+  "results": [
+    {
+      "best_epoch": 44,
+      "best_validation_sse": 4209398.5,
+      "epochs_completed": 60,
+      "file_sha256": {
+        "best.pt": "7befe8d577ce51c6ecff30039463cbb697c90ae94f87cd40d123689bd671b0fc",
+        "history.json": "0693be7e07cbf29e627767c301510b75ce63858e091f5128f2f7a5305193e659",
+        "test.npz": "e37cc545995466a0818ed14a32bcaf5a74434520ad720d07e60f58112d7d99f8",
+        "valid.npz": "02b261c6f38bde5ca959a6cc6dd60ea8da76d07110c0571386199e82c6ff55da"
+      },
+      "model": "mira_innovation",
+      "seed": 1010,
+      "test": {
+        "72h": {
+          "hours": 72,
+          "mape": 0.018367085605859756,
+          "mape_percent": 1.8367085456848145,
+          "origins": 1086,
+          "rmse": 61.63099670410156
+        },
+        "8h": {
+          "hours": 8,
+          "mape": 0.004160975106060505,
+          "mape_percent": 0.4160975217819214,
+          "origins": 1086,
+          "rmse": 11.68408489227295
+        }
+      },
+      "validation": {
+        "72h": {
+          "hours": 72,
+          "mape": 0.02858610451221466,
+          "mape_percent": 2.8586103916168213,
+          "origins": 60,
+          "rmse": 31.215343475341797
+        },
+        "8h": {
+          "hours": 8,
+          "mape": 0.009103669784963131,
+          "mape_percent": 0.910366952419281,
+          "origins": 60,
+          "rmse": 8.847051620483398
+        }
+      }
+    }
+  ],
+  "seeds": [
+    1010
+  ]
+}

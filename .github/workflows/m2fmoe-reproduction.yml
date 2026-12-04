@@ -1,0 +1,144 @@
+name: MIRA versus official M2FMoE on reservoir data
+run-name: M2FMoE · ${{ inputs.reservoir || 'Almaden' }} · seed ${{ inputs.seed || '1010' }}
+
+on:
+  push:
+    branches: [codex/m2fmoe-only]
+    paths:
+      - '.github/workflows/m2fmoe-reproduction.yml'
+      - 'scripts/run_official_reservoir.py'
+      - 'scripts/verify_reservoir_comparison.py'
+  workflow_dispatch:
+    inputs:
+      reservoir:
+        type: choice
+        description: Reservoir (one matched pair of models per dispatch)
+        options: [Almaden, Coyote, Lexington, Stevens_Creek, Vasona]
+        default: Almaden
+      seed:
+        type: choice
+        description: Declared model seed (only 1010 is supplied by the authors' code)
+        options: ['1010', '1011', '1012', '1013', '1014']
+        default: '1010'
+
+permissions:
+  contents: read
+
+jobs:
+  reservoir:
+    name: ${{ matrix.model }}
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [official_m2fmoe, mira_innovation]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    env:
+      PYTHONPATH: ${{ github.workspace }}/src
+      MODEL: ${{ matrix.model }}
+      PYTHONUNBUFFERED: '1'
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '2'
+      RESERVOIR: ${{ inputs.reservoir || 'Almaden' }}
+      MODEL_SEED: ${{ inputs.seed || '1010' }}
+      OFFICIAL: f306df4f186594dfedd2f856b2d8a67ab8e678c8
+      MIRA_BASE: ca28389a858c164e53d8a6ac769eaf9dbbaf4ac0
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Sparse partial clone keeps commit ancestry for verification and omits historical report blobs.
+          fetch-depth: 0
+          sparse-checkout: |
+            src
+            scripts
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Yaohui-Huang/M2FMoE
+          ref: ${{ env.OFFICIAL }}
+          path: official-m2fmoe
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.14'
+      - name: Verify source revisions and prepare the CPU runtime
+        run: |
+          mkdir -p evidence
+          git merge-base --is-ancestor "$MIRA_BASE" HEAD
+          test "$(git -C official-m2fmoe rev-parse HEAD)" = "$OFFICIAL"
+          { git rev-parse HEAD; git -C official-m2fmoe rev-parse HEAD; } > evidence/revisions.txt
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu 'torch==2.6.0+cpu'
+          python -m pip install 'numpy==2.3.5' 'pandas==2.2.3' 'scipy==1.17.0' 'scikit-learn==1.8.0' 'PyWavelets==1.8.0' 'filelock==3.20.0'
+          python -m pip check
+          python -m pip freeze > evidence/environment.txt
+      - name: Verify the public archive and reconstruct the original windows
+        run: |
+          curl --fail --show-error --silent --location --retry 4 --retry-all-errors --output "$RUNNER_TEMP/MCANN-datasets.zip" https://clp.engr.scu.edu/static/datasets/MCANN-datasets.zip
+          echo "6a4a722e2084d93823f5e4a4eafb5036adb68c54b7bb332d821fef871d564048  $RUNNER_TEMP/MCANN-datasets.zip" | sha256sum --check
+          python scripts/prepare_m2fmoe_protocol.py --archive "$RUNNER_TEMP/MCANN-datasets.zip" --output-dir "$RUNNER_TEMP/prepared" --reservoirs "$RESERVOIR" --gmm-seed 2025 --profile paper_reconstructed | tee evidence/preparation.log
+          cp "$RUNNER_TEMP/prepared/manifest.json" evidence/preparation.json
+      - name: Train and evaluate the validation-selected checkpoint
+        timeout-minutes: 320
+        run: |
+          prepared_sha=$(jq -er --arg r "$RESERVOIR" '.reservoirs[$r].artifact.sha256' evidence/preparation.json)
+          python scripts/run_official_reservoir.py \
+            --prepared "$RUNNER_TEMP/prepared/$RESERVOIR.npz" --prepared-sha256 "$prepared_sha" \
+            --model "$MODEL" --official-source official-m2fmoe --output-dir "$RUNNER_TEMP/private-run" --cache-dir "$RUNNER_TEMP/cwt" \
+            --seeds "$MODEL_SEED" --epochs 60 --patience 0 --device cpu --threads 2 | tee evidence/training.log
+      - name: Verify complete training and export target-free evidence
+        run: |
+          python scripts/verify_reservoir_comparison.py publish --model "$MODEL" --seed "$MODEL_SEED" --reservoir "$RESERVOIR" \
+            --result "$RUNNER_TEMP/private-run" --prepared "$RUNNER_TEMP/prepared/$RESERVOIR.npz" \
+            --run-id "$GITHUB_RUN_ID" --checkout "$GITHUB_SHA" --output evidence/verified
+      - name: Preserve diagnostic checkpoint on failure
+        if: failure()
+        run: |
+          mkdir -p evidence/partial
+          for f in best.pt history.json; do
+            checkpoint="$RUNNER_TEMP/private-run/seed-$MODEL_SEED/$f"
+            if [[ -f "$checkpoint" ]]; then cp "$checkpoint" "evidence/partial/$f"; fi
+          done
+      - name: Preserve verified results or partial diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: m2fmoe-${{ github.run_id }}-${{ matrix.model }}
+          overwrite: true
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 90
+
+  compare:
+    name: Compare both verified arms
+    needs: reservoir
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.14'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: m2fmoe-${{ github.run_id }}-*
+          path: pair
+      - name: Verify matching targets and budgets and compare test metrics
+        shell: bash
+        run: |
+          python scripts/verify_reservoir_comparison.py compare --input pair --output comparison \
+            --run-id "$GITHUB_RUN_ID" --checkout "$GITHUB_SHA"
+          cat comparison/comparison.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reservoir-comparison-${{ github.run_id }}
+          overwrite: true
+          path: comparison/
+          if-no-files-found: error
+          retention-days: 90

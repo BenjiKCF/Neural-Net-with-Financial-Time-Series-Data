@@ -1,0 +1,76 @@
+name: Replay official reservoir checkpoints
+on:
+  push:
+    branches: [research/reservoir-math-comparison]
+    paths: ['.github/workflows/reservoir-control-replay.yml']
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        site: [Lexington, Coyote, Stevens_Creek, Vasona]
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TRAIN_RUN: '47353869640'
+      SITE: ${{ matrix.site }}
+      PYTHONPATH: ${{ github.workspace }}/src
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            src
+            scripts
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Yaohui-Huang/M2FMoE
+          ref: f306df4f186594dfedd2f856b2d8a67ab8e678c8
+          path: official-m2fmoe
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.14'
+      - name: Install the checkpoint runtime
+        run: |
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu 'torch==2.6.0+cpu'
+          python -m pip install 'numpy==2.3.5' 'pandas==2.2.3' 'scipy==1.17.0' 'scikit-learn==1.8.0' 'PyWavelets==1.8.0' 'filelock==3.20.0'
+          python -m pip check
+      - name: Authenticate the original checkpoint archive
+        run: |
+          set -euo pipefail
+          name="m2fmoe-${TRAIN_RUN}-${SITE}-1010"
+          while true; do
+            gh api "/repos/$GITHUB_REPOSITORY/actions/runs/$TRAIN_RUN/artifacts?per_page=100" > "$RUNNER_TEMP/artifacts.json"
+            id=$(jq -r --arg n "$name" '.artifacts[] | select(.name == $n) | .id' "$RUNNER_TEMP/artifacts.json")
+            if [[ -n "$id" ]]; then break; fi
+            state=$(gh api "/repos/$GITHUB_REPOSITORY/actions/runs/$TRAIN_RUN" --jq '.status')
+            if [[ "$state" == "completed" ]]; then echo "Missing verified checkpoint for $SITE"; exit 1; fi
+            sleep 30
+          done
+          digest=$(jq -er --arg n "$name" '.artifacts[] | select(.name == $n) | .digest | sub("^sha256:"; "")' "$RUNNER_TEMP/artifacts.json")
+          gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/control.zip"
+          echo "$digest  $RUNNER_TEMP/control.zip" | sha256sum -c -
+          echo "CONTROL_SHA=$digest" >> "$GITHUB_ENV"
+      - name: Verify the old forecasts and export the later forecasts
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 4 --output "$RUNNER_TEMP/data.zip" https://clp.engr.scu.edu/static/datasets/MCANN-datasets.zip
+          python scripts/prepare_m2fmoe_protocol.py --archive "$RUNNER_TEMP/data.zip" --output-dir "$RUNNER_TEMP/prepared" --reservoirs "$SITE" --gmm-seed 2025 --profile paper_reconstructed
+          python scripts/replay_reservoir_control.py --site "$SITE" --archive "$RUNNER_TEMP/data.zip" --prepared-dir "$RUNNER_TEMP/prepared" --artifact "$RUNNER_TEMP/control.zip" --digest "$CONTROL_SHA" --official-source official-m2fmoe --output forward
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reservoir-forward-${{ matrix.site }}-1010
+          path: forward
+          if-no-files-found: error
+          retention-days: 90

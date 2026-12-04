@@ -1,0 +1,80 @@
+{
+  "reservoir": "Almaden",
+  "model_seed_official": 1010,
+  "origins": 1086,
+  "archive_id": "15832957016",
+  "official_artifact_sha256": "0a21833f73ba01d3da5f453ca4c934a61b5ca73e099d435cb8e12e9fca6d65d8",
+  "official_forecasts_sha256": "668c0b2d120ab2ddd7a2bc7836544e3a57bbd9cb2650608794ea9802b973bb1e",
+  "candidate_forecasts_sha256": "168c311c779354416d02ec44c32db3540bd9a48ec01ebd2a7dc6b52dac335054",
+  "test_targets_sha256_f32": "00aaf27fde81b3f706d3af2179d5629395e970ee0ee8df417684c58e33d509eb",
+  "test_origins_sha256_i64": "f06ed8347814453df4cebe1c2d777de2e66142aec5390c566bda99f178d55b84",
+  "method": "paired circular block percentile bootstrap of chronological eight-hour origins",
+  "uncertainty_scope": "temporal sampling conditional on this test year and the fitted models",
+  "primary_block_origins": 90,
+  "sensitivity_block_origins": 21,
+  "replicates": 10000,
+  "rng": "numpy.default_rng/PCG64",
+  "random_seed": 1204,
+  "block_results": {
+    "90": {
+      "8": {
+        "candidate_rmse": 7.481293294711241,
+        "official_rmse": 8.89892247235737,
+        "candidate_minus_official_rmse": -1.4176291776461287,
+        "candidate_minus_official_rmse_95pct_ci": [
+          -2.217681519003726,
+          -0.7628242827420268
+        ],
+        "percent_improvement": 15.93034642171224,
+        "percent_improvement_95pct_ci": [
+          10.700379642875575,
+          27.334417664258236
+        ]
+      },
+      "72": {
+        "candidate_rmse": 52.10519971290157,
+        "official_rmse": 56.209968012304444,
+        "candidate_minus_official_rmse": -4.1047682994028705,
+        "candidate_minus_official_rmse_95pct_ci": [
+          -8.237115521987668,
+          -0.8791242740240179
+        ],
+        "percent_improvement": 7.302562952009386,
+        "percent_improvement_95pct_ci": [
+          1.7059142362350916,
+          25.345518649604205
+        ]
+      }
+    },
+    "21": {
+      "8": {
+        "candidate_rmse": 7.481293294711241,
+        "official_rmse": 8.89892247235737,
+        "candidate_minus_official_rmse": -1.4176291776461287,
+        "candidate_minus_official_rmse_95pct_ci": [
+          -2.2430319210366596,
+          -0.6560131091053527
+        ],
+        "percent_improvement": 15.93034642171224,
+        "percent_improvement_95pct_ci": [
+          9.276132581067612,
+          22.61635564405199
+        ]
+      },
+      "72": {
+        "candidate_rmse": 52.10519971290157,
+        "official_rmse": 56.209968012304444,
+        "candidate_minus_official_rmse": -4.1047682994028705,
+        "candidate_minus_official_rmse_95pct_ci": [
+          -7.711693032315335,
+          -1.4511970469879445
+        ],
+        "percent_improvement": 7.302562952009386,
+        "percent_improvement_95pct_ci": [
+          2.598337040575913,
+          16.72007777523754
+        ]
+      }
+    }
+  }
+}

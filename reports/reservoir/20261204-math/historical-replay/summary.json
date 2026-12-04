@@ -1,0 +1,315 @@
+{
+  "status": "descriptive replay on the previously opened July 2018\u2013June 2019 test period",
+  "paper_source": "https://arxiv.org/html/2601.08631v1",
+  "lock_sha256": "af1576b885fe0e61a44c51fffea7512522a6c0f7bf2c94055e9465e81c238328",
+  "stage1_lock_sha256": "8e963e4a52cb22d86f2c1667c1fa47fae238cc9f73de959737826819766481c7",
+  "runner_sha256": "28b168c94a9234071a17778132abe4e1947e9f67b663c494a408b6a3721dc749",
+  "seeds": [
+    1010,
+    1011,
+    1012,
+    1013,
+    1014
+  ],
+  "metric_aggregation": "five individually scored fits, arithmetic mean",
+  "site_weights": {
+    "Almaden": {
+      "stage1": 0.0,
+      "modal": 0.0,
+      "gate": 1.0,
+      "persistence": 0.0
+    },
+    "Coyote": {
+      "stage1": 0.75,
+      "modal": 0.0,
+      "gate": 0.0,
+      "persistence": 0.25
+    },
+    "Lexington": {
+      "stage1": 0.5,
+      "modal": 0.0,
+      "gate": 0.5,
+      "persistence": 0.0
+    },
+    "Stevens_Creek": {
+      "stage1": 0.5,
+      "modal": 0.0,
+      "gate": 0.25,
+      "persistence": 0.25
+    },
+    "Vasona": {
+      "stage1": 0.25,
+      "modal": 0.0,
+      "gate": 0.75,
+      "persistence": 0.0
+    }
+  },
+  "by_horizon": {
+    "8": {
+      "geometric_mean_rmse_ratio": 0.9989105072549046,
+      "lower": 3,
+      "equal": 0,
+      "higher": 2
+    },
+    "72": {
+      "geometric_mean_rmse_ratio": 0.9941821164785934,
+      "lower": 3,
+      "equal": 0,
+      "higher": 2
+    }
+  },
+  "cells": [
+    {
+      "site": "Almaden",
+      "hours": 8,
+      "rmse": {
+        "mean": 8.71629467010498,
+        "sample_sd": 0.11227416266692507,
+        "min": 8.59152603149414,
+        "max": 8.838353157043457
+      },
+      "mape": {
+        "mean": 0.002241236064583063,
+        "sample_sd": 8.70333534438329e-06,
+        "min": 0.002226713579148054,
+        "max": 0.0022500474005937576
+      },
+      "paper_rmse": 7.99,
+      "paper_mape": 0.002,
+      "rmse_ratio_to_paper": 1.0909004593372942,
+      "mape_vs_rounding_interval": "unresolved"
+    },
+    {
+      "site": "Almaden",
+      "hours": 72,
+      "rmse": {
+        "mean": 53.7809455871582,
+        "sample_sd": 0.43406709576703767,
+        "min": 53.227577209472656,
+        "max": 54.30418014526367
+      },
+      "mape": {
+        "mean": 0.012891679257154464,
+        "sample_sd": 0.00012988576232731043,
+        "min": 0.012710608541965485,
+        "max": 0.013071875087916851
+      },
+      "paper_rmse": 54.12,
+      "paper_mape": 0.015,
+      "rmse_ratio_to_paper": 0.9937351364959017,
+      "mape_vs_rounding_interval": "lower"
+    },
+    {
+      "site": "Coyote",
+      "hours": 8,
+      "rmse": {
+        "mean": 47.31873340293343,
+        "sample_sd": 0.4978129958713213,
+        "min": 46.50746143384845,
+        "max": 47.865123871372916
+      },
+      "mape": {
+        "mean": 0.0011967615910081708,
+        "sample_sd": 1.2929409700596212e-05,
+        "min": 0.0011750519206358227,
+        "max": 0.0012054011640658816
+      },
+      "paper_rmse": 48.797,
+      "paper_mape": 0.002,
+      "rmse_ratio_to_paper": 0.9697057893504403,
+      "mape_vs_rounding_interval": "lower"
+    },
+    {
+      "site": "Coyote",
+      "hours": 72,
+      "rmse": {
+        "mean": 452.5313736622391,
+        "sample_sd": 1.301178060149481,
+        "min": 450.84195017429363,
+        "max": 454.36340195556465
+      },
+      "mape": {
+        "mean": 0.010477740981898558,
+        "sample_sd": 4.377252383459821e-05,
+        "min": 0.010419416512251468,
+        "max": 0.010537861219652236
+      },
+      "paper_rmse": 449.944,
+      "paper_mape": 0.012,
+      "rmse_ratio_to_paper": 1.0057504348590915,
+      "mape_vs_rounding_interval": "lower"
+    },
+    {
+      "site": "Lexington",
+      "hours": 8,
+      "rmse": {
+        "mean": 259.7716214221076,
+        "sample_sd": 1.6708360162959632,
+        "min": 257.413778446006,
+        "max": 261.92820507727924
+      },
+      "mape": {
+        "mean": 0.002635592279317967,
+        "sample_sd": 3.6163644117372225e-05,
+        "min": 0.0025902024011720186,
+        "max": 0.002681844971064448
+      },
+      "paper_rmse": 251.957,
+      "paper_mape": 0.004,
+      "rmse_ratio_to_paper": 1.0310156948293068,
+      "mape_vs_rounding_interval": "lower"
+    },
+    {
+      "site": "Lexington",
+      "hours": 72,
+      "rmse": {
+        "mean": 838.580691530398,
+        "sample_sd": 3.9314674275838857,
+        "min": 832.9644138390562,
+        "max": 843.3088165349834
+      },
+      "mape": {
+        "mean": 0.014136760088450991,
+        "sample_sd": 6.736815669766615e-05,
+        "min": 0.014034155013323073,
+        "max": 0.014218314051882685
+      },
+      "paper_rmse": 772.836,
+      "paper_mape": 0.014,
+      "rmse_ratio_to_paper": 1.085069395745537,
+      "mape_vs_rounding_interval": "unresolved"
+    },
+    {
+      "site": "Stevens_Creek",
+      "hours": 8,
+      "rmse": {
+        "mean": 9.890681829472152,
+        "sample_sd": 0.059769007468115025,
+        "min": 9.794153293262914,
+        "max": 9.959140715328214
+      },
+      "mape": {
+        "mean": 0.0015088258139318218,
+        "sample_sd": 4.693567584278403e-06,
+        "min": 0.001500982952383177,
+        "max": 0.0015136653367076437
+      },
+      "paper_rmse": 10.559,
+      "paper_mape": 0.002,
+      "rmse_ratio_to_paper": 0.936706300736069,
+      "mape_vs_rounding_interval": "unresolved"
+    },
+    {
+      "site": "Stevens_Creek",
+      "hours": 72,
+      "rmse": {
+        "mean": 73.83096451224448,
+        "sample_sd": 0.2000105865977578,
+        "min": 73.62654110662794,
+        "max": 74.11491059487287
+      },
+      "mape": {
+        "mean": 0.011375631386382949,
+        "sample_sd": 3.605192525470509e-05,
+        "min": 0.01131983058901591,
+        "max": 0.011408420438331589
+      },
+      "paper_rmse": 76.939,
+      "paper_mape": 0.014,
+      "rmse_ratio_to_paper": 0.9596039006517434,
+      "mape_vs_rounding_interval": "lower"
+    },
+    {
+      "site": "Vasona",
+      "hours": 8,
+      "rmse": {
+        "mean": 4.9931173703477025,
+        "sample_sd": 0.052098957396999455,
+        "min": 4.909869278398545,
+        "max": 5.041945295266183
+      },
+      "mape": {
+        "mean": 0.003593240127862172,
+        "sample_sd": 3.834104334489658e-05,
+        "min": 0.003542809760498112,
+        "max": 0.0036294160441407482
+      },
+      "paper_rmse": 5.129,
+      "paper_mape": 0.004,
+      "rmse_ratio_to_paper": 0.9735069936337888,
+      "mape_vs_rounding_interval": "unresolved"
+    },
+    {
+      "site": "Vasona",
+      "hours": 72,
+      "rmse": {
+        "mean": 18.265533285271204,
+        "sample_sd": 0.1410229461194946,
+        "min": 18.147326951272966,
+        "max": 18.498126257012352
+      },
+      "mape": {
+        "mean": 0.017944103632920597,
+        "sample_sd": 0.00010189812793402883,
+        "min": 0.01781684837481082,
+        "max": 0.018091375079906134
+      },
+      "paper_rmse": 19.571,
+      "paper_mape": 0.021,
+      "rmse_ratio_to_paper": 0.9332958604706557,
+      "mape_vs_rounding_interval": "lower"
+    }
+  ],
+  "files_sha256": {
+    "Almaden-1010.json": "6f7bd7991461b47a9eebbf6d861bfe773a0f5237b74d2dc50e703c4b2f508e59",
+    "Almaden-1010.npz": "2fcdbb4d25b0f02721eb5792ac473ffecd000c621d870f97d695d35ccdf31355",
+    "Almaden-1011.json": "c757890b2d48336e078579bbc416d06b762672b783bc1a0fb8c16b1ef6a40f98",
+    "Almaden-1011.npz": "5e5aab641553a2b863ff3a77a62610672f5c800642359f2b82e75c35eeab083a",
+    "Almaden-1012.json": "31df4e043499836fe78077325bbb47a50face84ae75c6806ed0f2eaa7f639ca5",
+    "Almaden-1012.npz": "3d4c043525265e3e1a04eca97a9c69ae88566d51d8961648dd432b7ab471184d",
+    "Almaden-1013.json": "c473cf7afab1899967c6a6a9ffacda3ba9e9001cadf5e49c8605d9abf4280e8e",
+    "Almaden-1013.npz": "120a779f3927c5b538430f5b7cda3392734d262747642e83926d8f36e158f9e0",
+    "Almaden-1014.json": "423ae890a8f3513c7a7e3e69322dc6cecacc265dde6d63e41588f76728ee4276",
+    "Almaden-1014.npz": "3d1b97b1d27c62ae1e61200f417b72595e5f554b603a4acf8984b45d6cada111",
+    "Coyote-1010.json": "b3c21484e815ce0f59a554fd429af392bb54b701c952ddaf04ce6a43969a2c14",
+    "Coyote-1010.npz": "a1c44ba9f9c19bb4ac8e5957a92b964894dd040fd71f87cebc17a8bccfbe315e",
+    "Coyote-1011.json": "f989af2bb10f4adeb718941841186d4c158a7e97918f1fe3a26083e7a17771bf",
+    "Coyote-1011.npz": "2f2212a357b14e80f21a5642ffffd06872487c698be4538964e7a3d6c358b2f7",
+    "Coyote-1012.json": "461fafa28e7797c682cf57c7ddda581630b764e875be7d5a641fa0faac88bb29",
+    "Coyote-1012.npz": "c6575e88817928d77318ee0e8099529a0d17397d669e26e9445bccf002af7ff4",
+    "Coyote-1013.json": "1aeb91d14ac85be675fa8e9d9da128f85eac748b28359b8253de852fcff13214",
+    "Coyote-1013.npz": "61011ce2cf2405c56a3a9d51b643ce52afb245a587ea6c21193655b635f3ea23",
+    "Coyote-1014.json": "04dba264b9566d02257a4cecdc036f3bbc237dc2a2dc78cf7b445bde9581859a",
+    "Coyote-1014.npz": "f938e7256aa26c34be8f27f2916aa5c69a500b9e483e4490848011aae35779ca",
+    "Lexington-1010.json": "2e0906d4c2bf1137811a177e25d1c998604b993a2d859a58752002ec224ceb6a",
+    "Lexington-1010.npz": "3851d5442ec6607860780da6c5dc58339cc8f2f64187d4d9b4d59b6be51a476a",
+    "Lexington-1011.json": "29c9f05cfbb3168b82a00d10fe7faa0591b24e1e037d0dd47e0cf0330bc225ca",
+    "Lexington-1011.npz": "eb350c0c4cb4b5c6ef06ab7bd92cf4fd5b6d91f70695f9764337c556e97aa6d9",
+    "Lexington-1012.json": "7847687d8ccf2ba1507203bc79851d4fc456aeeb42b9c4e9bab62465fa3b8eae",
+    "Lexington-1012.npz": "adce9a060a677ab12e73e7bb0d90f85a608c2df1821962447f9b24dd53611c19",
+    "Lexington-1013.json": "18761e902a438149a17f3e5e23a966004c091b6897ee340e34a79218678e1fe0",
+    "Lexington-1013.npz": "44056bc28170ded12aaf1e0dc5e49c3f6601c2e0a7f002a3de4f8640c44f0c34",
+    "Lexington-1014.json": "82fb66a5430ea034fa75e6eb926c3e52d9faf4dbfb4e615856e99a386174f2eb",
+    "Lexington-1014.npz": "a0bbf2d047d28df865fb9dd73d669149fedb31339293d31398dba7c6b813be64",
+    "Stevens_Creek-1010.json": "f2c9c7723552329e0c13898cb696e6a5a7c2ab1a37f2124092a7cf277e33f613",
+    "Stevens_Creek-1010.npz": "3c713d4e82fe8ef9612e0f37c4340a8d61ea2d5327e8bc930428936a7077070d",
+    "Stevens_Creek-1011.json": "da80bbb0318221994f870a31201c367665c8e3dee40aa8d5593e2c84c0c4150e",
+    "Stevens_Creek-1011.npz": "abb3f5c00f4a5e5dde26124a73ddbfbb16e7ed6b914b79a0ff89c270cf8eecfb",
+    "Stevens_Creek-1012.json": "b77c70fdc5401b46343ea6519fc576960fb5a91c8bb2d6ec70baf534b3c5b92e",
+    "Stevens_Creek-1012.npz": "9613c4d1f62ded71931a4e1c004b4c3787c0e9ffda3b82674a715a33646482ec",
+    "Stevens_Creek-1013.json": "158474bb4fe67b6ec40b2c8ab91c1bca6c6b3aa3d83e51e8fdefe6db53cf3874",
+    "Stevens_Creek-1013.npz": "57d8a267b5cd18387c582404131e1e60e788087a1d69f15bba27db17aac26d98",
+    "Stevens_Creek-1014.json": "2d48f2175d46eb7492b24d09910ec58540c6d5c3640c20b48f62557c1bfab8b0",
+    "Stevens_Creek-1014.npz": "d99cac3c0fbb277e9967c0dc2d37b6b5703fff07f469980c3a02a6fbcfd33aae",
+    "Vasona-1010.json": "e1325292e630afc5f9e5af5bb77e5e939806f9e21dc29900e529e0deb11d825d",
+    "Vasona-1010.npz": "1494031ffcd73d6046542637e6bc071441813dc102388ea27da29c2a72f9e8ed",
+    "Vasona-1011.json": "f470a66bba156526b3310c7b68d3209e777be70f5098463be64741f496fc69ce",
+    "Vasona-1011.npz": "87044da71785faba61da471d37bdb3a53358d41bab8931af4425cfe31f70025a",
+    "Vasona-1012.json": "9f5e62037caef6f445684a35d6e8d4f099acd45531596821b1a7f87bbd9b5db1",
+    "Vasona-1012.npz": "ff3cf511bd08518e80fd286f02ec3808a7bb4cfcfeed08c93a661aefdb527712",
+    "Vasona-1013.json": "50b523d655dd3d9d7419fe61d49b7de0d9cb1814ea3234c2e6dec9a63623d6dc",
+    "Vasona-1013.npz": "a23a37e5f69daed4ca1b85f7458bf0600747b4585686e960950bc56af6c4d918",
+    "Vasona-1014.json": "b70d91637933b6e76f30f0e77f695ac26a12ee371678a3fee145bb9d48539803",
+    "Vasona-1014.npz": "e5b67b1f05df83bc1748b3c44fb63345e31a9312d04ef345ab902db973b21f37"
+  }
+}

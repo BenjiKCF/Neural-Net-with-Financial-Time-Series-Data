@@ -1,0 +1,7 @@
+{
+  "verified_forecasts": 25,
+  "horizon_score_cells": 50,
+  "lock_sha256": "af1576b885fe0e61a44c51fffea7512522a6c0f7bf2c94055e9465e81c238328",
+  "check": "all 25 NPZ digests, receipt digests, dates, origin and target hashes, and numerical RMSE/MAPE independently recomputed",
+  "verifier_sha256": "08b2152d2489f79571dbebced1f1171765c16bb723f898a23cbce4d8c44bb239"
+}

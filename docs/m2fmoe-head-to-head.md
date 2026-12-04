@@ -33,3 +33,8 @@ The local seed-1010 MIRA fit completed 60 epochs. Its selected epoch-44 checkpoi
 [Three-seed matched validation results](../reports/reservoir/20261204-almaden/README.md) · [60-epoch MIRA held-out results](../reports/reservoir/20261204-almaden/full-budget-mira-seed1010/README.md) · [Almaden paired test run](https://github.com/BenjiKCF/MIRA/actions/runs/47312779618)
 
 The candidate arm also finished in the paired hosted runtime. It scored **11.611668** and **61.606613** test RMSE at eight and 72 hours respectively. Use these two-thread values for the paired Actions comparison. The one-thread local run above was a repeat with the same seed. [Hosted candidate verification](https://github.com/BenjiKCF/MIRA/actions/runs/47312779618/job/144972083762) · [Metrics extracted from the completed job](../reports/reservoir/20261204-almaden/hosted-mira-1010.json)
+
+
+## Multiscale rate and Ramanujan-period models
+
+The subsequent five-reservoir experiment reports five-seed results against Table 1 and paired comparisons with official checkpoints. It includes held-out predictions and block-bootstrap uncertainty. [Architecture, scores and replication commands](../reports/reservoir/20261204-math/README.md)

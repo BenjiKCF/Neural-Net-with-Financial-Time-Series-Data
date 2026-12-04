@@ -1,0 +1,11 @@
+# Later-year confirmation
+
+The original 2018–19 table has already been opened for the first frozen recipe. The second-stage test is the next 1,066 complete eight-hour origins per site, from July 2019 through June 2020. Neither the new candidate nor the official model may fit to those observations. Before registering this study no later-year model score had been read. Table 1 results for this second stage are descriptive reuses of a known benchmark.
+
+## Model development
+
+Fit all components on exactly the previously reconstructed training windows. Use two development panels: the original 60 validation origins, and an eight-hour rolling panel starting 2017-08-01 00:30, retaining only 72-hour targets ending before 2018-07-01 00:30. Verify that even the first rolling input begins strictly after every training target. The source protocol's original scaler covers the pretest period. The new sites' time windows remain correlated. Both panels precede Table 1 and the confirmation year.
+
+Compare four components: the frozen first-stage forecaster, the pre-existing latent-flux neural decoder, a compact neural gate over multiscale causal paths including exact-period behavior, and persistence. A candidate path is a convex combination with weights in quarter increments. Fit each component on training only. Choose weights separately per reservoir using seed 1010. At each site minimize 65% of its own validation objective plus 35% of the equally weighted five-site objective for the same weights. Each objective weights the longer contiguous rolling panel at 75% and the original validation sample at 25%. Within each panel give equal weight to the log RMSE ratios to persistence at 8 and 72 hours. Break ties by fewer active components then earlier component in the order above. Do not retune these choices after confirmation.
+
+Use the same seed-1010 reference checkpoint and identical temporal origins, target values and normalization within each site for paired confirmation. Sequence scores are pooled across all origin/lead cells. The joint primary decision requires a geometric mean RMSE ratio below one and at least three of five site wins at each horizon. Publish every site and the 30-day paired-block intervals, with seven-day sensitivity. Report the first frozen recipe as a named secondary comparator. No future-year score may influence either recipe.

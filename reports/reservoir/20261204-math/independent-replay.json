@@ -1,0 +1,153 @@
+{
+  "pr_number": 39,
+  "repository": "https://github.com/BenjiKCF/MIRA",
+  "audited_head": "1ccb4526b351be6075b70a3f12981bded814ddfe",
+  "sparse_clone": true,
+  "fit_seed": 1010,
+  "reservoir": "Almaden",
+  "archive_sha256": "6a4a722e2084d93823f5e4a4eafb5036adb68c54b7bb332d821fef871d564048",
+  "prepared_sha256": "c2f51b0484db7824c65b7fd116ec25b8ff500fdc6ad235a803b4b734e06a93b6",
+  "roster_counts": {
+    "train": 42007,
+    "valid": 60,
+    "test": 1086
+  },
+  "roster_and_data_hashes": {
+    "train": "f3b1ed9f23db749f9a1cbd42e93a52fe635c909987765a9528a033d0ca02cce6",
+    "valid": "77aa09f09d508c1939a76e50de42988be881bdbd58b1f86096db3886f61542b3",
+    "test": "f06ed8347814453df4cebe1c2d777de2e66142aec5390c566bda99f178d55b84",
+    "values": "44be8ba6ab36efc8e35c6070923ddf7635a89c743cc0a722a5c704d092bbf475",
+    "scaler": [
+      967.5578371516189,
+      422.74792665128825
+    ]
+  },
+  "canonical_target_sha256": "00aaf27fde81b3f706d3af2179d5629395e970ee0ee8df417684c58e33d509eb",
+  "stage1_lock_sha256": "8e963e4a52cb22d86f2c1667c1fa47fae238cc9f73de959737826819766481c7",
+  "stage2_lock_sha256": "af1576b885fe0e61a44c51fffea7512522a6c0f7bf2c94055e9465e81c238328",
+  "lock_source_files_verified": {
+    "stage1": {
+      "modal_reservoir.py": "3499ad7d602e0e7615f1e6f44c104b707ea2e3ffcb275b21484c4a420931fb5e",
+      "ramanujan_reservoir.py": "c7de85909f8acbbe12acfcd310fd0a24b4ddbc02d76e6c319f5bd41032c44a36",
+      "reservoir_flux.py": "094eebd12183ed367149562213c5217518689b302be454022d7f5cf09e6c8f58",
+      "inertial_reservoir.py": "52719c78c91dcf7fcd27dc82b34aee3cf4b3c2f82e5999db8b5890da930ef9b6",
+      "hydrology_protocol.py": "997fb12c53fc14c7b41839d4d3fd2c973a76fdc69c97a969129eee58544650bf",
+      "run_reservoir_math.py": "178cb78bb1e2782878ed169efa5f45f9b5b23826e5710cf2b6ab6bdc4f5ccfe3"
+    },
+    "stage2": {
+      "inertial_reservoir.py": "52719c78c91dcf7fcd27dc82b34aee3cf4b3c2f82e5999db8b5890da930ef9b6",
+      "modal_reservoir.py": "3499ad7d602e0e7615f1e6f44c104b707ea2e3ffcb275b21484c4a420931fb5e",
+      "reservoir_flux.py": "094eebd12183ed367149562213c5217518689b302be454022d7f5cf09e6c8f58",
+      "reservoir_gate.py": "98988f44a5669c4283c8dc8cc1a29610ca4d9e6443800f9597510d752c0b14f3",
+      "run_reservoir_math.py": "178cb78bb1e2782878ed169efa5f45f9b5b23826e5710cf2b6ab6bdc4f5ccfe3",
+      "register_reservoir_confirmation.py": "30a7101fa579db5ab889c884aa1ed4696d06537c0fab8dd584a55fdd87f12154"
+    }
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "sklearn": "1.8.0",
+    "pandas": "2.2.3",
+    "torch": "2.6.0+cpu"
+  },
+  "fits": {
+    "stage1": {
+      "published_forecast_sha256": "168c311c779354416d02ec44c32db3540bd9a48ec01ebd2a7dc6b52dac335054",
+      "fresh_forecast_sha256": "168c311c779354416d02ec44c32db3540bd9a48ec01ebd2a7dc6b52dac335054",
+      "archive_bitwise_equal": true,
+      "prediction_array_bitwise_equal": true,
+      "cells_compared": 78192,
+      "differing_cells": 0,
+      "max_abs_prediction_difference": 0.0,
+      "mean_abs_prediction_difference": 0.0,
+      "fresh_metrics": {
+        "8": {
+          "rmse": 7.481293294711243,
+          "mape": 0.002000068525525283,
+          "mape_percent": 0.20000685255252829,
+          "hours": 8,
+          "origins": 1086
+        },
+        "72": {
+          "rmse": 52.10519971290155,
+          "mape": 0.012827829634553232,
+          "mape_percent": 1.2827829634553232,
+          "hours": 72,
+          "origins": 1086
+        }
+      },
+      "reported_metrics": {
+        "8": {
+          "rmse": 7.481293294711243,
+          "mape": 0.002000068525525283,
+          "mape_percent": 0.20000685255252829,
+          "hours": 8,
+          "origins": 1086
+        },
+        "72": {
+          "rmse": 52.10519971290155,
+          "mape": 0.012827829634553232,
+          "mape_percent": 1.2827829634553232,
+          "hours": 72,
+          "origins": 1086
+        }
+      }
+    },
+    "stage2": {
+      "published_forecast_sha256": "2fcdbb4d25b0f02721eb5792ac473ffecd000c621d870f97d695d35ccdf31355",
+      "fresh_forecast_sha256": "2fcdbb4d25b0f02721eb5792ac473ffecd000c621d870f97d695d35ccdf31355",
+      "archive_bitwise_equal": true,
+      "prediction_array_bitwise_equal": true,
+      "cells_compared": 78192,
+      "differing_cells": 0,
+      "max_abs_prediction_difference": 0.0,
+      "mean_abs_prediction_difference": 0.0,
+      "fresh_metrics": {
+        "8": {
+          "rmse": 8.822187423706055,
+          "mape": 0.0022444985806941986,
+          "mape_percent": 0.22444985806941986,
+          "hours": 8,
+          "origins": 1086
+        },
+        "72": {
+          "rmse": 53.78648376464844,
+          "mape": 0.012861096300184727,
+          "mape_percent": 1.2861096858978271,
+          "hours": 72,
+          "origins": 1086
+        }
+      },
+      "reported_metrics": {
+        "8": {
+          "rmse": 8.822187423706055,
+          "mape": 0.0022444985806941986,
+          "mape_percent": 0.22444985806941986,
+          "hours": 8,
+          "origins": 1086
+        },
+        "72": {
+          "rmse": 53.78648376464844,
+          "mape": 0.012861096300184727,
+          "mape_percent": 1.2861096858978271,
+          "hours": 72,
+          "origins": 1086
+        }
+      }
+    }
+  },
+  "entry_points": {
+    "archive_preparation_cli": "reconstructed with --reservoirs Almaden",
+    "stage1_fitting": "public evaluate() worker, restricted to one site",
+    "stage2_fitting": "public replay per-site evaluate_one() worker, Almaden seed 1010",
+    "stage1_summary_cli": "matched all ten published cells and both horizon decisions from all 25 published forecast hashes",
+    "paired_audit_cli": "reproduced entire published Almaden paired-bootstrap JSON from the verified authors-model artifact",
+    "stage2_summary_cli": "validated all 25 published historical-replay forecast digests and all 25 receipts, and regenerated byte-identical summary.json and comparison.md using a temporary flat link directory"
+  },
+  "verifier_sha256": "b95209f6ed546a2a6fe3e1acd2c307e1954744a3832f44198b1355629e4b4206",
+  "clean_clone_after_check": true,
+  "stage2_summary_sha256": "54b8340a283fad1d637ad722fe12e4b46c5ce7ab7919d7d83e207b0397f33de2",
+  "documentation_note": "The reproduction block documents Stage I and its paired audit. For Stage II, the replay CLI requires explicit second-lock SHA, prepared data, stage-I seed-1010 reference receipt and output directory.",
+  "final_remote_head_check": "1ccb4526b351be6075b70a3f12981bded814ddfe"
+}

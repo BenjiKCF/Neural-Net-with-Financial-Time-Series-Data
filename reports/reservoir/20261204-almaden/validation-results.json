@@ -1,0 +1,311 @@
+{
+  "archive_sha256": "6a4a722e2084d93823f5e4a4eafb5036adb68c54b7bb332d821fef871d564048",
+  "config_sha256": "0197085004f2531227a8fcc6487c76ed0532aaa04fe020d4dc74ed39b83651e7",
+  "means": {
+    "innovation": {
+      "first8": {
+        "mape": 0.0090245691753314,
+        "rmse": 9.652288441154973
+      },
+      "full72": {
+        "mape": 0.04765023534414025,
+        "rmse": 36.99675383554441
+      }
+    },
+    "official_m2fmoe": {
+      "first8": {
+        "mape": 0.004384520243343671,
+        "rmse": 8.81887062813915
+      },
+      "full72": {
+        "mape": 0.027102018106170203,
+        "rmse": 34.09194724045946
+      }
+    }
+  },
+  "models": [
+    "innovation",
+    "official_m2fmoe"
+  ],
+  "numpy": "2.3.5",
+  "origin_sha256": {
+    "test": "f06ed8347814453df4cebe1c2d777de2e66142aec5390c566bda99f178d55b84",
+    "train": "f3b1ed9f23db749f9a1cbd42e93a52fe635c909987765a9528a033d0ca02cce6",
+    "valid": "77aa09f09d508c1939a76e50de42988be881bdbd58b1f86096db3886f61542b3"
+  },
+  "per_seed": [
+    {
+      "epoch_validation_sse": [
+        7985854.748097265,
+        6618301.939098418,
+        6176344.566231668,
+        5976525.578993437,
+        5861765.353449627
+      ],
+      "files": {
+        "predictions": "59e48883282839749b9472e5886033c155ed42d55dccd648e0f62d4743c695d2",
+        "weights": "6bd49d979f29f7f80cfb60831e7b5aaeffb6a4ac6c55fa63bd63ed4a8e7c2103"
+      },
+      "max_abs_replay_error": 0.0,
+      "model": "innovation",
+      "parameters": 40119,
+      "seed": 0,
+      "selected_epoch": 5,
+      "total_updates": 4380,
+      "validation": {
+        "first8": {
+          "hours": 8,
+          "mape": 0.00924612013340997,
+          "mape_percent": 0.9246120133409971,
+          "origins": 60,
+          "rmse": 9.647590170165815
+        },
+        "full72": {
+          "hours": 72,
+          "mape": 0.047143606793060885,
+          "mape_percent": 4.714360679306089,
+          "origins": 60,
+          "rmse": 36.835989576952315
+        },
+        "negative_raw_forecast_count": 0,
+        "selection_original_units_sse": 5861765.353449627
+      }
+    },
+    {
+      "epoch_validation_sse": [
+        5132857.6330437865,
+        5147441.247410795,
+        5129828.792808589,
+        5111315.208425448,
+        5093159.875382196
+      ],
+      "files": {
+        "predictions": "77b3c1b3ba826ded57dc3044dfe981a77878cd1b35d70c8e7865e6bcf0118483",
+        "weights": "eb64cbce30569a3df9a617641a9a52bce4dc468fd5a326bc512b55213419afdd"
+      },
+      "max_abs_replay_error": 0.0,
+      "model": "official_m2fmoe",
+      "parameters": 137025,
+      "seed": 0,
+      "selected_epoch": 5,
+      "total_updates": 4380,
+      "validation": {
+        "first8": {
+          "hours": 8,
+          "mape": 0.0037697479103382123,
+          "mape_percent": 0.37697479103382125,
+          "origins": 60,
+          "rmse": 8.895292214604611
+        },
+        "full72": {
+          "hours": 72,
+          "mape": 0.027466601498218293,
+          "mape_percent": 2.7466601498218295,
+          "origins": 60,
+          "rmse": 34.3361645117143
+        },
+        "negative_raw_forecast_count": 0,
+        "selection_original_units_sse": 5093159.875382196
+      }
+    },
+    {
+      "epoch_validation_sse": [
+        8177208.1818789635,
+        6815063.586875366,
+        6322155.565391226,
+        6051841.962306317,
+        5944883.1964626135
+      ],
+      "files": {
+        "predictions": "003241cd04e7e5b4e7edb4a1a80bb54ca8711f8b2ca6131647eea1ff43d1e6e6",
+        "weights": "98d01d626dc33925984c3de755a1df81d928e32e261b056efeaf4a8887096374"
+      },
+      "max_abs_replay_error": 0.0,
+      "model": "innovation",
+      "parameters": 40119,
+      "seed": 1,
+      "selected_epoch": 5,
+      "total_updates": 4380,
+      "validation": {
+        "first8": {
+          "hours": 8,
+          "mape": 0.00805833440224467,
+          "mape_percent": 0.805833440224467,
+          "origins": 60,
+          "rmse": 9.60631734954323
+        },
+        "full72": {
+          "hours": 72,
+          "mape": 0.047526584441764885,
+          "mape_percent": 4.752658444176489,
+          "origins": 60,
+          "rmse": 37.09623120414702
+        },
+        "negative_raw_forecast_count": 0,
+        "selection_original_units_sse": 5944883.1964626135
+      }
+    },
+    {
+      "epoch_validation_sse": [
+        5124495.599794134,
+        5128605.7729650205,
+        5102551.131116627,
+        5077874.9443512885,
+        5072186.889694953
+      ],
+      "files": {
+        "predictions": "e93837c814a72fbffc4a2f063eb8c56adc74ead1e151ddab364a2b38a7fec489",
+        "weights": "746d7dd17fb555180d3dd1ebf1436f1ce90a9006e654bef50f7770e8934c91a2"
+      },
+      "max_abs_replay_error": 0.0,
+      "model": "official_m2fmoe",
+      "parameters": 137025,
+      "seed": 1,
+      "selected_epoch": 5,
+      "total_updates": 4380,
+      "validation": {
+        "first8": {
+          "hours": 8,
+          "mape": 0.00419694492386933,
+          "mape_percent": 0.419694492386933,
+          "origins": 60,
+          "rmse": 8.977931847141996
+        },
+        "full72": {
+          "hours": 72,
+          "mape": 0.027585073920143127,
+          "mape_percent": 2.758507392014313,
+          "origins": 60,
+          "rmse": 34.2653955993147
+        },
+        "negative_raw_forecast_count": 0,
+        "selection_original_units_sse": 5072186.889694953
+      }
+    },
+    {
+      "epoch_validation_sse": [
+        7879150.9881314095,
+        6659643.194246665,
+        6277609.733460689,
+        6034308.556559787,
+        5932649.0120342225
+      ],
+      "files": {
+        "predictions": "50609f3808be7abe7ce4d15dd60e8c57e0ef1e0ad75d48bd68fa10aff48f848b",
+        "weights": "4696b5f269bf2801f330d4d90723f8d0ee77b59dba89d627a6e76358364fef5b"
+      },
+      "max_abs_replay_error": 0.0,
+      "model": "innovation",
+      "parameters": 40119,
+      "seed": 2,
+      "selected_epoch": 5,
+      "total_updates": 4380,
+      "validation": {
+        "first8": {
+          "hours": 8,
+          "mape": 0.009769252990339558,
+          "mape_percent": 0.9769252990339558,
+          "origins": 60,
+          "rmse": 9.70295780375587
+        },
+        "full72": {
+          "hours": 72,
+          "mape": 0.04828051479759498,
+          "mape_percent": 4.828051479759498,
+          "origins": 60,
+          "rmse": 37.0580407255339
+        },
+        "negative_raw_forecast_count": 0,
+        "selection_original_units_sse": 5932649.0120342225
+      }
+    },
+    {
+      "epoch_validation_sse": [
+        5056137.250157664,
+        4936139.243938613,
+        4929272.1185835665,
+        4898695.285323854,
+        4934223.184497348
+      ],
+      "files": {
+        "predictions": "2af164ea8163a504b74bd586599cad55cb1cb2d89a01928310794645d9e837d7",
+        "weights": "722ef055c151042c59a23a616e2f40ba5a788b30ddadc8bc6e75708fa7b785b4"
+      },
+      "max_abs_replay_error": 0.0,
+      "model": "official_m2fmoe",
+      "parameters": 137025,
+      "seed": 2,
+      "selected_epoch": 4,
+      "total_updates": 4380,
+      "validation": {
+        "first8": {
+          "hours": 8,
+          "mape": 0.005186867895823471,
+          "mape_percent": 0.5186867895823472,
+          "origins": 60,
+          "rmse": 8.583387822670845
+        },
+        "full72": {
+          "hours": 72,
+          "mape": 0.02625437890014919,
+          "mape_percent": 2.625437890014919,
+          "origins": 60,
+          "rmse": 33.674281610349375
+        },
+        "negative_raw_forecast_count": 0,
+        "selection_original_units_sse": 4898695.285323854
+      }
+    }
+  ],
+  "pywavelets": "1.8.0",
+  "scope": "Almaden; official M2FMoE vs MIRA affine-innovation; 5-epoch confirmation on validation; test_evaluated=false",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "source_commit": "ca28389a858c164e53d8a6ac769eaf9dbbaf4ac0",
+  "source_cwt_and_model_parity": {
+    "forward_tuple_max_abs_differences": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "frequencies_max_abs_difference": 0.0,
+    "full_power_shape": [
+      4,
+      1,
+      16,
+      360,
+      3
+    ],
+    "official_source": {
+      "commit": "f306df4f186594dfedd2f856b2d8a67ab8e678c8",
+      "core_sha256": "8ca3ecce489bfd0c6faa8858436dc47d0b755fcb990f7f46bc71a1c9e790ff83",
+      "time_features_sha256": "982cec9cf4e1680bf13d8c3e4cf7516c4e577e9d177fd160e9a2bcc4027cd7b2",
+      "tools_sha256": "a86a3d169b872a9fcb2cac0c99e7717a3b17ca8363c9e82e0a6428a805210ca0"
+    },
+    "passed": true,
+    "power_max_abs_difference": 0.0,
+    "pywavelets_version": "1.8.0",
+    "samples": 4,
+    "split_used": "train",
+    "tail_power_shape": [
+      4,
+      1,
+      16,
+      36,
+      3
+    ],
+    "torch_version": "2.6.0+cpu"
+  },
+  "source_sha256": {
+    "commit": "f306df4f186594dfedd2f856b2d8a67ab8e678c8",
+    "core_sha256": "8ca3ecce489bfd0c6faa8858436dc47d0b755fcb990f7f46bc71a1c9e790ff83",
+    "time_features_sha256": "982cec9cf4e1680bf13d8c3e4cf7516c4e577e9d177fd160e9a2bcc4027cd7b2",
+    "tools_sha256": "a86a3d169b872a9fcb2cac0c99e7717a3b17ca8363c9e82e0a6428a805210ca0"
+  },
+  "torch": "2.6.0+cpu"
+}

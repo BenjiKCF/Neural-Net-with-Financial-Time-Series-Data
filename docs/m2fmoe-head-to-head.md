@@ -25,3 +25,11 @@ All five configurations use three experts, resolution kernels 1, 12 and 24, and 
 The paired run uses model seed 1010, Adam, batch size 48, initial learning rate 0.001, dropout zero, and 60 epochs. Each arm sees 42,007 training windows per epoch in the same order. The released trainer first allows a checkpoint to be selected by validation loss after epoch 21 (one-based). Each model’s selected checkpoint is evaluated on the same 1,086 test origins. The original paper allows up to 100 epochs with early stopping and reports five-seed means. A single pilot fit compares the two models under our recorded configuration.
 
 The workflow saves both models’ selected checkpoints, predictions, scores and verification records. It can also run a specified reservoir and model seed. The CLI accepts any local prepared reservoir and the pinned upstream source. [Full-budget runner](../scripts/run_official_reservoir.py) · [Workflow](../.github/workflows/m2fmoe-reproduction.yml)
+
+## Executed results
+
+The local seed-1010 MIRA fit completed 60 epochs. Its selected epoch-44 checkpoint scored 11.684085 RMSE at eight hours and 61.630997 at 72 hours on 1,086 Almaden test origins. The original paper reported 7.990 and 54.120 respectively, averaged over its five runs. The paired hosted rerun applies the same seed and implementation choices to both models and produces its own comparison.
+
+[Three-seed matched validation results](../reports/reservoir/20261204-almaden/README.md) · [60-epoch MIRA held-out results](../reports/reservoir/20261204-almaden/full-budget-mira-seed1010/README.md) · [Almaden paired test run](https://github.com/BenjiKCF/MIRA/actions/runs/47312779618)
+
+The candidate arm also finished in the paired hosted runtime. It scored **11.611668** and **61.606613** test RMSE at eight and 72 hours respectively. Use these two-thread values for the paired Actions comparison. The one-thread local run above was a repeat with the same seed. [Hosted candidate verification](https://github.com/BenjiKCF/MIRA/actions/runs/47312779618/job/144972083762) · [Metrics extracted from the completed job](../reports/reservoir/20261204-almaden/hosted-mira-1010.json)

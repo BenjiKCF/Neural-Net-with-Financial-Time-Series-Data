@@ -1,0 +1,159 @@
+{
+  "batch_size": 48,
+  "candidate": {
+    "auxiliary_losses": false,
+    "detrend": "affine",
+    "dropout": 0.0,
+    "layers": 1,
+    "routing": "dynamic",
+    "scales": [
+      12,
+      24,
+      72,
+      360
+    ],
+    "value_mode": "raw",
+    "width": 32
+  },
+  "core_sha256": "2a87090cf9e1fd39133939cf25f710cd63f1ce7a7b41d0c9182bfb00869a0136",
+  "cuda": null,
+  "data_metadata": {
+    "dataset_url": "https://clp.engr.scu.edu/static/datasets/MCANN-datasets.zip",
+    "dataset_zip_sha256": "6a4a722e2084d93823f5e4a4eafb5036adb68c54b7bb332d821fef871d564048",
+    "discrepancies": [
+      "Main text January 1991 conflicts with Appendix B and released July boundary.",
+      "The release omits mcann_configs; settings are mapped from MCANN configs.",
+      "Paper Stevens Creek oversampling is 20%; predecessor configuration is 40%.",
+      "Released GMM initialization has no fixed seed; this reconstruction declares one.",
+      "Released validation has overlapping histories and uses a pool-fitted scaler.",
+      "Released training draw bounds omit most of the last declared pool year."
+    ],
+    "horizon": 72,
+    "input_len": 360,
+    "intake": {
+      "hourly_gaps": 0,
+      "member": "MCANN-datasets/reservoir_stor_4001_sof24.tsv",
+      "member_sha256": "e811c3e0c87dfa294964179e1415684aeec6520a1eb96cf45d60a4ad688db68d",
+      "raw_first": "1973-10-02T00:30:00",
+      "raw_last": "2020-06-22T23:30:00",
+      "raw_rows": 409584,
+      "selected_missing": 0,
+      "selected_rows": 245425,
+      "sensor": "4001"
+    },
+    "m2fmoe_code_commit": "f306df4f186594dfedd2f856b2d8a67ab8e678c8",
+    "mcann_code_commit": "50968c348854d3a3c078dd47387cab91d77f5ebc",
+    "origin_audit": {
+      "last_test_target_timestamp": "2019-06-30T15:30:00",
+      "test": {
+        "count": 1086,
+        "first_origin": "2018-07-01T00:30:00",
+        "last_origin": "2019-06-27T16:30:00",
+        "origin_array_sha256": "f06ed8347814453df4cebe1c2d777de2e66142aec5390c566bda99f178d55b84",
+        "unique_origins": 1086
+      },
+      "train": {
+        "count": 42007,
+        "first_origin": "1991-07-28T23:30:00",
+        "last_origin": "2017-07-08T18:30:00",
+        "origin_array_sha256": "f3b1ed9f23db749f9a1cbd42e93a52fe635c909987765a9528a033d0ca02cce6",
+        "unique_origins": 42007
+      },
+      "train_windows_overlapping_validation_full_windows": 6999,
+      "train_windows_overlapping_validation_targets": 0,
+      "valid": {
+        "count": 60,
+        "first_origin": "1991-10-28T12:30:00",
+        "last_origin": "2018-02-03T04:30:00",
+        "origin_array_sha256": "77aa09f09d508c1939a76e50de42988be881bdbd58b1f86096db3886f61542b3",
+        "unique_origins": 60
+      },
+      "validation_pairs_with_overlapping_full_windows": 5,
+      "validation_pairs_with_overlapping_targets": 1
+    },
+    "original_paper_training_roster_recovered": false,
+    "profile": "paper_reconstructed",
+    "protocol_version": "m2fmoe-reservoir-reconstruction-v1",
+    "reservoir": "Almaden",
+    "rolling_stride": 8,
+    "runtime": {
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "python": "3.12.16"
+    },
+    "sampling": {
+      "difference_mean": 0.0008774451549672758,
+      "difference_std": 3.855830028757664,
+      "draw_history_start_max": 227735,
+      "draw_history_start_min": 288,
+      "gmm_components": 3,
+      "gmm_converged": true,
+      "gmm_iterations": 16,
+      "gmm_means_sorted": [
+        -0.08502763509750366,
+        -0.00021668845147360116,
+        2.3141582012176514
+      ],
+      "gmm_seed": 2025,
+      "gmm_seed_is_reconstruction_choice": true,
+      "gmm_thresholds": [
+        -0.042622160166502,
+        1.156970739364624
+      ],
+      "normal_draw_uses_mutated_oversampling_index": true,
+      "normal_samples": 30000,
+      "oversampled_samples": 12007,
+      "oversampling_percent": 40,
+      "oversampling_quota": 12000.0,
+      "oversampling_quota_overshoot": 7.0,
+      "oversampling_steps": 18,
+      "oversampling_stride": 4,
+      "random_draws": 36267,
+      "sklearn_version": "1.8.0",
+      "total_samples": 42007,
+      "train_seed": 1010
+    },
+    "scaler_count": 236664,
+    "scaler_ddof": 0,
+    "scaler_fit": "entire_pretest_pool_including_validation_values",
+    "scaler_mean": 967.5578371516189,
+    "scaler_std": 422.74792665128825,
+    "sensor": "4001",
+    "test_end_exclusive": "2019-07-01T00:30:00",
+    "test_last_eligible_origin_omitted_as_released": true,
+    "test_period_hours": 8760,
+    "test_start": "2018-07-01T00:30:00",
+    "train_end_exclusive": "2018-06-30T23:30:00",
+    "train_pool_rows": 236664,
+    "train_start": "1991-07-01T23:30:00",
+    "validation_data_lens_guard": 433,
+    "validation_method": "released_random_windows",
+    "validation_sampling_with_replacement_allowed": true,
+    "validation_seed": 2007
+  },
+  "device": "cpu",
+  "device_name": "CPU",
+  "dropout": 0.0,
+  "epochs": 60,
+  "evaluation": "original float32 units; validation clipped at zero; test raw; prefixes 8,72",
+  "first_eligible_epoch_one_based": 21,
+  "learning_rate": 0.001,
+  "mira_commit": "ca28389a858c164e53d8a6ac769eaf9dbbaf4ac0",
+  "model": "mira_innovation",
+  "numpy": "2.3.5",
+  "optimizer": "Adam",
+  "patience": 0,
+  "prepared_sha256": "c2f51b0484db7824c65b7fd116ec25b8ff500fdc6ad235a803b4b734e06a93b6",
+  "python": "3.12.16",
+  "pywavelets": "1.8.0",
+  "reservoir": "Almaden",
+  "runner_sha256": "25a513645df3124f2fc20c40a25da73ca7b54bc03c6b6de756afcd19483357c1",
+  "schedule": "upstream type4 post-epoch",
+  "seeds": [
+    1010
+  ],
+  "shuffle": false,
+  "source_commit": "ca28389a858c164e53d8a6ac769eaf9dbbaf4ac0",
+  "threads": 1,
+  "torch": "2.6.0+cpu"
+}

@@ -1,0 +1,29 @@
+{
+  "source": "https://github.com/BenjiKCF/MIRA/actions/runs/47312779618/job/144972083762",
+  "measurement": "GitHub Actions candidate arm, trained and verified",
+  "reservoir": "Almaden",
+  "seed": 1010,
+  "epochs": 60,
+  "threads": 2,
+  "code_commit": "a4062d787ff3360bd8a1e65339040fbb487ce477",
+  "validation": {
+    "8h": {
+      "rmse": 8.64496898651123,
+      "mape": 0.008897986263036728
+    },
+    "72h": {
+      "rmse": 31.21108627319336,
+      "mape": 0.028288425877690315
+    }
+  },
+  "test": {
+    "8h": {
+      "rmse": 11.61166763305664,
+      "mape": 0.004096121992915869
+    },
+    "72h": {
+      "rmse": 61.60661315917969,
+      "mape": 0.018319007009267807
+    }
+  }
+}

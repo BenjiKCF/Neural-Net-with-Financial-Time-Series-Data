@@ -89,6 +89,8 @@ The [2026 hybrid preset](configs/hpo_research2026.json) searches local adaptatio
 fts hpo --provider .data/cn --config configs/hpo_research2026.json --output runs/hpo-research2026
 ```
 
+The [direct M²FMoE comparison](reports/reservoir/20261204-math/README.md) uses the original five reservoir datasets, with separate 8- and 72-hour results, model ablations and target-free forecasts.
+
 Other studies: [Part 4 ablations](docs/part4-neural-research.md), [five-day StockMamba-inspired panel](docs/stockmamba-panel-benchmark.md), [independent MIRA-R optimization](docs/mira-r-validation-search.md). These are local adaptations, not official paper reproductions.
 
 ## Current verified results

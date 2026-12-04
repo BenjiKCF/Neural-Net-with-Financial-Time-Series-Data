@@ -21,6 +21,7 @@ from financial_ts.hydrology_protocol import (
     sha256_file,
     verify_archive,
 )
+from financial_ts.reservoir_bootstrap import synchronized_rmse_ratios
 from threadpoolctl import threadpool_limits
 
 START = np.datetime64("2019-07-01T00:30:00", "s")
@@ -252,6 +253,28 @@ def evaluate(args):
     summary["official_sites"] = sorted(available)
     summary["decision"] = {"status": "incomplete", "missing_official": sorted(RESERVOIRS.keys() - available)}
     if available == RESERVOIRS.keys() and confirm is not None:
+        candidates, references, truths = [], [], []
+        common_clock = None
+        for site in RESERVOIRS:
+            prepared, _ = campaign.read_site(args.data_dir, site)
+            origins, timestamps, _, raw_truth = period(args.archive, site, prepared)
+            with np.load(args.output / f"{site}-{SEED}.npz", allow_pickle=False) as forecasts:
+                if (not np.array_equal(timestamps, forecasts["timestamps"])
+                        or not np.array_equal(origins, forecasts["origins"])
+                        or (common_clock is not None and not np.array_equal(timestamps, common_clock))):
+                    raise ValueError("Joint bootstrap requires a shared forecast calendar")
+                common_clock = timestamps
+                candidates.append(forecasts["confirmation_prediction"])
+                references.append(forecasts["official_prediction"])
+            truth = canonical(raw_truth, prepared)
+            if audit.array_digest(truth, "<f4") != summary["sites"][site]["targets_sha256_float32"]:
+                raise ValueError("Joint bootstrap and site evaluation targets differ")
+            truths.append(truth)
+        summary["synchronized_paired_intervals"] = {
+            str(block): synchronized_rmse_ratios(candidates, references, truths, block,
+                                                 replicates=audit.REPLICATES, seed=audit.SEED)
+            for block in audit.BLOCKS
+        }
         decisions = {}
         for horizon in ("8", "72"):
             ratios = [result["confirmation"][horizon]["rmse"] / result["official"][horizon]["rmse"]

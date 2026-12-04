@@ -1,0 +1,31 @@
+{
+  "site": "Lexington",
+  "seed": 1010,
+  "lock_sha256": "af1576b885fe0e61a44c51fffea7512522a6c0f7bf2c94055e9465e81c238328",
+  "runner_sha256": "28b168c94a9234071a17778132abe4e1947e9f67b663c494a408b6a3721dc749",
+  "sha256": "3851d5442ec6607860780da6c5dc58339cc8f2f64187d4d9b4d59b6be51a476a",
+  "targets_sha256": "ed732d9ba54e2cdbdbf72a86dbfffc75a82098a7f50ae676fbd2abbcc7398553",
+  "origins_sha256": "f06ed8347814453df4cebe1c2d777de2e66142aec5390c566bda99f178d55b84",
+  "metrics": {
+    "8": {
+      "rmse": 257.413778446006,
+      "mape": 0.0025902024011720186,
+      "mape_percent": 0.25902024011720187,
+      "hours": 8,
+      "origins": 1086
+    },
+    "72": {
+      "rmse": 838.6638386770377,
+      "mape": 0.014034155013323073,
+      "mape_percent": 1.4034155013323073,
+      "hours": 72,
+      "origins": 1086
+    }
+  },
+  "weights": {
+    "stage1": 0.5,
+    "modal": 0.0,
+    "gate": 0.5,
+    "persistence": 0.0
+  }
+}

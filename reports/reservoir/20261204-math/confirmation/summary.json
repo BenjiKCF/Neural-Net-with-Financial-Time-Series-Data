@@ -1,0 +1,444 @@
+{
+  "period": [
+    "2019-07-01T00:30:00",
+    "2020-06-22T23:30:00"
+  ],
+  "stride_hours": 8,
+  "seed": 1010,
+  "stage1_lock_sha256": "8e963e4a52cb22d86f2c1667c1fa47fae238cc9f73de959737826819766481c7",
+  "confirmation_lock_sha256": "af1576b885fe0e61a44c51fffea7512522a6c0f7bf2c94055e9465e81c238328",
+  "primary": "confirmation",
+  "official_sites": [
+    "Almaden"
+  ],
+  "source_archive_sha256": "6a4a722e2084d93823f5e4a4eafb5036adb68c54b7bb332d821fef871d564048",
+  "sites": {
+    "Almaden": {
+      "origins": 1066,
+      "original_candidate_replay_max_abs": 0.00011901409061465529,
+      "original_official_replay_max_abs": 0.000244140625,
+      "official_fit": {
+        "archive_sha256": "0a21833f73ba01d3da5f453ca4c934a61b5ca73e099d435cb8e12e9fca6d65d8",
+        "run_id": "47312779618",
+        "checkout": "a4062d787ff3360bd8a1e65339040fbb487ce477",
+        "weights_sha256": "fa5361dc9304bc5e05759430e4db3107b366d354d55d3c65e04324376e2185ed",
+        "selected_epoch": 53
+      },
+      "stage1": {
+        "8": {
+          "rmse": 2.541731123938409,
+          "mape": 0.0009948758921618304,
+          "mape_percent": 0.09948758921618304,
+          "hours": 8,
+          "origins": 1066
+        },
+        "72": {
+          "rmse": 15.853536920013594,
+          "mape": 0.005122660180174289,
+          "mape_percent": 0.5122660180174289,
+          "hours": 72,
+          "origins": 1066
+        }
+      },
+      "confirmation": {
+        "8": {
+          "rmse": 2.9211364955441605,
+          "mape": 0.0011027361026782422,
+          "mape_percent": 0.11027361026782422,
+          "hours": 8,
+          "origins": 1066
+        },
+        "72": {
+          "rmse": 15.558771073107058,
+          "mape": 0.004579672678834921,
+          "mape_percent": 0.4579672678834921,
+          "hours": 72,
+          "origins": 1066
+        }
+      },
+      "persistence": {
+        "8": {
+          "rmse": 3.3034579872057352,
+          "mape": 0.0010815097520443307,
+          "mape_percent": 0.10815097520443306,
+          "hours": 8,
+          "origins": 1066
+        },
+        "72": {
+          "rmse": 17.593181858897164,
+          "mape": 0.008316650973026663,
+          "mape_percent": 0.8316650973026662,
+          "hours": 72,
+          "origins": 1066
+        }
+      },
+      "targets_sha256_float32": "ee7d6a5a7a6b4269fcf3c541cf179b1414f285d6d41dc648f8aff6708b778996",
+      "official": {
+        "8": {
+          "rmse": 3.2880897521972656,
+          "mape": 0.0018960790475830436,
+          "mape_percent": 0.1896079033613205,
+          "hours": 8,
+          "origins": 1066
+        },
+        "72": {
+          "rmse": 17.31549644470215,
+          "mape": 0.008467293344438076,
+          "mape_percent": 0.8467293381690979,
+          "hours": 72,
+          "origins": 1066
+        }
+      },
+      "stage1_paired_intervals": {
+        "90": {
+          "8": {
+            "candidate_rmse": 2.541731123938407,
+            "official_rmse": 3.2880899068771083,
+            "candidate_minus_official_rmse": -0.7463587829387013,
+            "candidate_minus_official_rmse_95pct_ci": [
+              -1.2878653381302263,
+              -0.5092688560180447
+            ],
+            "percent_improvement": 22.69885569058426,
+            "percent_improvement_95pct_ci": [
+              11.912744842367815,
+              50.5131636707643
+            ]
+          },
+          "72": {
+            "candidate_rmse": 15.853536920013601,
+            "official_rmse": 17.315496078283648,
+            "candidate_minus_official_rmse": -1.4619591582700462,
+            "candidate_minus_official_rmse_95pct_ci": [
+              -4.240743360642192,
+              0.24731236066045553
+            ],
+            "percent_improvement": 8.443068287853288,
+            "percent_improvement_95pct_ci": [
+              -1.6132523962861411,
+              43.404895454562656
+            ]
+          }
+        },
+        "21": {
+          "8": {
+            "candidate_rmse": 2.541731123938407,
+            "official_rmse": 3.2880899068771083,
+            "candidate_minus_official_rmse": -0.7463587829387013,
+            "candidate_minus_official_rmse_95pct_ci": [
+              -1.1498021332639172,
+              -0.555881886318622
+            ],
+            "percent_improvement": 22.69885569058426,
+            "percent_improvement_95pct_ci": [
+              12.47747441551278,
+              46.055178817335864
+            ]
+          },
+          "72": {
+            "candidate_rmse": 15.853536920013601,
+            "official_rmse": 17.315496078283648,
+            "candidate_minus_official_rmse": -1.4619591582700462,
+            "candidate_minus_official_rmse_95pct_ci": [
+              -3.408955896082653,
+              -0.2693162959451653
+            ],
+            "percent_improvement": 8.443068287853288,
+            "percent_improvement_95pct_ci": [
+              1.4591269445640207,
+              32.01811316776125
+            ]
+          }
+        }
+      },
+      "confirmation_paired_intervals": {
+        "90": {
+          "8": {
+            "candidate_rmse": 2.9211364955441605,
+            "official_rmse": 3.2880899068771083,
+            "candidate_minus_official_rmse": -0.3669534113329478,
+            "candidate_minus_official_rmse_95pct_ci": [
+              -1.0589926283389353,
+              0.08136356338287168
+            ],
+            "percent_improvement": 11.160078395832702,
+            "percent_improvement_95pct_ci": [
+              -1.8068360431677912,
+              41.41429388981975
+            ]
+          },
+          "72": {
+            "candidate_rmse": 15.55877107310706,
+            "official_rmse": 17.315496078283648,
+            "candidate_minus_official_rmse": -1.7567250051765875,
+            "candidate_minus_official_rmse_95pct_ci": [
+              -4.886928752490813,
+              -0.8481924952353975
+            ],
+            "percent_improvement": 10.145392296209156,
+            "percent_improvement_95pct_ci": [
+              3.8673521570429665,
+              52.27025378035095
+            ]
+          }
+        },
+        "21": {
+          "8": {
+            "candidate_rmse": 2.9211364955441605,
+            "official_rmse": 3.2880899068771083,
+            "candidate_minus_official_rmse": -0.3669534113329478,
+            "candidate_minus_official_rmse_95pct_ci": [
+              -0.9936807102307806,
+              0.09904160103320193
+            ],
+            "percent_improvement": 11.160078395832702,
+            "percent_improvement_95pct_ci": [
+              -2.2208325754813565,
+              39.606813214661464
+            ]
+          },
+          "72": {
+            "candidate_rmse": 15.55877107310706,
+            "official_rmse": 17.315496078283648,
+            "candidate_minus_official_rmse": -1.7567250051765875,
+            "candidate_minus_official_rmse_95pct_ci": [
+              -4.061387585059944,
+              -0.9306054276717083
+            ],
+            "percent_improvement": 10.145392296209156,
+            "percent_improvement_95pct_ci": [
+              4.082364804420834,
+              39.04696123735898
+            ]
+          }
+        }
+      },
+      "forecast_file_sha256": "2b29628ba3682ddc6aed00c01704b8a5c8bc3f32bb9e19ead500958f3a39b402"
+    },
+    "Coyote": {
+      "origins": 1066,
+      "original_candidate_replay_max_abs": 0.0003303651392343454,
+      "stage1": {
+        "8": {
+          "rmse": 98.60145980810667,
+          "mape": 0.0020267760996963155,
+          "mape_percent": 0.20267760996963155,
+          "hours": 8,
+          "origins": 1066
+        },
+        "72": {
+          "rmse": 208.592677794086,
+          "mape": 0.011213039034342853,
+          "mape_percent": 1.1213039034342853,
+          "hours": 72,
+          "origins": 1066
+        }
+      },
+      "confirmation": {
+        "8": {
+          "rmse": 104.55314681545042,
+          "mape": 0.0019228939385749501,
+          "mape_percent": 0.19228939385749502,
+          "hours": 8,
+          "origins": 1066
+        },
+        "72": {
+          "rmse": 200.14584988593631,
+          "mape": 0.009736414323063157,
+          "mape_percent": 0.9736414323063156,
+          "hours": 72,
+          "origins": 1066
+        }
+      },
+      "persistence": {
+        "8": {
+          "rmse": 153.56870051119023,
+          "mape": 0.002086785205346018,
+          "mape_percent": 0.20867852053460179,
+          "hours": 8,
+          "origins": 1066
+        },
+        "72": {
+          "rmse": 272.07815113074776,
+          "mape": 0.010446121715255904,
+          "mape_percent": 1.0446121715255905,
+          "hours": 72,
+          "origins": 1066
+        }
+      },
+      "targets_sha256_float32": "bed3e2855e1b9c3ab0134376dfcd912497e839f2ece40e895433e8e39fa20af7",
+      "forecast_file_sha256": "4037f4fe1f762eb9c8ffd7d999173a686e2e3f007d20ab56de4a10025bbf4239"
+    },
+    "Lexington": {
+      "origins": 1066,
+      "original_candidate_replay_max_abs": 0.0015551857459286111,
+      "stage1": {
+        "8": {
+          "rmse": 19.213703073890596,
+          "mape": 0.0007564134338564284,
+          "mape_percent": 0.07564134338564284,
+          "hours": 8,
+          "origins": 1066
+        },
+        "72": {
+          "rmse": 60.306793650382104,
+          "mape": 0.0026367026004823803,
+          "mape_percent": 0.263670260048238,
+          "hours": 72,
+          "origins": 1066
+        }
+      },
+      "confirmation": {
+        "8": {
+          "rmse": 19.291857528752733,
+          "mape": 0.0007647912194479146,
+          "mape_percent": 0.07647912194479146,
+          "hours": 8,
+          "origins": 1066
+        },
+        "72": {
+          "rmse": 58.77362645525491,
+          "mape": 0.0024898693140349166,
+          "mape_percent": 0.24898693140349165,
+          "hours": 72,
+          "origins": 1066
+        }
+      },
+      "persistence": {
+        "8": {
+          "rmse": 20.850077014568335,
+          "mape": 0.0006141392574353175,
+          "mape_percent": 0.06141392574353175,
+          "hours": 8,
+          "origins": 1066
+        },
+        "72": {
+          "rmse": 77.36429796420767,
+          "mape": 0.004558077605604837,
+          "mape_percent": 0.45580776056048367,
+          "hours": 72,
+          "origins": 1066
+        }
+      },
+      "targets_sha256_float32": "b11f2d21ec5cbbc18361e644f34f813dfff1d9225c34f631e88233caa1bf7155",
+      "forecast_file_sha256": "cf9ef69ffd80ed187d1aae3ab599625a96a50d65a25f58e8787676457d3e63f4"
+    },
+    "Stevens_Creek": {
+      "origins": 1066,
+      "original_candidate_replay_max_abs": 0.00013302578054208425,
+      "stage1": {
+        "8": {
+          "rmse": 80.90655086237486,
+          "mape": 0.003829922812542931,
+          "mape_percent": 0.3829922812542931,
+          "hours": 8,
+          "origins": 1066
+        },
+        "72": {
+          "rmse": 153.85538224760398,
+          "mape": 0.01331686806738385,
+          "mape_percent": 1.331686806738385,
+          "hours": 72,
+          "origins": 1066
+        }
+      },
+      "confirmation": {
+        "8": {
+          "rmse": 75.69063483473917,
+          "mape": 0.0033610566275258207,
+          "mape_percent": 0.3361056627525821,
+          "hours": 8,
+          "origins": 1066
+        },
+        "72": {
+          "rmse": 130.3396795576686,
+          "mape": 0.010885054683956948,
+          "mape_percent": 1.0885054683956947,
+          "hours": 72,
+          "origins": 1066
+        }
+      },
+      "persistence": {
+        "8": {
+          "rmse": 72.56953932631984,
+          "mape": 0.003241061110298438,
+          "mape_percent": 0.32410611102984377,
+          "hours": 8,
+          "origins": 1066
+        },
+        "72": {
+          "rmse": 113.75657272561968,
+          "mape": 0.010884445159417076,
+          "mape_percent": 1.0884445159417075,
+          "hours": 72,
+          "origins": 1066
+        }
+      },
+      "targets_sha256_float32": "ef25b20ad2f2aab77a6f44a66790191d984f5b72e8fd4f166e2b29a2e3dfd469",
+      "forecast_file_sha256": "e90fb79f50bcf6da48d78f18988b9a6b71e45ce2ec28ff3f29ee3bbe209f1181"
+    },
+    "Vasona": {
+      "origins": 1066,
+      "original_candidate_replay_max_abs": 1.2222660359384463e-05,
+      "stage1": {
+        "8": {
+          "rmse": 2.3871597548308854,
+          "mape": 0.002146359157208888,
+          "mape_percent": 0.21463591572088878,
+          "hours": 8,
+          "origins": 1066
+        },
+        "72": {
+          "rmse": 9.440701047304762,
+          "mape": 0.012090093103320656,
+          "mape_percent": 1.2090093103320656,
+          "hours": 72,
+          "origins": 1066
+        }
+      },
+      "confirmation": {
+        "8": {
+          "rmse": 2.4474863061961987,
+          "mape": 0.0021665205039930716,
+          "mape_percent": 0.21665205039930716,
+          "hours": 8,
+          "origins": 1066
+        },
+        "72": {
+          "rmse": 9.511206463658597,
+          "mape": 0.011663802141845528,
+          "mape_percent": 1.1663802141845527,
+          "hours": 72,
+          "origins": 1066
+        }
+      },
+      "persistence": {
+        "8": {
+          "rmse": 2.565037103493646,
+          "mape": 0.0018655022694100928,
+          "mape_percent": 0.18655022694100928,
+          "hours": 8,
+          "origins": 1066
+        },
+        "72": {
+          "rmse": 10.223937159067253,
+          "mape": 0.011986190869554816,
+          "mape_percent": 1.1986190869554816,
+          "hours": 72,
+          "origins": 1066
+        }
+      },
+      "targets_sha256_float32": "85155540fda1cb0e68183d6064231f9e222c67b68b3393d7f4f6306c9f0d21f8",
+      "forecast_file_sha256": "c1a8b134d6595edfc69cecb3fc3c69a04139148fa6c896aae03d1b2b48b7637d"
+    }
+  },
+  "decision": {
+    "status": "incomplete",
+    "missing_official": [
+      "Coyote",
+      "Lexington",
+      "Stevens_Creek",
+      "Vasona"
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "study_id": "F1-paper-periods",
+  "registered_design_date": "2026-12-04",
+  "purpose": "Paired five-seed mechanism comparison using StockMamba's nominal CSI300 dates and the pinned public MASTER label and preprocessing assumptions",
+  "models": [
+    "linear_anchor",
+    "mira_mixer",
+    "mira_linear_moe",
+    "mira_innovation",
+    "mira_innovation_mean",
+    "mira_innovation_static",
+    "mira_innovation_normalized",
+    "stockmamba_inspired"
+  ],
+  "seeds": [0, 1, 2, 3, 4],
+  "model_parameters": {
+    "width": 16,
+    "num_layers": 1,
+    "dropout": 0.0,
+    "state_dim": 8
+  },
+  "training": {
+    "epochs": 5,
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "loss": "MSE",
+    "gradient_clip_value": 3.0,
+    "batch_unit": "complete_trading_date",
+    "label_preparation": "Remove nonfinite labels, trim floor(0.025*N) from each tail, center and scale retained targets with sample SD (ddof=1)",
+    "panel_forward": "All historical-membership stocks on the date remain in the forward pass; only the objective filters labels",
+    "date_order": "SeedSequence([seed, zero_based_epoch, 20261204]); same date permutation for every model at each seed/epoch",
+    "checkpoint_metric": "validation_rank_ic",
+    "checkpoint_tie_rule": "earliest epoch",
+    "early_stopping": false,
+    "budget_basis": "Five complete passes over the 12-year training panel, fixed before any real validation score; 14,870 date updates per fit"
+  },
+  "feature_contract": "Native Qlib Alpha158 followed by 63 CSI300/CSI500/CSI800 index descriptors; all arms receive the same normalized221-factor eight-session tensor",
+  "provider": "chenditc frozen 2026-11-26 release; exact archive and conversion hashes in feature provenance",
+  "label_definition": "master_public_t1_t5",
+  "purge_policy": "contained",
+  "nominal_segments": {
+    "train": ["2008-01-01", "2020-03-31"],
+    "valid": ["2020-04-01", "2020-06-30"],
+    "test": ["2020-07-01", "2022-12-31"]
+  },
+  "test_release": "after_all_registered_validation_fits",
+  "selection": "Rank all eight arms by the five-seed mean of each fit's best validation daily RankIC; evaluate every frozen arm on the historical test without reselection",
+  "primary_comparisons": [
+    "mira_innovation minus linear_anchor",
+    "mira_innovation minus mira_mixer",
+    "mira_innovation minus mira_linear_moe",
+    "mira_innovation minus stockmamba_inspired",
+    "mira_innovation minus mira_innovation_mean",
+    "mira_innovation minus mira_innovation_static",
+    "mira_innovation minus mira_innovation_normalized"
+  ],
+  "uncertainty": "Mean and sample SD across matched seeds; retain daily scores for paired contiguous-block temporal resampling. Seed SD is not an independent-time confidence interval.",
+  "paper_deviations": [
+    "Independent compact StockMamba-inspired control: 16 hidden units, one block, dropout0, common AdamW/MSE; not the paper's unreleased256-width model, RPL loss or learning rate1e-5",
+    "The paper does not print a label formula: use the explicit public MASTER t+1-to-t+5 convention, spanning four close intervals, and declare it",
+    "Apply an explicit target-contained boundary purge absent from the paper specification",
+    "Keep all stocks in the training forward pass while trimming only the loss view, so target-tail information cannot choose attention inputs",
+    "Use frozen public adjusted data and historical membership; matching periods does not establish point-in-time corporate-action or arrival fidelity",
+    "Five common full-data epochs are an architecture screen, not a reproduction of each paper's separately tuned training recipe"
+  ]
+}

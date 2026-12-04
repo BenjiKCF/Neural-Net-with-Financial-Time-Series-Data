@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "cache": "runs/paper-financial-cache",
+  "manifest_sha256": "cbe4654295055a68b79665fa90a412f8b877f2990e2b954ea6afd9a7fcbec058",
+  "features_shape": [
+    1112574,
+    221
+  ],
+  "history_shape": [
+    1112573,
+    8
+  ],
+  "total_runtime_seconds": 110.88062928699992,
+  "array_identity_check": {
+    "compared_files": [
+      "calendar.npy",
+      "dates.npy",
+      "features.npy",
+      "history.npy",
+      "instrument_ids.npy",
+      "labels.npy",
+      "observed.npy",
+      "preprocessing.npz",
+      "test_group_dates.npy",
+      "test_group_offsets.npy",
+      "test_indices.npy",
+      "train_group_dates.npy",
+      "train_group_offsets.npy",
+      "train_indices.npy",
+      "valid_group_dates.npy",
+      "valid_group_offsets.npy",
+      "valid_indices.npy"
+    ],
+    "all_identical_after_raw_history_declaration_correction": true
+  },
+  "source_hashes_verified_against_current_files": true,
+  "targeted_tests_passed": 19,
+  "training_or_scoring_performed": false
+}

@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-04",
+  "purpose": "Source-backed comparison ledger, not evidence of reproduced paper scores.",
+  "label_definitions": {
+    "master_public_t1_t5": {
+      "denominator_offset_sessions": 1,
+      "numerator_offset_sessions": 5,
+      "close_to_close_intervals": 4,
+      "qlib_expression": "Ref($close, -5) / Ref($close, -1) - 1",
+      "evidence_status": "Verified official MASTER public YAML; an explicit assumption for StockMamba.",
+      "source": "https://github.com/SJTU-DMTai/MASTER/blob/de8f58557096abde4216a701b35fc4368158d111/qlib-update/workflow_config_master_Alpha158.yaml"
+    },
+    "next_close_five_intervals_t1_t6": {
+      "denominator_offset_sessions": 1,
+      "numerator_offset_sessions": 6,
+      "close_to_close_intervals": 5,
+      "qlib_expression": "Ref($close, -6) / Ref($close, -1) - 1",
+      "evidence_status": "Explicit MIRA interpretation of five return intervals; not a verified StockMamba expression.",
+      "source": null
+    }
+  },
+  "protocols": {
+    "stockmamba_cn": {
+      "paper": "https://www.mdpi.com/2227-7390/14/11/1859",
+      "source_locations": ["Section 3.1", "Sections 4.1.1-4.1.5", "Data Availability Statement"],
+      "domain": "Chinese cross-sectional equity return ranking",
+      "universes": ["CSI300", "CSI800"],
+      "nominal_segments": {
+        "train": ["2008-01-01", "2020-03-31"],
+        "valid": ["2020-04-01", "2020-06-30"],
+        "test": ["2020-07-01", "2022-12-31"]
+      },
+      "date_precision": "Calendar expansion of paper quarters; actual sessions require observed provider calendar.",
+      "lookback_sessions": 8,
+      "paper_stated_horizon_sessions": 5,
+      "paper_exact_label_expression": null,
+      "paper_purge_convention": null,
+      "stock_feature_family": "Qlib Alpha158",
+      "stock_feature_count": 158,
+      "market_feature_count": 63,
+      "market_index_ids": ["sh000300", "sh000905", "sh000906"],
+      "market_feature_source": "https://github.com/SJTU-DMTai/MASTER/blob/de8f58557096abde4216a701b35fc4368158d111/README.md",
+      "market_windows": [5, 10, 20, 30, 60],
+      "feature_processing": ["Train-fitted RobustZScoreNorm", "Clip normalized features to [-3,3]", "Fill missing features with zero"],
+      "training_labels": ["Drop NaN", "Drop bottom 2.5% and top 2.5% per date", "Cross-sectional z-score"],
+      "evaluation_processing": "Use inference feature view for every stock; ignore NaN labels only when scoring; never filter validation/test stocks by extreme labels.",
+      "metrics": ["IC", "ICIR", "RankIC", "RankICIR"],
+      "seeds": [0, 1, 2, 3, 4],
+      "checkpoint_rule": "Paper default stops at training-loss threshold 0.92; validation IC is diagnostic.",
+      "official_code_status": "Complete implementation/configuration available on reasonable author request; no authenticated linked public implementation.",
+      "replication_status": "Matched independent implementation only until exact author code/data protocol is available.",
+      "known_data_caveat": "MASTER original company provider is not the corrected public provider. All compared models must share one pinned provider and full inference universe."
+    },
+    "stockmamba_sp500": {
+      "paper": "https://www.mdpi.com/2227-7390/14/11/1859",
+      "source_locations": ["Section 4.8"],
+      "domain": "US cross-sectional equity return ranking",
+      "nominal_segments": {
+        "train": ["2017-01-01", "2019-12-31"],
+        "valid": ["2020-01-01", "2020-06-30"],
+        "test": ["2020-07-01", "2022-12-31"]
+      },
+      "lookback_sessions": 8,
+      "caveat": "The text calls validation identical to China but explicitly says first half 2020; China section says Q2 only. Preserve both statements; do not silently equate them."
+    },
+    "semixer": {
+      "paper": "https://arxiv.org/html/2602.16220v3",
+      "source_locations": ["Section 4.1", "Appendix A.1, Table 6"],
+      "domain": "Multivariate long-horizon forecasting; not a common equity panel",
+      "official_code": "https://github.com/Meteor-Stars/SEMixer",
+      "commit": "973c619ee4c380791bd70e6f71f6202ec274ce8e",
+      "loader": "https://github.com/Meteor-Stars/SEMixer/blob/973c619ee4c380791bd70e6f71f6202ec274ce8e/data_provider/data_loader.py",
+      "datasets": ["ETTh1", "ETTh2", "ETTm1", "ETTm2", "Weather", "Electricity", "SolarEnergy", "Exchange", "ILI", "Traffic"],
+      "ett_hourly_rows_half_open": {"train": [0, 8640], "valid": [8640, 11520], "test": [11520, 14400]},
+      "ett_minute_rows_half_open": {"train": [0, 34560], "valid": [34560, 46080], "test": [46080, 57600]},
+      "ett_calendar_day_bounds": {
+        "train": ["2016-07-01", "2017-06-25"],
+        "valid": ["2017-06-26", "2017-10-23"],
+        "test": ["2017-10-24", "2018-02-20"]
+      },
+      "ett_calendar_evidence": "Derived by reading pinned loader boundary rows in all four original ETDataset CSVs; not dates printed in the SEMixer paper. Verify hashes of actual benchmark input copies before execution.",
+      "ett_original_data": "https://github.com/zhouhaoyi/ETDataset/tree/main/ETT-small",
+      "ett_last_time_by_frequency": {"hourly": "23:00:00", "15min": "23:45:00"},
+      "custom_loader_counts": {"train": "floor(0.7*N)", "test": "floor(0.2*N)", "valid": "N-train-test"},
+      "solar_loader_counts": {"train": "floor(0.7*N)", "valid": "floor(0.1*N)", "test": "floor(0.2*N)"},
+      "solar_rounding_caveat": "Separately rounded counts can leave a residual row outside validation when test begins at N-floor(0.2*N).",
+      "history_overlap": "Validation/test slices include seq_len prior input rows; forecast target periods begin at their declared row boundaries.",
+      "preprocessing": "StandardScaler fitted only on training rows.",
+      "loader_batching_caveat": "Pinned factory shuffles validation and drops its last incomplete batch; test is ordered and retains its final batch.",
+      "main_horizons": [96, 192, 336, 720],
+      "metrics": ["MSE", "MAE"],
+      "financial_comparison_status": "Stock-return adaptations are inspired controls, not replications of these dataset scores."
+    },
+    "elimoe": {
+      "paper": "https://arxiv.org/html/2605.10330v4",
+      "source_locations": ["Section 4.1", "Appendix A, Table 2", "Appendix C"],
+      "domain": "Monash univariate-series forecasting collections",
+      "official_model_code_status": "No authenticated public model repository located in paper or focused search as of review date.",
+      "monash_reference_code": "https://github.com/rakshitha123/TSForecasting/blob/d187b057af25a203f8b321ad52edf11bc3c8b619/experiments/deep_learning_experiments.py",
+      "fixed_split": "Reference Monash code reserves final H observations per series for test; earlier observations train. No separate validation set in that reference code.",
+      "fixed_validation_status": "EliMoE fixed-scheme validation dates are not specified; do not infer rolling-Saugeen validation for every dataset.",
+      "fixed_split_evidence_status": "Monash reference-code and release-derived reconstruction, not verified EliMoE implementation.",
+      "inputs": "Lagged target values only",
+      "metrics": ["MAE", "RMSE", "MASE"],
+      "seed_count": 10,
+      "datasets": {
+        "electricity_weekly": {
+          "release": "https://zenodo.org/records/4656141",
+          "lag": 65,
+          "horizon": 8,
+          "frequency": "weekly",
+          "series_count": 321,
+          "length": 156,
+          "archive_sha256": "841c9c1be3f8a89558f5d8ebd652238264deca4f2562d2799e8bc0ee99c10d53",
+          "split_rows_half_open": {"train": [0, 148], "test": [148, 156]},
+          "start_timestamp": "2012-01-01",
+          "train_calendar_week_stamps": ["2012-01-01", "2014-10-26"],
+          "test_calendar_week_stamps": ["2014-11-02", "2014-12-21"]
+        },
+        "m4_hourly": {
+          "release": "https://zenodo.org/records/4656589",
+          "lag": 210,
+          "horizon": 48,
+          "frequency": "hourly",
+          "series_count": 414,
+          "length_range": [748, 1008],
+          "unique_start_timestamps": 141,
+          "archive_sha256": "18085bd3c34e41cdc07441aa61c5610dac9e916b9489a6a381f8e89fd01c8a66",
+          "split": "For each series of length N: train [0,N-48), test [N-48,N). No common calendar cutoff."
+        },
+        "saugeen_day": {
+          "release": "https://zenodo.org/records/4656058",
+          "lag": 9,
+          "horizon": 30,
+          "frequency": "daily",
+          "series_count": 1,
+          "length": 23741,
+          "archive_sha256": "061cb56ee6829d5686e5e08f1a61f4c0af682e32c37824e79926fc11148747df",
+          "split_rows_half_open": {"train": [0, 23711], "test": [23711, 23741]},
+          "rolling_validation_rows_half_open": [23681, 23711],
+          "start_timestamp": "1915-01-01",
+          "fixed_train_calendar_days": ["1915-01-01", "1979-12-01"],
+          "test_calendar_days": ["1979-12-02", "1979-12-31"],
+          "rolling_validation_calendar_days": ["1979-11-02", "1979-12-01"],
+          "rolling_training_cutoff": "1979-11-01"
+        },
+        "tourism_monthly": {
+          "release": "https://zenodo.org/records/4656096",
+          "lag": 15,
+          "horizon": 24,
+          "frequency": "monthly",
+          "series_count": 366,
+          "length_range": [91, 333],
+          "unique_start_timestamps": 7,
+          "archive_sha256": "6e434ad8a0ef6acb55ebee0e1d1ffe22707ea4e62c05e091326267f3a5b4a93c",
+          "split": "For each series of length N: train [0,N-24), test [N-24,N). No common calendar cutoff."
+        },
+        "carparts": {
+          "release": "https://zenodo.org/records/4656021",
+          "lag": 15,
+          "horizon": 12,
+          "frequency": "monthly",
+          "series_count": 2674,
+          "length": 51,
+          "archive_sha256": "a0b1e87e2329098837e5cfd020e16a36e30efa9a29a1fae8d1bd3603dfefcfea",
+          "split_rows_half_open": {"train": [0, 39], "test": [39, 51]},
+          "start_timestamp": "1998-01-01",
+          "train_calendar_months": ["1998-01", "2001-03"],
+          "test_calendar_months": ["2001-04", "2002-03"],
+          "missing_values": "Official selected release replaces missing values with zero."
+        }
+      },
+      "release_cardinality_caveat": "Paper uses full-family counts for M4 and Tourism; the actual selected hourly/monthly releases contain 414 and 366 series, respectively."
+    },
+    "m2fmoe": {
+      "domain": "Hydrological forecasting",
+      "detailed_ledger": "docs/m2fmoe-protocol.md",
+      "financial_comparison_status": "Use the separately audited hydrological protocol for reproduction; equity adaptations are inspired controls."
+    }
+  }
+}
